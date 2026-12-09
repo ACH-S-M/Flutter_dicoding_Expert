@@ -410,4 +410,21 @@ void main() {
       expect(resultList, [testWatchlistMovie]);
     });
   });
+
+  group('storage errors', () {
+    test('isAddedToWatchlist should return false when storage fails',
+        () async {
+      when(mockLocalDataSource.getMovieById(1))
+          .thenThrow(DatabaseException('no plugin'));
+      expect(await repository.isAddedToWatchlist(1), false);
+    });
+
+    test('getWatchlistMovies should return DatabaseFailure when storage fails',
+        () async {
+      when(mockLocalDataSource.getWatchlistMovies())
+          .thenThrow(DatabaseException('no plugin'));
+      final result = await repository.getWatchlistMovies();
+      expect(result, Left(DatabaseFailure('no plugin')));
+    });
+  });
 }

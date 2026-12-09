@@ -97,4 +97,22 @@ void main() {
       expect(result, [testMovieTable]);
     });
   });
+
+  group('storage errors', () {
+    test('getMovieById should throw DatabaseException when storage fails',
+        () async {
+      when(mockDatabaseHelper.getMovieById(1))
+          .thenThrow(Exception('no plugin'));
+      expect(
+          () => dataSource.getMovieById(1), throwsA(isA<DatabaseException>()));
+    });
+
+    test('getWatchlistMovies should throw DatabaseException when storage fails',
+        () async {
+      when(mockDatabaseHelper.getWatchlistMovies())
+          .thenThrow(Exception('no plugin'));
+      expect(() => dataSource.getWatchlistMovies(),
+          throwsA(isA<DatabaseException>()));
+    });
+  });
 }

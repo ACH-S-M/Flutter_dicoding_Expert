@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ">=3.14.2 <4.0.0"
 
 dependencies:
   flutter:
@@ -28,17 +28,20 @@ dependencies:
   provider: ^6.1.2
   dartz: ^0.10.1
   equatable: ^2.0.5
-  google_fonts: ^6.2.1
+  google_fonts: ^6.3.3
   flutter_rating_bar: ^4.0.1
   cached_network_image: ^3.4.1
   get_it: ^7.7.0
   sqflite: ^2.3.3+1
   path_provider: ^2.1.4
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   mockito: ^5.0.8
   build_runner: ^2.0.4
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
 # For information on the generic Dart part of this file, see the
@@ -55,6 +58,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/
+    - assets/google_fonts/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

@@ -36,17 +36,21 @@ class MovieLocalDataSourceImpl implements MovieLocalDataSource {
 
   @override
   Future<MovieTable?> getMovieById(int id) async {
-    final result = await databaseHelper.getMovieById(id);
-    if (result != null) {
-      return MovieTable.fromMap(result);
-    } else {
-      return null;
+    try {
+      final result = await databaseHelper.getMovieById(id);
+      return result != null ? MovieTable.fromMap(result) : null;
+    } catch (e) {
+      throw DatabaseException(e.toString());
     }
   }
 
   @override
   Future<List<MovieTable>> getWatchlistMovies() async {
-    final result = await databaseHelper.getWatchlistMovies();
-    return result.map((data) => MovieTable.fromMap(data)).toList();
+    try {
+      final result = await databaseHelper.getWatchlistMovies();
+      return result.map((data) => MovieTable.fromMap(data)).toList();
+    } catch (e) {
+      throw DatabaseException(e.toString());
+    }
   }
 }
