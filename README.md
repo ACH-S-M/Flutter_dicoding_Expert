@@ -1,3 +1,7 @@
+
+https://api.codemagic.io/apps/6b18df78002d23c152748347/6b18df78002d23c152748346/status_badge.svg
+
+
 # a199-flutter-expert-project
 
 Repository ini merupakan starter project submission kelas Flutter Expert Dicoding Indonesia.
