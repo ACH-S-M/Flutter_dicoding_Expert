@@ -60,14 +60,17 @@ class TvRepositoryImpl implements TvRepository {
 
   @override
   Future<Either<Failure, List<Tv>>> getTvRecommendations(int id) => _guard(
-      () async => _toEntities(await remoteDataSource.getTvRecommendations(id)));
+    () async => _toEntities(await remoteDataSource.getTvRecommendations(id)),
+  );
 
   @override
   Future<Either<Failure, SeasonDetail>> getSeasonDetail(
-          int tvId, int seasonNumber) =>
-      _guard(() async =>
-          (await remoteDataSource.getSeasonDetail(tvId, seasonNumber))
-              .toEntity());
+    int tvId,
+    int seasonNumber,
+  ) => _guard(
+    () async =>
+        (await remoteDataSource.getSeasonDetail(tvId, seasonNumber)).toEntity(),
+  );
 
   @override
   Future<Either<Failure, List<Tv>>> searchTvs(String query) =>
@@ -76,8 +79,9 @@ class TvRepositoryImpl implements TvRepository {
   @override
   Future<Either<Failure, String>> saveWatchlist(TvDetail tv) async {
     try {
-      final result =
-          await localDataSource.insertWatchlist(TvTable.fromEntity(tv));
+      final result = await localDataSource.insertWatchlist(
+        TvTable.fromEntity(tv),
+      );
       return Right(result);
     } on DatabaseException catch (e) {
       return Left(DatabaseFailure(e.message));
@@ -87,8 +91,9 @@ class TvRepositoryImpl implements TvRepository {
   @override
   Future<Either<Failure, String>> removeWatchlist(TvDetail tv) async {
     try {
-      final result =
-          await localDataSource.removeWatchlist(TvTable.fromEntity(tv));
+      final result = await localDataSource.removeWatchlist(
+        TvTable.fromEntity(tv),
+      );
       return Right(result);
     } on DatabaseException catch (e) {
       return Left(DatabaseFailure(e.message));

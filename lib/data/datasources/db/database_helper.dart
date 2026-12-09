@@ -23,10 +23,15 @@ class DatabaseHelper {
 
   static Database? _database;
 
+  /// Tutup koneksi SQLite agar test berikutnya membuka database baru.
+  @visibleForTesting
+  static Future<void> closeDatabase() async {
+    await _database?.close();
+    _database = null;
+  }
+
   Future<Database?> get database async {
-    if (_database == null) {
-      _database = await _initDb();
-    }
+    _database ??= await _initDb();
     return _database;
   }
 
@@ -37,16 +42,15 @@ class DatabaseHelper {
     final path = await getDatabasesPath();
     final databasePath = '$path/ditonton.db';
 
-    var db = await openDatabase(
+    return openDatabase(
       databasePath,
       version: 2,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
-    return db;
   }
 
-  void _onCreate(Database db, int version) async {
+  Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE  $_tblWatchlist (
         id INTEGER PRIMARY KEY,
@@ -58,7 +62,7 @@ class DatabaseHelper {
     await _createTvTable(db);
   }
 
-  void _onUpgrade(Database db, int oldVersion, int newVersion) async {
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
       await _createTvTable(db);
     }
@@ -159,7 +163,9 @@ class DatabaseHelper {
   }
 
   Future<void> _writeKeyValue(
-      String table, Map<int, Map<String, dynamic>> rows) async {
+    String table,
+    Map<int, Map<String, dynamic>> rows,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_storageKey(table), jsonEncode(rows.values.toList()));
   }

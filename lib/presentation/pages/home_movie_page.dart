@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/movie.dart';
 import 'package:ditonton/presentation/pages/movie_detail_page.dart';
@@ -9,14 +8,17 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ditonton/presentation/widgets/network_poster.dart';
 
 class HomeMoviePage extends StatefulWidget {
-  static const ROUTE_NAME = '/home';
+  static const routeName = '/home';
+
+  const HomeMoviePage({super.key});
 
   @override
-  _HomeMoviePageState createState() => _HomeMoviePageState();
+  State<HomeMoviePage> createState() => _HomeMoviePageState();
 }
 
 class _HomeMoviePageState extends State<HomeMoviePage> {
@@ -31,16 +33,17 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: AppDrawer(currentRoute: HomeMoviePage.ROUTE_NAME),
+      drawer: AppDrawer(currentRoute: HomeMoviePage.routeName),
       appBar: AppBar(
         title: Text('Ditonton'),
         actions: [
           IconButton(
+            key: const Key('search_movie_button'),
             onPressed: () {
-              Navigator.pushNamed(context, SearchPage.ROUTE_NAME);
+              Navigator.pushNamed(context, SearchPage.routeName);
             },
             icon: Icon(Icons.search),
-          )
+          ),
         ],
       ),
       body: Padding(
@@ -49,17 +52,14 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Now Playing',
-                style: kHeading6,
-              ),
+              Text('Now Playing', style: kHeading6),
               BlocBuilder<NowPlayingMoviesBloc, ListState<Movie>>(
                 builder: (context, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Popular',
                 onTap: () =>
-                    Navigator.pushNamed(context, PopularMoviesPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, PopularMoviesPage.routeName),
               ),
               BlocBuilder<PopularMoviesBloc, ListState<Movie>>(
                 builder: (context, state) => _buildSection(state),
@@ -67,7 +67,7 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
               _buildSubHeading(
                 title: 'Top Rated',
                 onTap: () =>
-                    Navigator.pushNamed(context, TopRatedMoviesPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, TopRatedMoviesPage.routeName),
               ),
               BlocBuilder<TopRatedMoviesBloc, ListState<Movie>>(
                 builder: (context, state) => _buildSection(state),
@@ -81,9 +81,7 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
 
   Widget _buildSection(ListState<Movie> state) {
     return switch (state) {
-      ListLoading() => Center(
-          child: CircularProgressIndicator(),
-        ),
+      ListLoading() => Center(child: CircularProgressIndicator()),
       ListLoaded(items: final movies) => MovieList(movies),
       ListError() => Text('Failed'),
       ListEmpty() => const SizedBox.shrink(),
@@ -119,11 +117,11 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
 class MovieList extends StatelessWidget {
   final List<Movie> movies;
 
-  MovieList(this.movies);
+  const MovieList(this.movies, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 200,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -135,19 +133,13 @@ class MovieList extends StatelessWidget {
               onTap: () {
                 Navigator.pushNamed(
                   context,
-                  MovieDetailPage.ROUTE_NAME,
+                  MovieDetailPage.routeName,
                   arguments: movie.id,
                 );
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
-                child: CachedNetworkImage(
-                  imageUrl: '$BASE_IMAGE_URL${movie.posterPath}',
-                  placeholder: (context, url) => Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  errorWidget: (context, url, error) => Icon(Icons.error),
-                ),
+                child: NetworkPoster(movie.posterPath),
               ),
             ),
           );

@@ -48,67 +48,37 @@ import 'package:sqflite/sqflite.dart' as _i26;
 // ignore_for_file: subtype_of_sealed_class
 
 class _FakeEither_0<L, R> extends _i1.SmartFake implements _i2.Either<L, R> {
-  _FakeEither_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeEither_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeMovieDetailResponse_1 extends _i1.SmartFake
     implements _i3.MovieDetailResponse {
-  _FakeMovieDetailResponse_1(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeMovieDetailResponse_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeTvDetailResponse_2 extends _i1.SmartFake
     implements _i4.TvDetailResponse {
-  _FakeTvDetailResponse_2(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeTvDetailResponse_2(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeSeasonDetailResponse_3 extends _i1.SmartFake
     implements _i5.SeasonDetailResponse {
-  _FakeSeasonDetailResponse_3(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeSeasonDetailResponse_3(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeResponse_4 extends _i1.SmartFake implements _i6.Response {
-  _FakeResponse_4(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeResponse_4(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeStreamedResponse_5 extends _i1.SmartFake
     implements _i6.StreamedResponse {
-  _FakeStreamedResponse_5(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeStreamedResponse_5(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [MovieRepository].
@@ -122,175 +92,124 @@ class MockMovieRepository extends _i1.Mock implements _i7.MovieRepository {
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> getNowPlayingMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getNowPlayingMovies,
-          [],
-        ),
+        Invocation.method(#getNowPlayingMovies, []),
         returnValue:
             _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #getNowPlayingMovies,
-            [],
-          ),
-        )),
+              _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+                this,
+                Invocation.method(#getNowPlayingMovies, []),
+              ),
+            ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> getPopularMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getPopularMovies,
-          [],
-        ),
+        Invocation.method(#getPopularMovies, []),
         returnValue:
             _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #getPopularMovies,
-            [],
-          ),
-        )),
+              _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+                this,
+                Invocation.method(#getPopularMovies, []),
+              ),
+            ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> getTopRatedMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getTopRatedMovies,
-          [],
-        ),
+        Invocation.method(#getTopRatedMovies, []),
         returnValue:
             _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #getTopRatedMovies,
-            [],
-          ),
-        )),
+              _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+                this,
+                Invocation.method(#getTopRatedMovies, []),
+              ),
+            ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, _i11.MovieDetail>> getMovieDetail(
-          int? id) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getMovieDetail,
-          [id],
-        ),
-        returnValue:
-            _i8.Future<_i2.Either<_i9.Failure, _i11.MovieDetail>>.value(
-                _FakeEither_0<_i9.Failure, _i11.MovieDetail>(
-          this,
-          Invocation.method(
-            #getMovieDetail,
-            [id],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, _i11.MovieDetail>>);
+    int? id,
+  ) => (super.noSuchMethod(
+    Invocation.method(#getMovieDetail, [id]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, _i11.MovieDetail>>.value(
+      _FakeEither_0<_i9.Failure, _i11.MovieDetail>(
+        this,
+        Invocation.method(#getMovieDetail, [id]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, _i11.MovieDetail>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> getMovieRecommendations(
-          int? id) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getMovieRecommendations,
-          [id],
-        ),
-        returnValue:
-            _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #getMovieRecommendations,
-            [id],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
+    int? id,
+  ) => (super.noSuchMethod(
+    Invocation.method(#getMovieRecommendations, [id]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
+      _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+        this,
+        Invocation.method(#getMovieRecommendations, [id]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> searchMovies(
-          String? query) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #searchMovies,
-          [query],
-        ),
-        returnValue:
-            _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #searchMovies,
-            [query],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
+    String? query,
+  ) => (super.noSuchMethod(
+    Invocation.method(#searchMovies, [query]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
+      _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+        this,
+        Invocation.method(#searchMovies, [query]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, String>> saveWatchlist(
-          _i11.MovieDetail? movie) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #saveWatchlist,
-          [movie],
-        ),
-        returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
-            _FakeEither_0<_i9.Failure, String>(
-          this,
-          Invocation.method(
-            #saveWatchlist,
-            [movie],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
+    _i11.MovieDetail? movie,
+  ) => (super.noSuchMethod(
+    Invocation.method(#saveWatchlist, [movie]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
+      _FakeEither_0<_i9.Failure, String>(
+        this,
+        Invocation.method(#saveWatchlist, [movie]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, String>> removeWatchlist(
-          _i11.MovieDetail? movie) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #removeWatchlist,
-          [movie],
-        ),
-        returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
-            _FakeEither_0<_i9.Failure, String>(
-          this,
-          Invocation.method(
-            #removeWatchlist,
-            [movie],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
+    _i11.MovieDetail? movie,
+  ) => (super.noSuchMethod(
+    Invocation.method(#removeWatchlist, [movie]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
+      _FakeEither_0<_i9.Failure, String>(
+        this,
+        Invocation.method(#removeWatchlist, [movie]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
 
   @override
   _i8.Future<bool> isAddedToWatchlist(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #isAddedToWatchlist,
-          [id],
-        ),
-        returnValue: _i8.Future<bool>.value(false),
-      ) as _i8.Future<bool>);
+    Invocation.method(#isAddedToWatchlist, [id]),
+    returnValue: _i8.Future<bool>.value(false),
+  ) as _i8.Future<bool>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>> getWatchlistMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistMovies,
-          [],
-        ),
+        Invocation.method(#getWatchlistMovies, []),
         returnValue:
             _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>.value(
-                _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
-          this,
-          Invocation.method(
-            #getWatchlistMovies,
-            [],
-          ),
-        )),
+              _FakeEither_0<_i9.Failure, List<_i10.Movie>>(
+                this,
+                Invocation.method(#getWatchlistMovies, []),
+              ),
+            ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i10.Movie>>>);
 }
 
@@ -306,71 +225,52 @@ class MockMovieRemoteDataSource extends _i1.Mock
   @override
   _i8.Future<List<_i13.MovieModel>> getNowPlayingMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getNowPlayingMovies,
-          [],
+        Invocation.method(#getNowPlayingMovies, []),
+        returnValue: _i8.Future<List<_i13.MovieModel>>.value(
+          <_i13.MovieModel>[],
         ),
-        returnValue:
-            _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
       ) as _i8.Future<List<_i13.MovieModel>>);
 
   @override
   _i8.Future<List<_i13.MovieModel>> getPopularMovies() => (super.noSuchMethod(
-        Invocation.method(
-          #getPopularMovies,
-          [],
-        ),
-        returnValue:
-            _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
-      ) as _i8.Future<List<_i13.MovieModel>>);
+    Invocation.method(#getPopularMovies, []),
+    returnValue: _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
+  ) as _i8.Future<List<_i13.MovieModel>>);
 
   @override
   _i8.Future<List<_i13.MovieModel>> getTopRatedMovies() => (super.noSuchMethod(
-        Invocation.method(
-          #getTopRatedMovies,
-          [],
-        ),
-        returnValue:
-            _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
-      ) as _i8.Future<List<_i13.MovieModel>>);
+    Invocation.method(#getTopRatedMovies, []),
+    returnValue: _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
+  ) as _i8.Future<List<_i13.MovieModel>>);
 
   @override
   _i8.Future<_i3.MovieDetailResponse> getMovieDetail(int? id) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getMovieDetail,
-          [id],
-        ),
+        Invocation.method(#getMovieDetail, [id]),
         returnValue: _i8.Future<_i3.MovieDetailResponse>.value(
-            _FakeMovieDetailResponse_1(
-          this,
-          Invocation.method(
-            #getMovieDetail,
-            [id],
+          _FakeMovieDetailResponse_1(
+            this,
+            Invocation.method(#getMovieDetail, [id]),
           ),
-        )),
+        ),
       ) as _i8.Future<_i3.MovieDetailResponse>);
 
   @override
   _i8.Future<List<_i13.MovieModel>> getMovieRecommendations(int? id) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getMovieRecommendations,
-          [id],
+        Invocation.method(#getMovieRecommendations, [id]),
+        returnValue: _i8.Future<List<_i13.MovieModel>>.value(
+          <_i13.MovieModel>[],
         ),
-        returnValue:
-            _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
       ) as _i8.Future<List<_i13.MovieModel>>);
 
   @override
   _i8.Future<List<_i13.MovieModel>> searchMovies(String? query) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #searchMovies,
-          [query],
+        Invocation.method(#searchMovies, [query]),
+        returnValue: _i8.Future<List<_i13.MovieModel>>.value(
+          <_i13.MovieModel>[],
         ),
-        returnValue:
-            _i8.Future<List<_i13.MovieModel>>.value(<_i13.MovieModel>[]),
       ) as _i8.Future<List<_i13.MovieModel>>);
 }
 
@@ -386,53 +286,38 @@ class MockMovieLocalDataSource extends _i1.Mock
   @override
   _i8.Future<String> insertWatchlist(_i15.MovieTable? movie) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #insertWatchlist,
-          [movie],
-        ),
-        returnValue: _i8.Future<String>.value(_i16.dummyValue<String>(
-          this,
-          Invocation.method(
-            #insertWatchlist,
-            [movie],
+        Invocation.method(#insertWatchlist, [movie]),
+        returnValue: _i8.Future<String>.value(
+          _i16.dummyValue<String>(
+            this,
+            Invocation.method(#insertWatchlist, [movie]),
           ),
-        )),
+        ),
       ) as _i8.Future<String>);
 
   @override
   _i8.Future<String> removeWatchlist(_i15.MovieTable? movie) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #removeWatchlist,
-          [movie],
-        ),
-        returnValue: _i8.Future<String>.value(_i16.dummyValue<String>(
-          this,
-          Invocation.method(
-            #removeWatchlist,
-            [movie],
+        Invocation.method(#removeWatchlist, [movie]),
+        returnValue: _i8.Future<String>.value(
+          _i16.dummyValue<String>(
+            this,
+            Invocation.method(#removeWatchlist, [movie]),
           ),
-        )),
+        ),
       ) as _i8.Future<String>);
 
   @override
   _i8.Future<_i15.MovieTable?> getMovieById(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #getMovieById,
-          [id],
-        ),
-        returnValue: _i8.Future<_i15.MovieTable?>.value(),
-      ) as _i8.Future<_i15.MovieTable?>);
+    Invocation.method(#getMovieById, [id]),
+    returnValue: _i8.Future<_i15.MovieTable?>.value(),
+  ) as _i8.Future<_i15.MovieTable?>);
 
   @override
   _i8.Future<List<_i15.MovieTable>> getWatchlistMovies() => (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistMovies,
-          [],
-        ),
-        returnValue:
-            _i8.Future<List<_i15.MovieTable>>.value(<_i15.MovieTable>[]),
-      ) as _i8.Future<List<_i15.MovieTable>>);
+    Invocation.method(#getWatchlistMovies, []),
+    returnValue: _i8.Future<List<_i15.MovieTable>>.value(<_i15.MovieTable>[]),
+  ) as _i8.Future<List<_i15.MovieTable>>);
 }
 
 /// A class which mocks [TvRepository].
@@ -446,193 +331,132 @@ class MockTvRepository extends _i1.Mock implements _i17.TvRepository {
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> getOnTheAirTvs() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getOnTheAirTvs,
-          [],
-        ),
+        Invocation.method(#getOnTheAirTvs, []),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #getOnTheAirTvs,
-            [],
+          _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getOnTheAirTvs, []),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> getPopularTvs() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getPopularTvs,
-          [],
-        ),
+        Invocation.method(#getPopularTvs, []),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #getPopularTvs,
-            [],
+          _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getPopularTvs, []),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> getTopRatedTvs() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getTopRatedTvs,
-          [],
-        ),
+        Invocation.method(#getTopRatedTvs, []),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #getTopRatedTvs,
-            [],
+          _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getTopRatedTvs, []),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, _i19.TvDetail>> getTvDetail(int? id) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getTvDetail,
-          [id],
-        ),
+        Invocation.method(#getTvDetail, [id]),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, _i19.TvDetail>>.value(
-            _FakeEither_0<_i9.Failure, _i19.TvDetail>(
-          this,
-          Invocation.method(
-            #getTvDetail,
-            [id],
+          _FakeEither_0<_i9.Failure, _i19.TvDetail>(
+            this,
+            Invocation.method(#getTvDetail, [id]),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, _i19.TvDetail>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> getTvRecommendations(
-          int? id) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getTvRecommendations,
-          [id],
-        ),
-        returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #getTvRecommendations,
-            [id],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
+    int? id,
+  ) => (super.noSuchMethod(
+    Invocation.method(#getTvRecommendations, [id]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
+      _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+        this,
+        Invocation.method(#getTvRecommendations, [id]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, _i20.SeasonDetail>> getSeasonDetail(
     int? tvId,
     int? seasonNumber,
-  ) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getSeasonDetail,
-          [
-            tvId,
-            seasonNumber,
-          ],
-        ),
-        returnValue:
-            _i8.Future<_i2.Either<_i9.Failure, _i20.SeasonDetail>>.value(
-                _FakeEither_0<_i9.Failure, _i20.SeasonDetail>(
-          this,
-          Invocation.method(
-            #getSeasonDetail,
-            [
-              tvId,
-              seasonNumber,
-            ],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, _i20.SeasonDetail>>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#getSeasonDetail, [tvId, seasonNumber]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, _i20.SeasonDetail>>.value(
+      _FakeEither_0<_i9.Failure, _i20.SeasonDetail>(
+        this,
+        Invocation.method(#getSeasonDetail, [tvId, seasonNumber]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, _i20.SeasonDetail>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> searchTvs(String? query) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #searchTvs,
-          [query],
-        ),
+        Invocation.method(#searchTvs, [query]),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #searchTvs,
-            [query],
+          _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#searchTvs, [query]),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, String>> saveWatchlist(
-          _i19.TvDetail? tv) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #saveWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
-            _FakeEither_0<_i9.Failure, String>(
-          this,
-          Invocation.method(
-            #saveWatchlist,
-            [tv],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
+    _i19.TvDetail? tv,
+  ) => (super.noSuchMethod(
+    Invocation.method(#saveWatchlist, [tv]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
+      _FakeEither_0<_i9.Failure, String>(
+        this,
+        Invocation.method(#saveWatchlist, [tv]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, String>> removeWatchlist(
-          _i19.TvDetail? tv) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #removeWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
-            _FakeEither_0<_i9.Failure, String>(
-          this,
-          Invocation.method(
-            #removeWatchlist,
-            [tv],
-          ),
-        )),
-      ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
+    _i19.TvDetail? tv,
+  ) => (super.noSuchMethod(
+    Invocation.method(#removeWatchlist, [tv]),
+    returnValue: _i8.Future<_i2.Either<_i9.Failure, String>>.value(
+      _FakeEither_0<_i9.Failure, String>(
+        this,
+        Invocation.method(#removeWatchlist, [tv]),
+      ),
+    ),
+  ) as _i8.Future<_i2.Either<_i9.Failure, String>>);
 
   @override
   _i8.Future<bool> isAddedToWatchlist(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #isAddedToWatchlist,
-          [id],
-        ),
-        returnValue: _i8.Future<bool>.value(false),
-      ) as _i8.Future<bool>);
+    Invocation.method(#isAddedToWatchlist, [id]),
+    returnValue: _i8.Future<bool>.value(false),
+  ) as _i8.Future<bool>);
 
   @override
   _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>> getWatchlistTvs() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistTvs,
-          [],
-        ),
+        Invocation.method(#getWatchlistTvs, []),
         returnValue: _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>.value(
-            _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
-          this,
-          Invocation.method(
-            #getWatchlistTvs,
-            [],
+          _FakeEither_0<_i9.Failure, List<_i18.Tv>>(
+            this,
+            Invocation.method(#getWatchlistTvs, []),
           ),
-        )),
+        ),
       ) as _i8.Future<_i2.Either<_i9.Failure, List<_i18.Tv>>>);
 }
 
@@ -647,54 +471,34 @@ class MockTvRemoteDataSource extends _i1.Mock
 
   @override
   _i8.Future<List<_i22.TvModel>> getOnTheAirTvs() => (super.noSuchMethod(
-        Invocation.method(
-          #getOnTheAirTvs,
-          [],
-        ),
-        returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
-      ) as _i8.Future<List<_i22.TvModel>>);
+    Invocation.method(#getOnTheAirTvs, []),
+    returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
+  ) as _i8.Future<List<_i22.TvModel>>);
 
   @override
   _i8.Future<List<_i22.TvModel>> getPopularTvs() => (super.noSuchMethod(
-        Invocation.method(
-          #getPopularTvs,
-          [],
-        ),
-        returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
-      ) as _i8.Future<List<_i22.TvModel>>);
+    Invocation.method(#getPopularTvs, []),
+    returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
+  ) as _i8.Future<List<_i22.TvModel>>);
 
   @override
   _i8.Future<List<_i22.TvModel>> getTopRatedTvs() => (super.noSuchMethod(
-        Invocation.method(
-          #getTopRatedTvs,
-          [],
-        ),
-        returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
-      ) as _i8.Future<List<_i22.TvModel>>);
+    Invocation.method(#getTopRatedTvs, []),
+    returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
+  ) as _i8.Future<List<_i22.TvModel>>);
 
   @override
   _i8.Future<_i4.TvDetailResponse> getTvDetail(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #getTvDetail,
-          [id],
-        ),
-        returnValue:
-            _i8.Future<_i4.TvDetailResponse>.value(_FakeTvDetailResponse_2(
-          this,
-          Invocation.method(
-            #getTvDetail,
-            [id],
-          ),
-        )),
-      ) as _i8.Future<_i4.TvDetailResponse>);
+    Invocation.method(#getTvDetail, [id]),
+    returnValue: _i8.Future<_i4.TvDetailResponse>.value(
+      _FakeTvDetailResponse_2(this, Invocation.method(#getTvDetail, [id])),
+    ),
+  ) as _i8.Future<_i4.TvDetailResponse>);
 
   @override
   _i8.Future<List<_i22.TvModel>> getTvRecommendations(int? id) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getTvRecommendations,
-          [id],
-        ),
+        Invocation.method(#getTvRecommendations, [id]),
         returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
       ) as _i8.Future<List<_i22.TvModel>>);
 
@@ -702,35 +506,20 @@ class MockTvRemoteDataSource extends _i1.Mock
   _i8.Future<_i5.SeasonDetailResponse> getSeasonDetail(
     int? tvId,
     int? seasonNumber,
-  ) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #getSeasonDetail,
-          [
-            tvId,
-            seasonNumber,
-          ],
-        ),
-        returnValue: _i8.Future<_i5.SeasonDetailResponse>.value(
-            _FakeSeasonDetailResponse_3(
-          this,
-          Invocation.method(
-            #getSeasonDetail,
-            [
-              tvId,
-              seasonNumber,
-            ],
-          ),
-        )),
-      ) as _i8.Future<_i5.SeasonDetailResponse>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#getSeasonDetail, [tvId, seasonNumber]),
+    returnValue: _i8.Future<_i5.SeasonDetailResponse>.value(
+      _FakeSeasonDetailResponse_3(
+        this,
+        Invocation.method(#getSeasonDetail, [tvId, seasonNumber]),
+      ),
+    ),
+  ) as _i8.Future<_i5.SeasonDetailResponse>);
 
   @override
   _i8.Future<List<_i22.TvModel>> searchTvs(String? query) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #searchTvs,
-          [query],
-        ),
+        Invocation.method(#searchTvs, [query]),
         returnValue: _i8.Future<List<_i22.TvModel>>.value(<_i22.TvModel>[]),
       ) as _i8.Future<List<_i22.TvModel>>);
 }
@@ -745,51 +534,31 @@ class MockTvLocalDataSource extends _i1.Mock implements _i23.TvLocalDataSource {
 
   @override
   _i8.Future<String> insertWatchlist(_i24.TvTable? tv) => (super.noSuchMethod(
-        Invocation.method(
-          #insertWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<String>.value(_i16.dummyValue<String>(
-          this,
-          Invocation.method(
-            #insertWatchlist,
-            [tv],
-          ),
-        )),
-      ) as _i8.Future<String>);
+    Invocation.method(#insertWatchlist, [tv]),
+    returnValue: _i8.Future<String>.value(
+      _i16.dummyValue<String>(this, Invocation.method(#insertWatchlist, [tv])),
+    ),
+  ) as _i8.Future<String>);
 
   @override
   _i8.Future<String> removeWatchlist(_i24.TvTable? tv) => (super.noSuchMethod(
-        Invocation.method(
-          #removeWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<String>.value(_i16.dummyValue<String>(
-          this,
-          Invocation.method(
-            #removeWatchlist,
-            [tv],
-          ),
-        )),
-      ) as _i8.Future<String>);
+    Invocation.method(#removeWatchlist, [tv]),
+    returnValue: _i8.Future<String>.value(
+      _i16.dummyValue<String>(this, Invocation.method(#removeWatchlist, [tv])),
+    ),
+  ) as _i8.Future<String>);
 
   @override
   _i8.Future<_i24.TvTable?> getTvById(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #getTvById,
-          [id],
-        ),
-        returnValue: _i8.Future<_i24.TvTable?>.value(),
-      ) as _i8.Future<_i24.TvTable?>);
+    Invocation.method(#getTvById, [id]),
+    returnValue: _i8.Future<_i24.TvTable?>.value(),
+  ) as _i8.Future<_i24.TvTable?>);
 
   @override
   _i8.Future<List<_i24.TvTable>> getWatchlistTvs() => (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistTvs,
-          [],
-        ),
-        returnValue: _i8.Future<List<_i24.TvTable>>.value(<_i24.TvTable>[]),
-      ) as _i8.Future<List<_i24.TvTable>>);
+    Invocation.method(#getWatchlistTvs, []),
+    returnValue: _i8.Future<List<_i24.TvTable>>.value(<_i24.TvTable>[]),
+  ) as _i8.Future<List<_i24.TvTable>>);
 }
 
 /// A class which mocks [DatabaseHelper].
@@ -802,87 +571,65 @@ class MockDatabaseHelper extends _i1.Mock implements _i25.DatabaseHelper {
 
   @override
   _i8.Future<_i26.Database?> get database => (super.noSuchMethod(
-        Invocation.getter(#database),
-        returnValue: _i8.Future<_i26.Database?>.value(),
-      ) as _i8.Future<_i26.Database?>);
+    Invocation.getter(#database),
+    returnValue: _i8.Future<_i26.Database?>.value(),
+  ) as _i8.Future<_i26.Database?>);
 
   @override
   _i8.Future<int> insertWatchlist(_i15.MovieTable? movie) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #insertWatchlist,
-          [movie],
-        ),
+        Invocation.method(#insertWatchlist, [movie]),
         returnValue: _i8.Future<int>.value(0),
       ) as _i8.Future<int>);
 
   @override
   _i8.Future<int> removeWatchlist(_i15.MovieTable? movie) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #removeWatchlist,
-          [movie],
-        ),
+        Invocation.method(#removeWatchlist, [movie]),
         returnValue: _i8.Future<int>.value(0),
       ) as _i8.Future<int>);
 
   @override
   _i8.Future<Map<String, dynamic>?> getMovieById(int? id) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getMovieById,
-          [id],
-        ),
+        Invocation.method(#getMovieById, [id]),
         returnValue: _i8.Future<Map<String, dynamic>?>.value(),
       ) as _i8.Future<Map<String, dynamic>?>);
 
   @override
   _i8.Future<List<Map<String, dynamic>>> getWatchlistMovies() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistMovies,
-          [],
-        ),
+        Invocation.method(#getWatchlistMovies, []),
         returnValue: _i8.Future<List<Map<String, dynamic>>>.value(
-            <Map<String, dynamic>>[]),
+          <Map<String, dynamic>>[],
+        ),
       ) as _i8.Future<List<Map<String, dynamic>>>);
 
   @override
   _i8.Future<int> insertTvWatchlist(_i24.TvTable? tv) => (super.noSuchMethod(
-        Invocation.method(
-          #insertTvWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<int>.value(0),
-      ) as _i8.Future<int>);
+    Invocation.method(#insertTvWatchlist, [tv]),
+    returnValue: _i8.Future<int>.value(0),
+  ) as _i8.Future<int>);
 
   @override
   _i8.Future<int> removeTvWatchlist(_i24.TvTable? tv) => (super.noSuchMethod(
-        Invocation.method(
-          #removeTvWatchlist,
-          [tv],
-        ),
-        returnValue: _i8.Future<int>.value(0),
-      ) as _i8.Future<int>);
+    Invocation.method(#removeTvWatchlist, [tv]),
+    returnValue: _i8.Future<int>.value(0),
+  ) as _i8.Future<int>);
 
   @override
   _i8.Future<Map<String, dynamic>?> getTvById(int? id) => (super.noSuchMethod(
-        Invocation.method(
-          #getTvById,
-          [id],
-        ),
-        returnValue: _i8.Future<Map<String, dynamic>?>.value(),
-      ) as _i8.Future<Map<String, dynamic>?>);
+    Invocation.method(#getTvById, [id]),
+    returnValue: _i8.Future<Map<String, dynamic>?>.value(),
+  ) as _i8.Future<Map<String, dynamic>?>);
 
   @override
   _i8.Future<List<Map<String, dynamic>>> getWatchlistTvs() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getWatchlistTvs,
-          [],
-        ),
+        Invocation.method(#getWatchlistTvs, []),
         returnValue: _i8.Future<List<Map<String, dynamic>>>.value(
-            <Map<String, dynamic>>[]),
+          <Map<String, dynamic>>[],
+        ),
       ) as _i8.Future<List<Map<String, dynamic>>>);
 }
 
@@ -895,45 +642,27 @@ class MockHttpClient extends _i1.Mock implements _i6.Client {
   }
 
   @override
-  _i8.Future<_i6.Response> head(
-    Uri? url, {
-    Map<String, String>? headers,
-  }) =>
+  _i8.Future<_i6.Response> head(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #head,
-          [url],
-          {#headers: headers},
-        ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #head,
-            [url],
-            {#headers: headers},
+        Invocation.method(#head, [url], {#headers: headers}),
+        returnValue: _i8.Future<_i6.Response>.value(
+          _FakeResponse_4(
+            this,
+            Invocation.method(#head, [url], {#headers: headers}),
           ),
-        )),
+        ),
       ) as _i8.Future<_i6.Response>);
 
   @override
-  _i8.Future<_i6.Response> get(
-    Uri? url, {
-    Map<String, String>? headers,
-  }) =>
+  _i8.Future<_i6.Response> get(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #get,
-          [url],
-          {#headers: headers},
-        ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #get,
-            [url],
-            {#headers: headers},
+        Invocation.method(#get, [url], {#headers: headers}),
+        returnValue: _i8.Future<_i6.Response>.value(
+          _FakeResponse_4(
+            this,
+            Invocation.method(#get, [url], {#headers: headers}),
           ),
-        )),
+        ),
       ) as _i8.Future<_i6.Response>);
 
   @override
@@ -942,30 +671,23 @@ class MockHttpClient extends _i1.Mock implements _i6.Client {
     Map<String, String>? headers,
     Object? body,
     _i27.Encoding? encoding,
-  }) =>
-      (super.noSuchMethod(
+  }) => (super.noSuchMethod(
+    Invocation.method(
+      #post,
+      [url],
+      {#headers: headers, #body: body, #encoding: encoding},
+    ),
+    returnValue: _i8.Future<_i6.Response>.value(
+      _FakeResponse_4(
+        this,
         Invocation.method(
           #post,
           [url],
-          {
-            #headers: headers,
-            #body: body,
-            #encoding: encoding,
-          },
+          {#headers: headers, #body: body, #encoding: encoding},
         ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #post,
-            [url],
-            {
-              #headers: headers,
-              #body: body,
-              #encoding: encoding,
-            },
-          ),
-        )),
-      ) as _i8.Future<_i6.Response>);
+      ),
+    ),
+  ) as _i8.Future<_i6.Response>);
 
   @override
   _i8.Future<_i6.Response> put(
@@ -973,30 +695,23 @@ class MockHttpClient extends _i1.Mock implements _i6.Client {
     Map<String, String>? headers,
     Object? body,
     _i27.Encoding? encoding,
-  }) =>
-      (super.noSuchMethod(
+  }) => (super.noSuchMethod(
+    Invocation.method(
+      #put,
+      [url],
+      {#headers: headers, #body: body, #encoding: encoding},
+    ),
+    returnValue: _i8.Future<_i6.Response>.value(
+      _FakeResponse_4(
+        this,
         Invocation.method(
           #put,
           [url],
-          {
-            #headers: headers,
-            #body: body,
-            #encoding: encoding,
-          },
+          {#headers: headers, #body: body, #encoding: encoding},
         ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #put,
-            [url],
-            {
-              #headers: headers,
-              #body: body,
-              #encoding: encoding,
-            },
-          ),
-        )),
-      ) as _i8.Future<_i6.Response>);
+      ),
+    ),
+  ) as _i8.Future<_i6.Response>);
 
   @override
   _i8.Future<_i6.Response> patch(
@@ -1004,30 +719,23 @@ class MockHttpClient extends _i1.Mock implements _i6.Client {
     Map<String, String>? headers,
     Object? body,
     _i27.Encoding? encoding,
-  }) =>
-      (super.noSuchMethod(
+  }) => (super.noSuchMethod(
+    Invocation.method(
+      #patch,
+      [url],
+      {#headers: headers, #body: body, #encoding: encoding},
+    ),
+    returnValue: _i8.Future<_i6.Response>.value(
+      _FakeResponse_4(
+        this,
         Invocation.method(
           #patch,
           [url],
-          {
-            #headers: headers,
-            #body: body,
-            #encoding: encoding,
-          },
+          {#headers: headers, #body: body, #encoding: encoding},
         ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #patch,
-            [url],
-            {
-              #headers: headers,
-              #body: body,
-              #encoding: encoding,
-            },
-          ),
-        )),
-      ) as _i8.Future<_i6.Response>);
+      ),
+    ),
+  ) as _i8.Future<_i6.Response>);
 
   @override
   _i8.Future<_i6.Response> delete(
@@ -1035,89 +743,57 @@ class MockHttpClient extends _i1.Mock implements _i6.Client {
     Map<String, String>? headers,
     Object? body,
     _i27.Encoding? encoding,
-  }) =>
-      (super.noSuchMethod(
+  }) => (super.noSuchMethod(
+    Invocation.method(
+      #delete,
+      [url],
+      {#headers: headers, #body: body, #encoding: encoding},
+    ),
+    returnValue: _i8.Future<_i6.Response>.value(
+      _FakeResponse_4(
+        this,
         Invocation.method(
           #delete,
           [url],
-          {
-            #headers: headers,
-            #body: body,
-            #encoding: encoding,
-          },
+          {#headers: headers, #body: body, #encoding: encoding},
         ),
-        returnValue: _i8.Future<_i6.Response>.value(_FakeResponse_4(
-          this,
-          Invocation.method(
-            #delete,
-            [url],
-            {
-              #headers: headers,
-              #body: body,
-              #encoding: encoding,
-            },
-          ),
-        )),
-      ) as _i8.Future<_i6.Response>);
+      ),
+    ),
+  ) as _i8.Future<_i6.Response>);
 
   @override
-  _i8.Future<String> read(
-    Uri? url, {
-    Map<String, String>? headers,
-  }) =>
+  _i8.Future<String> read(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #read,
-          [url],
-          {#headers: headers},
-        ),
-        returnValue: _i8.Future<String>.value(_i16.dummyValue<String>(
-          this,
-          Invocation.method(
-            #read,
-            [url],
-            {#headers: headers},
+        Invocation.method(#read, [url], {#headers: headers}),
+        returnValue: _i8.Future<String>.value(
+          _i16.dummyValue<String>(
+            this,
+            Invocation.method(#read, [url], {#headers: headers}),
           ),
-        )),
+        ),
       ) as _i8.Future<String>);
 
   @override
   _i8.Future<_i28.Uint8List> readBytes(
     Uri? url, {
     Map<String, String>? headers,
-  }) =>
-      (super.noSuchMethod(
-        Invocation.method(
-          #readBytes,
-          [url],
-          {#headers: headers},
-        ),
-        returnValue: _i8.Future<_i28.Uint8List>.value(_i28.Uint8List(0)),
-      ) as _i8.Future<_i28.Uint8List>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#readBytes, [url], {#headers: headers}),
+    returnValue: _i8.Future<_i28.Uint8List>.value(_i28.Uint8List(0)),
+  ) as _i8.Future<_i28.Uint8List>);
 
   @override
   _i8.Future<_i6.StreamedResponse> send(_i6.BaseRequest? request) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #send,
-          [request],
+        Invocation.method(#send, [request]),
+        returnValue: _i8.Future<_i6.StreamedResponse>.value(
+          _FakeStreamedResponse_5(this, Invocation.method(#send, [request])),
         ),
-        returnValue:
-            _i8.Future<_i6.StreamedResponse>.value(_FakeStreamedResponse_5(
-          this,
-          Invocation.method(
-            #send,
-            [request],
-          ),
-        )),
       ) as _i8.Future<_i6.StreamedResponse>);
 
   @override
   void close() => super.noSuchMethod(
-        Invocation.method(
-          #close,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#close, []),
+    returnValueForMissingStub: null,
+  );
 }

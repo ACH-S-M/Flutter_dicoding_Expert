@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/presentation/pages/on_the_air_tvs_page.dart';
@@ -10,11 +9,12 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ditonton/presentation/widgets/network_poster.dart';
 
 class HomeTvPage extends StatefulWidget {
-  static const ROUTE_NAME = '/home-tv';
+  static const routeName = '/home-tv';
 
   const HomeTvPage({super.key});
 
@@ -34,17 +34,17 @@ class _HomeTvPageState extends State<HomeTvPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: AppDrawer(currentRoute: HomeTvPage.ROUTE_NAME),
+      drawer: AppDrawer(currentRoute: HomeTvPage.routeName),
       appBar: AppBar(
         title: Text('Ditonton TV Series'),
         actions: [
           IconButton(
             key: Key('search_tv_button'),
             onPressed: () {
-              Navigator.pushNamed(context, SearchTvPage.ROUTE_NAME);
+              Navigator.pushNamed(context, SearchTvPage.routeName);
             },
             icon: Icon(Icons.search),
-          )
+          ),
         ],
       ),
       body: Padding(
@@ -56,7 +56,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'On The Air',
                 onTap: () =>
-                    Navigator.pushNamed(context, OnTheAirTvsPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, OnTheAirTvsPage.routeName),
               ),
               BlocBuilder<OnTheAirTvsBloc, ListState<Tv>>(
                 builder: (context, state) => _buildSection(state),
@@ -64,7 +64,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'Popular',
                 onTap: () =>
-                    Navigator.pushNamed(context, PopularTvsPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, PopularTvsPage.routeName),
               ),
               BlocBuilder<PopularTvsBloc, ListState<Tv>>(
                 builder: (context, state) => _buildSection(state),
@@ -72,7 +72,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'Top Rated',
                 onTap: () =>
-                    Navigator.pushNamed(context, TopRatedTvsPage.ROUTE_NAME),
+                    Navigator.pushNamed(context, TopRatedTvsPage.routeName),
               ),
               BlocBuilder<TopRatedTvsBloc, ListState<Tv>>(
                 builder: (context, state) => _buildSection(state),
@@ -87,19 +87,19 @@ class _HomeTvPageState extends State<HomeTvPage> {
   Widget _buildSection(ListState<Tv> state) {
     return switch (state) {
       ListLoading() => SizedBox(
-          height: 200,
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        height: 200,
+        child: Center(child: CircularProgressIndicator()),
+      ),
       ListLoaded(items: final tvs) => TvList(tvs),
       ListError(:final message) => SizedBox(
-          height: 200,
-          child: Center(
-            child: Text(
-              message.isNotEmpty ? message : 'Failed',
-              textAlign: TextAlign.center,
-            ),
+        height: 200,
+        child: Center(
+          child: Text(
+            message.isNotEmpty ? message : 'Failed',
+            textAlign: TextAlign.center,
           ),
         ),
+      ),
       ListEmpty() => SizedBox(height: 200),
     };
   }
@@ -149,20 +149,16 @@ class TvList extends StatelessWidget {
               onTap: () {
                 Navigator.pushNamed(
                   context,
-                  TvDetailPage.ROUTE_NAME,
+                  TvDetailPage.routeName,
                   arguments: tv.id,
                 );
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
-                child: CachedNetworkImage(
-                  imageUrl: '$BASE_IMAGE_URL${tv.posterPath}',
+                child: NetworkPoster(
+                  tv.posterPath,
                   width: 123,
                   fit: BoxFit.cover,
-                  placeholder: (context, url) => Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  errorWidget: (context, url, error) => Icon(Icons.error),
                 ),
               ),
             ),

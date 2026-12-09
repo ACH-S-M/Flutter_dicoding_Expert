@@ -10,14 +10,17 @@ import '../../json_reader.dart';
 void main() {
   group('TvDetailResponse', () {
     test('fromJson should return a valid model', () {
-      final Map<String, dynamic> jsonMap =
-          json.decode(readJson('dummy_data/tv_detail.json'));
+      final Map<String, dynamic> jsonMap = json.decode(
+        readJson('dummy_data/tv_detail.json'),
+      );
       expect(TvDetailResponse.fromJson(jsonMap), testTvDetailResponse);
     });
 
     test('toJson should produce a map that can be parsed back', () {
-      expect(TvDetailResponse.fromJson(testTvDetailResponse.toJson()),
-          testTvDetailResponse);
+      expect(
+        TvDetailResponse.fromJson(testTvDetailResponse.toJson()),
+        testTvDetailResponse,
+      );
     });
 
     test('toEntity should return TvDetail entity with seasons', () {
@@ -36,14 +39,17 @@ void main() {
 
   group('SeasonDetailResponse', () {
     test('fromJson should return a valid model', () {
-      final Map<String, dynamic> jsonMap =
-          json.decode(readJson('dummy_data/tv_season_detail.json'));
+      final Map<String, dynamic> jsonMap = json.decode(
+        readJson('dummy_data/tv_season_detail.json'),
+      );
       expect(SeasonDetailResponse.fromJson(jsonMap), testSeasonDetailResponse);
     });
 
     test('toJson should produce a map that can be parsed back', () {
-      expect(SeasonDetailResponse.fromJson(testSeasonDetailResponse.toJson()),
-          testSeasonDetailResponse);
+      expect(
+        SeasonDetailResponse.fromJson(testSeasonDetailResponse.toJson()),
+        testSeasonDetailResponse,
+      );
     });
 
     test('toEntity should return SeasonDetail entity with episodes', () {

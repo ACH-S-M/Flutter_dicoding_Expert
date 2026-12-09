@@ -1,20 +1,23 @@
 import 'package:ditonton/data/datasources/db/database_helper.dart';
+import 'package:ditonton/data/models/movie_table.dart';
 import 'package:ditonton/data/models/tv_table.dart';
 import 'package:ditonton/injection.dart' as di;
 import 'package:ditonton/main.dart';
+import 'package:ditonton/presentation/pages/home_movie_page.dart';
+import 'package:ditonton/presentation/pages/movie_detail_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
 import 'fake_tmdb_client.dart';
 
-/// Integration test alur utama fitur TV Series:
-/// Home Movie -> drawer -> TV Series -> detail -> season & episode ->
-/// tambah watchlist -> halaman watchlist -> pencarian.
+/// Integration test alur utama aplikasi dengan API TMDB palsu:
+/// - Movie: home -> detail -> tambah/hapus watchlist -> watchlist -> pencarian.
+/// - TV Series: drawer -> detail -> season & episode -> watchlist -> pencarian.
 ///
 /// Jalankan di Android/emulator:
 ///   flutter test integration_test
@@ -31,15 +34,28 @@ void main() {
     di.locator.registerLazySingleton<http.Client>(createFakeTmdbClient);
 
     // Pastikan watchlist bersih dari run sebelumnya.
-    await DatabaseHelper().removeTvWatchlist(const TvTable(
-        id: fakeTvId, name: null, posterPath: null, overview: null));
+    final databaseHelper = DatabaseHelper();
+    await databaseHelper.removeWatchlist(
+      const MovieTable(
+        id: fakeMovieId,
+        title: null,
+        posterPath: null,
+        overview: null,
+      ),
+    );
+    await databaseHelper.removeTvWatchlist(
+      const TvTable(id: fakeTvId, name: null, posterPath: null, overview: null),
+    );
   });
 
   /// Gambar poster dimuat dari internet dan placeholder-nya beranimasi
   /// terus-menerus, jadi pumpAndSettle tidak bisa dipakai. Sebagai gantinya,
   /// pump sampai widget yang ditunggu muncul.
-  Future<void> pumpUntilFound(WidgetTester tester, Finder finder,
-      {Duration timeout = const Duration(seconds: 15)}) async {
+  Future<void> pumpUntilFound(
+    WidgetTester tester,
+    Finder finder, {
+    Duration timeout = const Duration(seconds: 15),
+  }) async {
     final end = DateTime.now().add(timeout);
     while (DateTime.now().isBefore(end)) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -63,9 +79,65 @@ void main() {
     await pumpTransition(tester);
   }
 
-  testWidgets('TV Series: browse, detail, season, watchlist, and search',
-      (tester) async {
-    await tester.pumpWidget(MyApp());
+  testWidgets('Movie: browse, detail, watchlist, and search', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    await pumpUntilFound(tester, find.byType(MovieList));
+    expect(find.byType(HomeMoviePage), findsOneWidget);
+    expect(find.text('Now Playing'), findsOneWidget);
+
+    // 1. Buka detail dari daftar "Now Playing".
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byType(MovieList).first,
+            matching: find.byType(InkWell),
+          )
+          .first,
+    );
+    await pumpUntilFound(tester, find.text(fakeMovieTitle));
+    expect(find.byType(MovieDetailPage), findsOneWidget);
+    expect(find.text('Action'), findsOneWidget);
+    expect(find.text('1h 35m'), findsOneWidget);
+
+    // 2. Tambahkan ke watchlist.
+    await pumpUntilFound(tester, find.byIcon(Icons.add));
+    await tester.tap(find.byKey(const Key('watchlist_button')));
+    await pumpUntilFound(tester, find.text('Added to Watchlist'));
+    await pumpUntilFound(tester, find.byIcon(Icons.check));
+
+    // 3. Kembali ke home, lalu pastikan movie ada di watchlist.
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await pumpTransition(tester);
+    await openDrawerItem(tester, 'Watchlist Movies');
+    await pumpUntilFound(tester, find.text(fakeMovieTitle));
+
+    // 4. Hapus dari watchlist lewat halaman detail; daftar ikut kosong.
+    await tester.tap(find.text(fakeMovieTitle));
+    await pumpUntilFound(tester, find.byIcon(Icons.check));
+    await tester.tap(find.byKey(const Key('watchlist_button')));
+    await pumpUntilFound(tester, find.text('Removed from Watchlist'));
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await pumpTransition(tester);
+    expect(find.text('Watchlist Movies'), findsOneWidget);
+    expect(find.text(fakeMovieTitle), findsNothing);
+
+    // 5. Kembali dan cari movie lewat API.
+    await tester.pageBack();
+    await pumpTransition(tester);
+    await tester.tap(find.byKey(const Key('search_movie_button')));
+    await pumpTransition(tester);
+    await tester.enterText(
+      find.byKey(const Key('search_movie_field')),
+      'movie',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await pumpUntilFound(tester, find.text(fakeSearchMovieTitle));
+  });
+
+  testWidgets('TV Series: browse, detail, season, watchlist, and search', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
     await pumpTransition(tester);
 
     // 1. Pindah ke halaman TV Series lewat drawer.
@@ -79,7 +151,9 @@ void main() {
     // 2. Buka detail dari daftar "On The Air".
     final firstPoster = find
         .descendant(
-            of: find.byType(TvList).first, matching: find.byType(InkWell))
+          of: find.byType(TvList).first,
+          matching: find.byType(InkWell),
+        )
         .first;
     await tester.tap(firstPoster);
     await pumpUntilFound(tester, find.text(fakeTvName));

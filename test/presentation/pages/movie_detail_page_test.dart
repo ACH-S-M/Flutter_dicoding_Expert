@@ -2,7 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_detail/movie_detail_bloc.dart';
 import 'package:ditonton/presentation/pages/movie_detail_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -20,9 +20,7 @@ void main() {
   Widget makeTestableWidget(Widget body) {
     return BlocProvider<MovieDetailBloc>.value(
       value: mockBloc,
-      child: MaterialApp(
-        home: body,
-      ),
+      child: MaterialApp(home: body),
     );
   }
 
@@ -31,19 +29,20 @@ void main() {
     String watchlistMessage = '',
   }) {
     return MovieDetailState(
-      movieState: RequestState.Loaded,
+      movieState: RequestState.loaded,
       movie: testMovieDetail,
-      recommendationState: RequestState.Loaded,
+      recommendationState: RequestState.loaded,
       recommendations: testMovieList,
       isAddedToWatchlist: isAdded,
       watchlistMessage: watchlistMessage,
     );
   }
 
-  testWidgets('Page should fetch detail and watchlist status on start',
-      (WidgetTester tester) async {
+  testWidgets('Page should fetch detail and watchlist status on start', (
+    WidgetTester tester,
+  ) async {
     when(() => mockBloc.state)
-        .thenReturn(const MovieDetailState(movieState: RequestState.Loading));
+        .thenReturn(const MovieDetailState(movieState: RequestState.loading));
 
     await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
 
@@ -52,12 +51,15 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
-  testWidgets('Page should display message when Error',
-      (WidgetTester tester) async {
-    when(() => mockBloc.state).thenReturn(const MovieDetailState(
-      movieState: RequestState.Error,
-      message: 'Server Failure',
-    ));
+  testWidgets('Page should display message when Error', (
+    WidgetTester tester,
+  ) async {
+    when(() => mockBloc.state).thenReturn(
+      const MovieDetailState(
+        movieState: RequestState.error,
+        message: 'Server Failure',
+      ),
+    );
 
     await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
 
@@ -65,27 +67,30 @@ void main() {
   });
 
   testWidgets(
-      'Watchlist button should display add icon when movie not added to watchlist',
-      (WidgetTester tester) async {
-    when(() => mockBloc.state).thenReturn(loadedState(isAdded: false));
+    'Watchlist button should display add icon when movie not added to watchlist',
+    (WidgetTester tester) async {
+      when(() => mockBloc.state).thenReturn(loadedState(isAdded: false));
 
-    await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
 
-    expect(find.byIcon(Icons.add), findsOneWidget);
-  });
+      expect(find.byIcon(Icons.add), findsOneWidget);
+    },
+  );
 
   testWidgets(
-      'Watchlist button should display check icon when movie is added to watchlist',
-      (WidgetTester tester) async {
-    when(() => mockBloc.state).thenReturn(loadedState(isAdded: true));
+    'Watchlist button should display check icon when movie is added to watchlist',
+    (WidgetTester tester) async {
+      when(() => mockBloc.state).thenReturn(loadedState(isAdded: true));
 
-    await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
 
-    expect(find.byIcon(Icons.check), findsOneWidget);
-  });
+      expect(find.byIcon(Icons.check), findsOneWidget);
+    },
+  );
 
-  testWidgets('Tapping watchlist button should add movie to watchlist',
-      (WidgetTester tester) async {
+  testWidgets('Tapping watchlist button should add movie to watchlist', (
+    WidgetTester tester,
+  ) async {
     when(() => mockBloc.state).thenReturn(loadedState(isAdded: false));
 
     await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
@@ -94,25 +99,30 @@ void main() {
     verify(() => mockBloc.add(AddMovieToWatchlist(testMovieDetail))).called(1);
   });
 
-  testWidgets('Tapping watchlist button should remove movie when already added',
-      (WidgetTester tester) async {
-    when(() => mockBloc.state).thenReturn(loadedState(isAdded: true));
+  testWidgets(
+    'Tapping watchlist button should remove movie when already added',
+    (WidgetTester tester) async {
+      when(() => mockBloc.state).thenReturn(loadedState(isAdded: true));
 
-    await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
-    await tester.tap(find.byType(FilledButton));
+      await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
+      await tester.tap(find.byType(FilledButton));
 
-    verify(() => mockBloc.add(RemoveMovieFromWatchlist(testMovieDetail)))
-        .called(1);
-  });
+      verify(() => mockBloc.add(RemoveMovieFromWatchlist(testMovieDetail)))
+          .called(1);
+    },
+  );
 
-  testWidgets('Page should display Snackbar when added to watchlist',
-      (WidgetTester tester) async {
+  testWidgets('Page should display Snackbar when added to watchlist', (
+    WidgetTester tester,
+  ) async {
     whenListen(
       mockBloc,
-      Stream.value(loadedState(
-        isAdded: true,
-        watchlistMessage: MovieDetailBloc.watchlistAddSuccessMessage,
-      )),
+      Stream.value(
+        loadedState(
+          isAdded: true,
+          watchlistMessage: MovieDetailBloc.watchlistAddSuccessMessage,
+        ),
+      ),
       initialState: loadedState(),
     );
 
@@ -123,8 +133,9 @@ void main() {
     expect(find.text('Added to Watchlist'), findsOneWidget);
   });
 
-  testWidgets('Page should display AlertDialog when add to watchlist failed',
-      (WidgetTester tester) async {
+  testWidgets('Page should display AlertDialog when add to watchlist failed', (
+    WidgetTester tester,
+  ) async {
     whenListen(
       mockBloc,
       Stream.value(loadedState(watchlistMessage: 'Failed')),
@@ -138,14 +149,17 @@ void main() {
     expect(find.text('Failed'), findsOneWidget);
   });
 
-  testWidgets('Page should display recommendation error message',
-      (WidgetTester tester) async {
-    when(() => mockBloc.state).thenReturn(MovieDetailState(
-      movieState: RequestState.Loaded,
-      movie: testMovieDetail,
-      recommendationState: RequestState.Error,
-      message: 'Failed to load recommendations',
-    ));
+  testWidgets('Page should display recommendation error message', (
+    WidgetTester tester,
+  ) async {
+    when(() => mockBloc.state).thenReturn(
+      MovieDetailState(
+        movieState: RequestState.loaded,
+        movie: testMovieDetail,
+        recommendationState: RequestState.error,
+        message: 'Failed to load recommendations',
+      ),
+    );
 
     await tester.pumpWidget(makeTestableWidget(MovieDetailPage(id: 1)));
 

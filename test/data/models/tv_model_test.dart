@@ -30,13 +30,16 @@ void main() {
   });
 
   group('TvResponse', () {
-    test('fromJson should return a valid model and skip items without poster',
-        () {
-      final Map<String, dynamic> jsonMap =
-          json.decode(readJson('dummy_data/tv_popular.json'));
-      final result = TvResponse.fromJson(jsonMap);
-      expect(result, const TvResponse(tvList: testTvModelList));
-    });
+    test(
+      'fromJson should return a valid model and skip items without poster',
+      () {
+        final Map<String, dynamic> jsonMap = json.decode(
+          readJson('dummy_data/tv_popular.json'),
+        );
+        final result = TvResponse.fromJson(jsonMap);
+        expect(result, const TvResponse(tvList: testTvModelList));
+      },
+    );
 
     test('toJson should return a JSON map containing proper data', () {
       final result = const TvResponse(tvList: testTvModelList).toJson();
@@ -54,7 +57,7 @@ void main() {
             'first_air_date': '2020-05-05',
             'vote_average': 1.0,
             'vote_count': 1,
-          }
+          },
         ],
       });
     });

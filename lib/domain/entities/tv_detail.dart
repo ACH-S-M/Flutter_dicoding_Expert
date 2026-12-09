@@ -41,21 +41,21 @@ class TvDetail extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        originalName,
-        overview,
-        posterPath,
-        backdropPath,
-        genres,
-        firstAirDate,
-        lastAirDate,
-        status,
-        numberOfSeasons,
-        numberOfEpisodes,
-        episodeRunTime,
-        voteAverage,
-        voteCount,
-        seasons,
-      ];
+    id,
+    name,
+    originalName,
+    overview,
+    posterPath,
+    backdropPath,
+    genres,
+    firstAirDate,
+    lastAirDate,
+    status,
+    numberOfSeasons,
+    numberOfEpisodes,
+    episodeRunTime,
+    voteAverage,
+    voteCount,
+    seasons,
+  ];
 }

@@ -42,31 +42,36 @@ class MovieDetailBloc extends Bloc<MovieDetailEvent, MovieDetailState> {
     FetchMovieDetail event,
     Emitter<MovieDetailState> emit,
   ) async {
-    emit(state.copyWith(movieState: RequestState.Loading));
+    emit(state.copyWith(movieState: RequestState.loading));
 
     final detailResult = await getMovieDetail.execute(event.id);
-    final recommendationResult =
-        await getMovieRecommendations.execute(event.id);
+    final recommendationResult = await getMovieRecommendations.execute(
+      event.id,
+    );
 
     detailResult.fold(
-      (failure) => emit(state.copyWith(
-        movieState: RequestState.Error,
-        message: failure.message,
-      )),
-      (movie) => emit(recommendationResult.fold(
-        (failure) => state.copyWith(
-          movieState: RequestState.Loaded,
-          movie: movie,
-          recommendationState: RequestState.Error,
+      (failure) => emit(
+        state.copyWith(
+          movieState: RequestState.error,
           message: failure.message,
         ),
-        (movies) => state.copyWith(
-          movieState: RequestState.Loaded,
-          movie: movie,
-          recommendationState: RequestState.Loaded,
-          recommendations: movies,
+      ),
+      (movie) => emit(
+        recommendationResult.fold(
+          (failure) => state.copyWith(
+            movieState: RequestState.loaded,
+            movie: movie,
+            recommendationState: RequestState.error,
+            message: failure.message,
+          ),
+          (movies) => state.copyWith(
+            movieState: RequestState.loaded,
+            movie: movie,
+            recommendationState: RequestState.loaded,
+            recommendations: movies,
+          ),
         ),
-      )),
+      ),
     );
   }
 
@@ -86,10 +91,9 @@ class MovieDetailBloc extends Bloc<MovieDetailEvent, MovieDetailState> {
     final result = await saveWatchlist.execute(event.movie);
     final message = result.fold((failure) => failure.message, (msg) => msg);
     final isAdded = await getWatchListStatus.execute(event.movie.id);
-    emit(state.copyWith(
-      watchlistMessage: message,
-      isAddedToWatchlist: isAdded,
-    ));
+    emit(
+      state.copyWith(watchlistMessage: message, isAddedToWatchlist: isAdded),
+    );
   }
 
   Future<void> _onRemoveFromWatchlist(
@@ -100,10 +104,9 @@ class MovieDetailBloc extends Bloc<MovieDetailEvent, MovieDetailState> {
     final result = await removeWatchlist.execute(event.movie);
     final message = result.fold((failure) => failure.message, (msg) => msg);
     final isAdded = await getWatchListStatus.execute(event.movie.id);
-    emit(state.copyWith(
-      watchlistMessage: message,
-      isAddedToWatchlist: isAdded,
-    ));
+    emit(
+      state.copyWith(watchlistMessage: message, isAddedToWatchlist: isAdded),
+    );
   }
 
   /// Kosongkan pesan watchlist sebelumnya agar pesan yang sama tetap

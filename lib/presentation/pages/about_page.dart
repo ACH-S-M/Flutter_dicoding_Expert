@@ -1,8 +1,10 @@
 import 'package:ditonton/common/constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AboutPage extends StatelessWidget {
-  static const ROUTE_NAME = '/about';
+  static const routeName = '/about';
+
+  const AboutPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,10 +17,7 @@ class AboutPage extends StatelessWidget {
                 child: Container(
                   color: kPrussianBlue,
                   child: Center(
-                    child: Image.asset(
-                      'assets/circle-g.png',
-                      width: 128,
-                    ),
+                    child: Image.asset('assets/circle-g.png', width: 128),
                   ),
                 ),
               ),
@@ -40,7 +39,7 @@ class AboutPage extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
               icon: Icon(Icons.arrow_back),
             ),
-          )
+          ),
         ],
       ),
     );

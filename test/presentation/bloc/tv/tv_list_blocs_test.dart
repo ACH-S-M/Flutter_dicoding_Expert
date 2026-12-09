@@ -63,9 +63,9 @@ void main() {
     build: () => SearchTvsBloc(searchTvs),
     stub: (query, result, {delay = Duration.zero}) =>
         when(() => searchTvs.execute(query)).thenAnswer((_) async {
-      await Future.delayed(delay);
-      return result;
-    }),
+          await Future.delayed(delay);
+          return result;
+        }),
     verifyCalled: (query) => verify(() => searchTvs.execute(query)).called(1),
     items: testTvList,
   );

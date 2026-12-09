@@ -7,9 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 sealed class SearchEvent extends Equatable {
   const SearchEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
 final class SearchQuerySubmitted extends SearchEvent {
@@ -28,17 +25,16 @@ final class SearchQuerySubmitted extends SearchEvent {
 /// ditampilkan.
 abstract class SearchListBloc<T> extends Bloc<SearchEvent, ListState<T>> {
   SearchListBloc(Future<Either<Failure, List<T>>> Function(String query) search)
-      : super(ListEmpty<T>()) {
-    on<SearchQuerySubmitted>(
-      (event, emit) async {
-        emit(ListLoading<T>());
-        final result = await search(event.query);
-        emit(result.fold(
+    : super(ListEmpty<T>()) {
+    on<SearchQuerySubmitted>((event, emit) async {
+      emit(ListLoading<T>());
+      final result = await search(event.query);
+      emit(
+        result.fold(
           (failure) => ListError<T>(failure.message),
           (items) => ListLoaded<T>(items),
-        ));
-      },
-      transformer: restartable(),
-    );
+        ),
+      );
+    }, transformer: restartable());
   }
 }

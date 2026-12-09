@@ -27,16 +27,16 @@ void main() {
   });
 
   TvDetailBloc buildBloc() => TvDetailBloc(
-        getTvDetail: getTvDetail,
-        getTvRecommendations: getTvRecommendations,
-        getWatchListStatus: getWatchListStatus,
-        saveWatchlist: saveWatchlist,
-        removeWatchlist: removeWatchlist,
-      );
+    getTvDetail: getTvDetail,
+    getTvRecommendations: getTvRecommendations,
+    getWatchListStatus: getWatchListStatus,
+    saveWatchlist: saveWatchlist,
+    removeWatchlist: removeWatchlist,
+  );
 
   test('initial state should be empty', () {
     expect(buildBloc().state, const TvDetailState());
-    expect(buildBloc().state.tvState, RequestState.Empty);
+    expect(buildBloc().state.tvState, RequestState.empty);
   });
 
   group('FetchTvDetail', () {
@@ -51,11 +51,11 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchTvDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.Loading),
+        const TvDetailState(tvState: RequestState.loading),
         TvDetailState(
-          tvState: RequestState.Loaded,
+          tvState: RequestState.loaded,
           tv: testTvDetail,
-          recommendationState: RequestState.Loaded,
+          recommendationState: RequestState.loaded,
           recommendations: testTvList,
         ),
       ],
@@ -76,9 +76,9 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchTvDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.Loading),
+        const TvDetailState(tvState: RequestState.loading),
         const TvDetailState(
-          tvState: RequestState.Error,
+          tvState: RequestState.error,
           message: 'Server Failure',
         ),
       ],
@@ -95,11 +95,11 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchTvDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.Loading),
+        const TvDetailState(tvState: RequestState.loading),
         TvDetailState(
-          tvState: RequestState.Loaded,
+          tvState: RequestState.loaded,
           tv: testTvDetail,
-          recommendationState: RequestState.Error,
+          recommendationState: RequestState.error,
           message: 'No connection',
         ),
       ],
@@ -123,11 +123,11 @@ void main() {
         ..add(const FetchTvDetail(2)),
       wait: const Duration(milliseconds: 200),
       expect: () => [
-        const TvDetailState(tvState: RequestState.Loading),
+        const TvDetailState(tvState: RequestState.loading),
         TvDetailState(
-          tvState: RequestState.Loaded,
+          tvState: RequestState.loaded,
           tv: testTvDetail,
-          recommendationState: RequestState.Loaded,
+          recommendationState: RequestState.loaded,
           recommendations: testTvList,
         ),
       ],

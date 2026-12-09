@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/episode.dart';
 import 'package:ditonton/domain/entities/season_detail.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ditonton/presentation/widgets/network_poster.dart';
 
 class TvSeasonDetailArgs {
   final int tvId;
@@ -19,7 +19,7 @@ class TvSeasonDetailArgs {
 }
 
 class TvSeasonDetailPage extends StatefulWidget {
-  static const ROUTE_NAME = '/tv-season';
+  static const routeName = '/tv-season';
 
   final TvSeasonDetailArgs args;
 
@@ -33,10 +33,12 @@ class _TvSeasonDetailPageState extends State<TvSeasonDetailPage> {
   @override
   void initState() {
     super.initState();
-    context.read<TvSeasonDetailBloc>().add(FetchTvSeasonDetail(
-          tvId: widget.args.tvId,
-          seasonNumber: widget.args.seasonNumber,
-        ));
+    context.read<TvSeasonDetailBloc>().add(
+      FetchTvSeasonDetail(
+        tvId: widget.args.tvId,
+        seasonNumber: widget.args.seasonNumber,
+      ),
+    );
   }
 
   @override
@@ -52,16 +54,17 @@ class _TvSeasonDetailPageState extends State<TvSeasonDetailPage> {
       body: BlocBuilder<TvSeasonDetailBloc, TvSeasonDetailState>(
         builder: (context, state) {
           return switch (state) {
-            TvSeasonDetailLoading() =>
-              Center(child: CircularProgressIndicator()),
+            TvSeasonDetailLoading() => Center(
+              child: CircularProgressIndicator(),
+            ),
             TvSeasonDetailLoaded(:final season) => _SeasonContent(season),
             TvSeasonDetailError(:final message) => Center(
-                key: Key('error_message'),
-                child: Text(
-                  message.isNotEmpty ? message : 'Failed to load data',
-                  textAlign: TextAlign.center,
-                ),
+              key: Key('error_message'),
+              child: Text(
+                message.isNotEmpty ? message : 'Failed to load data',
+                textAlign: TextAlign.center,
               ),
+            ),
             TvSeasonDetailEmpty() => Container(),
           };
         },
@@ -111,19 +114,11 @@ class _SeasonContent extends StatelessWidget {
                 child: SizedBox(
                   width: 90,
                   height: 135,
-                  child: season.posterPath != null
-                      ? CachedNetworkImage(
-                          imageUrl: '$BASE_IMAGE_URL${season.posterPath}',
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) =>
-                              Center(child: CircularProgressIndicator()),
-                          errorWidget: (context, url, error) =>
-                              Icon(Icons.error),
-                        )
-                      : Container(
-                          color: kGrey,
-                          child: Icon(Icons.tv, size: 40),
-                        ),
+                  child: NetworkPoster(
+                    season.posterPath,
+                    fit: BoxFit.cover,
+                    fallbackIconSize: 40,
+                  ),
                 ),
               ),
               SizedBox(width: 16),
@@ -170,7 +165,8 @@ class EpisodeCard extends StatelessWidget {
         episode.airDate!,
       if (episode.runtime != null && episode.runtime! > 0)
         '${episode.runtime}m',
-      if (episode.voteAverage > 0) '★ ${episode.voteAverage.toStringAsFixed(1)}',
+      if (episode.voteAverage > 0)
+        '★ ${episode.voteAverage.toStringAsFixed(1)}',
     ];
     return parts.join('  •  ');
   }
@@ -193,19 +189,11 @@ class EpisodeCard extends StatelessWidget {
                   child: SizedBox(
                     width: 120,
                     height: 68,
-                    child: episode.stillPath != null
-                        ? CachedNetworkImage(
-                            imageUrl: '$BASE_IMAGE_URL${episode.stillPath}',
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) =>
-                                Center(child: CircularProgressIndicator()),
-                            errorWidget: (context, url, error) =>
-                                Icon(Icons.error),
-                          )
-                        : Container(
-                            color: kGrey,
-                            child: Icon(Icons.movie_outlined),
-                          ),
+                    child: NetworkPoster(
+                      episode.stillPath,
+                      fit: BoxFit.cover,
+                      fallbackIcon: Icons.movie_outlined,
+                    ),
                   ),
                 ),
                 SizedBox(width: 12),

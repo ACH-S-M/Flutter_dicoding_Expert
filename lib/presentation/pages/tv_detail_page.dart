@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/genre.dart';
@@ -7,12 +6,13 @@ import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/domain/entities/tv_detail.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:ditonton/presentation/widgets/network_poster.dart';
 
 class TvDetailPage extends StatefulWidget {
-  static const ROUTE_NAME = '/detail-tv';
+  static const routeName = '/detail-tv';
 
   final int id;
   const TvDetailPage({super.key, required this.id});
@@ -40,12 +40,9 @@ class _TvDetailPageState extends State<TvDetailPage> {
         listener: (context, state) =>
             _showWatchlistMessage(context, state.watchlistMessage),
         builder: (context, state) {
-          if (state.tvState == RequestState.Loading) {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          } else if (state.tvState == RequestState.Loaded &&
-              state.tv != null) {
+          if (state.tvState == RequestState.loading) {
+            return Center(child: CircularProgressIndicator());
+          } else if (state.tvState == RequestState.loaded && state.tv != null) {
             return SafeArea(
               child: TvDetailContent(
                 state.tv!,
@@ -53,7 +50,7 @@ class _TvDetailPageState extends State<TvDetailPage> {
                 state.isAddedToWatchlist,
               ),
             );
-          } else if (state.tvState == RequestState.Error) {
+          } else if (state.tvState == RequestState.error) {
             return SafeArea(
               child: Center(
                 key: Key('error_message'),
@@ -81,9 +78,7 @@ class _TvDetailPageState extends State<TvDetailPage> {
       showDialog(
         context: context,
         builder: (context) {
-          return AlertDialog(
-            content: Text(message),
-          );
+          return AlertDialog(content: Text(message));
         },
       );
     }
@@ -95,22 +90,19 @@ class TvDetailContent extends StatelessWidget {
   final List<Tv> recommendations;
   final bool isAddedWatchlist;
 
-  const TvDetailContent(this.tv, this.recommendations, this.isAddedWatchlist,
-      {super.key});
+  const TvDetailContent(
+    this.tv,
+    this.recommendations,
+    this.isAddedWatchlist, {
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     return Stack(
       children: [
-        CachedNetworkImage(
-          imageUrl: '$BASE_IMAGE_URL${tv.posterPath}',
-          width: screenWidth,
-          placeholder: (context, url) => Center(
-            child: CircularProgressIndicator(),
-          ),
-          errorWidget: (context, url, error) => Icon(Icons.error),
-        ),
+        NetworkPoster(tv.posterPath, width: screenWidth),
         Container(
           margin: const EdgeInsets.only(top: 48 + 8),
           child: DraggableScrollableSheet(
@@ -121,11 +113,7 @@ class TvDetailContent extends StatelessWidget {
                   color: kRichBlack,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 ),
-                padding: const EdgeInsets.only(
-                  left: 16,
-                  top: 16,
-                  right: 16,
-                ),
+                padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
                 child: Stack(
                   children: [
                     Container(
@@ -135,18 +123,13 @@ class TvDetailContent extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              tv.name,
-                              style: kHeading5,
-                            ),
+                            Text(tv.name, style: kHeading5),
                             _WatchlistButton(
                               tv: tv,
                               isAddedWatchlist: isAddedWatchlist,
                             ),
                             if (tv.genres.isNotEmpty)
-                              Text(
-                                _showGenres(tv.genres),
-                              ),
+                              Text(_showGenres(tv.genres)),
                             SizedBox(height: 4),
                             Wrap(
                               spacing: 8,
@@ -159,10 +142,8 @@ class TvDetailContent extends StatelessWidget {
                                 RatingBarIndicator(
                                   rating: tv.voteAverage / 2,
                                   itemCount: 5,
-                                  itemBuilder: (context, index) => Icon(
-                                    Icons.star,
-                                    color: kMikadoYellow,
-                                  ),
+                                  itemBuilder: (context, index) =>
+                                      Icon(Icons.star, color: kMikadoYellow),
                                   itemSize: 24,
                                 ),
                                 SizedBox(width: 4),
@@ -175,27 +156,18 @@ class TvDetailContent extends StatelessWidget {
                               ],
                             ),
                             SizedBox(height: 16),
-                            Text(
-                              'Overview',
-                              style: kHeading6,
-                            ),
+                            Text('Overview', style: kHeading6),
                             Text(
                               tv.overview.isNotEmpty
                                   ? tv.overview
                                   : 'No overview available.',
                             ),
                             SizedBox(height: 16),
-                            Text(
-                              'Seasons',
-                              style: kHeading6,
-                            ),
+                            Text('Seasons', style: kHeading6),
                             SizedBox(height: 8),
                             _SeasonList(tv: tv),
                             SizedBox(height: 16),
-                            Text(
-                              'Recommendations',
-                              style: kHeading6,
-                            ),
+                            Text('Recommendations', style: kHeading6),
                             _buildRecommendations(),
                             SizedBox(height: 16),
                           ],
@@ -228,7 +200,7 @@ class TvDetailContent extends StatelessWidget {
               },
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -259,13 +231,11 @@ class TvDetailContent extends StatelessWidget {
   Widget _buildRecommendations() {
     return BlocBuilder<TvDetailBloc, TvDetailState>(
       builder: (context, data) {
-        if (data.recommendationState == RequestState.Loading) {
-          return Center(
-            child: CircularProgressIndicator(),
-          );
-        } else if (data.recommendationState == RequestState.Error) {
+        if (data.recommendationState == RequestState.loading) {
+          return Center(child: CircularProgressIndicator());
+        } else if (data.recommendationState == RequestState.error) {
           return Text(data.message);
-        } else if (data.recommendationState == RequestState.Loaded) {
+        } else if (data.recommendationState == RequestState.loaded) {
           if (recommendations.isEmpty) {
             return Text('No recommendations yet.');
           }
@@ -281,22 +251,16 @@ class TvDetailContent extends StatelessWidget {
                     onTap: () {
                       Navigator.pushReplacementNamed(
                         context,
-                        TvDetailPage.ROUTE_NAME,
+                        TvDetailPage.routeName,
                         arguments: tv.id,
                       );
                     },
                     child: ClipRRect(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(8),
-                      ),
-                      child: CachedNetworkImage(
-                        imageUrl: '$BASE_IMAGE_URL${tv.posterPath}',
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                      child: NetworkPoster(
+                        tv.posterPath,
                         width: 100,
                         fit: BoxFit.cover,
-                        placeholder: (context, url) => Center(
-                          child: CircularProgressIndicator(),
-                        ),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
                       ),
                     ),
                   ),
@@ -330,10 +294,8 @@ class _WatchlistButton extends StatelessWidget {
       onPressed: () {
         // Pesan hasilnya ditampilkan oleh BlocConsumer di TvDetailPage.
         context.read<TvDetailBloc>().add(
-              isAddedWatchlist
-                  ? RemoveTvFromWatchlist(tv)
-                  : AddTvToWatchlist(tv),
-            );
+          isAddedWatchlist ? RemoveTvFromWatchlist(tv) : AddTvToWatchlist(tv),
+        );
       },
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -391,7 +353,7 @@ class SeasonCard extends StatelessWidget {
         onTap: () {
           Navigator.pushNamed(
             context,
-            TvSeasonDetailPage.ROUTE_NAME,
+            TvSeasonDetailPage.routeName,
             arguments: TvSeasonDetailArgs(
               tvId: tvId,
               seasonNumber: season.seasonNumber,
@@ -405,20 +367,12 @@ class SeasonCard extends StatelessWidget {
             Expanded(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: season.posterPath != null
-                    ? CachedNetworkImage(
-                        imageUrl: '$BASE_IMAGE_URL${season.posterPath}',
-                        width: 110,
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            Center(child: CircularProgressIndicator()),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
-                      )
-                    : Container(
-                        width: 110,
-                        color: kGrey,
-                        child: Icon(Icons.tv, size: 40),
-                      ),
+                child: NetworkPoster(
+                  season.posterPath,
+                  width: 110,
+                  fit: BoxFit.cover,
+                  fallbackIconSize: 40,
+                ),
               ),
             ),
             SizedBox(height: 4),

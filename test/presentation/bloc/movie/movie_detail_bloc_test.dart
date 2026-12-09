@@ -27,16 +27,16 @@ void main() {
   });
 
   MovieDetailBloc buildBloc() => MovieDetailBloc(
-        getMovieDetail: getMovieDetail,
-        getMovieRecommendations: getMovieRecommendations,
-        getWatchListStatus: getWatchListStatus,
-        saveWatchlist: saveWatchlist,
-        removeWatchlist: removeWatchlist,
-      );
+    getMovieDetail: getMovieDetail,
+    getMovieRecommendations: getMovieRecommendations,
+    getWatchListStatus: getWatchListStatus,
+    saveWatchlist: saveWatchlist,
+    removeWatchlist: removeWatchlist,
+  );
 
   test('initial state should be empty', () {
     expect(buildBloc().state, const MovieDetailState());
-    expect(buildBloc().state.movieState, RequestState.Empty);
+    expect(buildBloc().state.movieState, RequestState.empty);
   });
 
   group('FetchMovieDetail', () {
@@ -51,11 +51,11 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchMovieDetail(tId)),
       expect: () => [
-        const MovieDetailState(movieState: RequestState.Loading),
+        const MovieDetailState(movieState: RequestState.loading),
         MovieDetailState(
-          movieState: RequestState.Loaded,
+          movieState: RequestState.loaded,
           movie: testMovieDetail,
-          recommendationState: RequestState.Loaded,
+          recommendationState: RequestState.loaded,
           recommendations: testMovieList,
         ),
       ],
@@ -76,9 +76,9 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchMovieDetail(tId)),
       expect: () => [
-        const MovieDetailState(movieState: RequestState.Loading),
+        const MovieDetailState(movieState: RequestState.loading),
         const MovieDetailState(
-          movieState: RequestState.Error,
+          movieState: RequestState.error,
           message: 'Server Failure',
         ),
       ],
@@ -95,11 +95,11 @@ void main() {
       },
       act: (bloc) => bloc.add(const FetchMovieDetail(tId)),
       expect: () => [
-        const MovieDetailState(movieState: RequestState.Loading),
+        const MovieDetailState(movieState: RequestState.loading),
         MovieDetailState(
-          movieState: RequestState.Loaded,
+          movieState: RequestState.loaded,
           movie: testMovieDetail,
-          recommendationState: RequestState.Error,
+          recommendationState: RequestState.error,
           message: 'Failed',
         ),
       ],

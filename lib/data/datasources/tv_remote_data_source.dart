@@ -18,17 +18,20 @@ abstract class TvRemoteDataSource {
 }
 
 class TvRemoteDataSourceImpl implements TvRemoteDataSource {
-  static const API_KEY = 'api_key=2174d146bb9c0eab47529b2e77d6b526';
-  static const BASE_URL = 'https://api.themoviedb.org/3';
+  static const apiKey = 'api_key=2174d146bb9c0eab47529b2e77d6b526';
+  static const baseUrl = 'https://api.themoviedb.org/3';
 
   final http.Client client;
 
   TvRemoteDataSourceImpl({required this.client});
 
   Future<http.Response> _get(String path, [String extraQuery = '']) =>
-      client.get(Uri.parse('$BASE_URL$path?$API_KEY$extraQuery'));
+      client.get(Uri.parse('$baseUrl$path?$apiKey$extraQuery'));
 
-  Future<List<TvModel>> _getTvList(String path, [String extraQuery = '']) async {
+  Future<List<TvModel>> _getTvList(
+    String path, [
+    String extraQuery = '',
+  ]) async {
     final response = await _get(path, extraQuery);
 
     if (response.statusCode == 200) {
@@ -52,8 +55,8 @@ class TvRemoteDataSourceImpl implements TvRemoteDataSource {
       _getTvList('/tv/$id/recommendations');
 
   @override
-  Future<List<TvModel>> searchTvs(String query) => _getTvList(
-      '/search/tv', '&query=${Uri.encodeQueryComponent(query)}');
+  Future<List<TvModel>> searchTvs(String query) =>
+      _getTvList('/search/tv', '&query=${Uri.encodeQueryComponent(query)}');
 
   @override
   Future<TvDetailResponse> getTvDetail(int id) async {
@@ -68,7 +71,9 @@ class TvRemoteDataSourceImpl implements TvRemoteDataSource {
 
   @override
   Future<SeasonDetailResponse> getSeasonDetail(
-      int tvId, int seasonNumber) async {
+    int tvId,
+    int seasonNumber,
+  ) async {
     final response = await _get('/tv/$tvId/season/$seasonNumber');
 
     if (response.statusCode == 200) {

@@ -40,47 +40,67 @@ void main() {
         expect(result.getOrElse(() => []), testTvList);
       });
 
-      test('should return ServerFailure when the call is unsuccessful',
-          () async {
-        when(remoteCall()).thenThrow(ServerException());
-        final result = await repoCall();
-        expect(result, equals(Left(ServerFailure(''))));
-      });
+      test(
+        'should return ServerFailure when the call is unsuccessful',
+        () async {
+          when(remoteCall()).thenThrow(ServerException());
+          final result = await repoCall();
+          expect(result, equals(Left(ServerFailure(''))));
+        },
+      );
 
-      test('should return ConnectionFailure when there is no internet',
-          () async {
-        when(remoteCall())
-            .thenThrow(SocketException('Failed to connect to the network'));
-        final result = await repoCall();
-        expect(result,
-            equals(Left(ConnectionFailure('Failed to connect to the network'))));
-      });
+      test(
+        'should return ConnectionFailure when there is no internet',
+        () async {
+          when(remoteCall())
+              .thenThrow(SocketException('Failed to connect to the network'));
+          final result = await repoCall();
+          expect(
+            result,
+            equals(Left(ConnectionFailure('Failed to connect to the network'))),
+          );
+        },
+      );
 
-      test('should return ConnectionFailure on ClientException (web)',
-          () async {
-        when(remoteCall()).thenThrow(http.ClientException('XMLHttpRequest'));
-        final result = await repoCall();
-        expect(result,
-            equals(Left(ConnectionFailure('Failed to connect to the network'))));
-      });
+      test(
+        'should return ConnectionFailure on ClientException (web)',
+        () async {
+          when(remoteCall()).thenThrow(http.ClientException('XMLHttpRequest'));
+          final result = await repoCall();
+          expect(
+            result,
+            equals(Left(ConnectionFailure('Failed to connect to the network'))),
+          );
+        },
+      );
     });
   }
 
-  testTvListEndpoint('On The Air TV Series',
-      remoteCall: () => mockRemoteDataSource.getOnTheAirTvs(),
-      repoCall: () => repository.getOnTheAirTvs());
-  testTvListEndpoint('Popular TV Series',
-      remoteCall: () => mockRemoteDataSource.getPopularTvs(),
-      repoCall: () => repository.getPopularTvs());
-  testTvListEndpoint('Top Rated TV Series',
-      remoteCall: () => mockRemoteDataSource.getTopRatedTvs(),
-      repoCall: () => repository.getTopRatedTvs());
-  testTvListEndpoint('TV Series Recommendations',
-      remoteCall: () => mockRemoteDataSource.getTvRecommendations(1),
-      repoCall: () => repository.getTvRecommendations(1));
-  testTvListEndpoint('Search TV Series',
-      remoteCall: () => mockRemoteDataSource.searchTvs('name'),
-      repoCall: () => repository.searchTvs('name'));
+  testTvListEndpoint(
+    'On The Air TV Series',
+    remoteCall: () => mockRemoteDataSource.getOnTheAirTvs(),
+    repoCall: () => repository.getOnTheAirTvs(),
+  );
+  testTvListEndpoint(
+    'Popular TV Series',
+    remoteCall: () => mockRemoteDataSource.getPopularTvs(),
+    repoCall: () => repository.getPopularTvs(),
+  );
+  testTvListEndpoint(
+    'Top Rated TV Series',
+    remoteCall: () => mockRemoteDataSource.getTopRatedTvs(),
+    repoCall: () => repository.getTopRatedTvs(),
+  );
+  testTvListEndpoint(
+    'TV Series Recommendations',
+    remoteCall: () => mockRemoteDataSource.getTvRecommendations(1),
+    repoCall: () => repository.getTvRecommendations(1),
+  );
+  testTvListEndpoint(
+    'Search TV Series',
+    remoteCall: () => mockRemoteDataSource.searchTvs('name'),
+    repoCall: () => repository.searchTvs('name'),
+  );
 
   group('Get TV Series Detail', () {
     test('should return TvDetail when the call is successful', () async {
@@ -100,8 +120,10 @@ void main() {
       when(mockRemoteDataSource.getTvDetail(1))
           .thenThrow(SocketException('Failed to connect to the network'));
       final result = await repository.getTvDetail(1);
-      expect(result,
-          equals(Left(ConnectionFailure('Failed to connect to the network'))));
+      expect(
+        result,
+        equals(Left(ConnectionFailure('Failed to connect to the network'))),
+      );
     });
   });
 
@@ -176,19 +198,20 @@ void main() {
   });
 
   group('storage errors', () {
-    test('isAddedToWatchlist should return false when storage fails',
-        () async {
+    test('isAddedToWatchlist should return false when storage fails', () async {
       when(mockLocalDataSource.getTvById(1))
           .thenThrow(DatabaseException('no plugin'));
       expect(await repository.isAddedToWatchlist(1), false);
     });
 
-    test('getWatchlistTvs should return DatabaseFailure when storage fails',
-        () async {
-      when(mockLocalDataSource.getWatchlistTvs())
-          .thenThrow(DatabaseException('no plugin'));
-      final result = await repository.getWatchlistTvs();
-      expect(result, Left(DatabaseFailure('no plugin')));
-    });
+    test(
+      'getWatchlistTvs should return DatabaseFailure when storage fails',
+      () async {
+        when(mockLocalDataSource.getWatchlistTvs())
+            .thenThrow(DatabaseException('no plugin'));
+        final result = await repository.getWatchlistTvs();
+        expect(result, Left(DatabaseFailure('no plugin')));
+      },
+    );
   });
 }

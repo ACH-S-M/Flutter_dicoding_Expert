@@ -25,14 +25,14 @@ class Episode extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        overview,
-        stillPath,
-        airDate,
-        episodeNumber,
-        seasonNumber,
-        runtime,
-        voteAverage,
-      ];
+    id,
+    name,
+    overview,
+    stillPath,
+    airDate,
+    episodeNumber,
+    seasonNumber,
+    runtime,
+    voteAverage,
+  ];
 }

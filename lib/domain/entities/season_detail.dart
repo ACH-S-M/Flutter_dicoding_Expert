@@ -21,6 +21,13 @@ class SeasonDetail extends Equatable {
   final List<Episode> episodes;
 
   @override
-  List<Object?> get props =>
-      [id, name, overview, posterPath, airDate, seasonNumber, episodes];
+  List<Object?> get props => [
+    id,
+    name,
+    overview,
+    posterPath,
+    airDate,
+    seasonNumber,
+    episodes,
+  ];
 }

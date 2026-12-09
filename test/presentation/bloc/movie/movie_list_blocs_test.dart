@@ -25,8 +25,9 @@ void main() {
   fetchListBlocTests<Movie>(
     name: 'NowPlayingMoviesBloc',
     build: () => NowPlayingMoviesBloc(getNowPlayingMovies),
-    stub: (result) => when(() => getNowPlayingMovies.execute())
-        .thenAnswer((_) async => result),
+    stub: (result) =>
+        when(() => getNowPlayingMovies.execute())
+            .thenAnswer((_) async => result),
     verifyCalled: () => verify(() => getNowPlayingMovies.execute()).called(1),
     items: testMovieList,
   );
@@ -52,8 +53,9 @@ void main() {
   fetchListBlocTests<Movie>(
     name: 'WatchlistMoviesBloc',
     build: () => WatchlistMoviesBloc(getWatchlistMovies),
-    stub: (result) => when(() => getWatchlistMovies.execute())
-        .thenAnswer((_) async => result),
+    stub: (result) =>
+        when(() => getWatchlistMovies.execute())
+            .thenAnswer((_) async => result),
     verifyCalled: () => verify(() => getWatchlistMovies.execute()).called(1),
     items: [testWatchlistMovie],
   );
@@ -63,10 +65,11 @@ void main() {
     build: () => SearchMoviesBloc(searchMovies),
     stub: (query, result, {delay = Duration.zero}) =>
         when(() => searchMovies.execute(query)).thenAnswer((_) async {
-      await Future.delayed(delay);
-      return result;
-    }),
-    verifyCalled: (query) => verify(() => searchMovies.execute(query)).called(1),
+          await Future.delayed(delay);
+          return result;
+        }),
+    verifyCalled: (query) =>
+        verify(() => searchMovies.execute(query)).called(1),
     items: testMovieList,
   );
 }

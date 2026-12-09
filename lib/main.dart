@@ -20,8 +20,8 @@ import 'package:ditonton/presentation/pages/top_rated_tvs_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_tvs_page.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ditonton/injection.dart' as di;
 
@@ -32,6 +32,8 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -65,19 +67,19 @@ class MyApp extends StatelessWidget {
         navigatorObservers: [routeObserver],
         onGenerateRoute: (RouteSettings settings) {
           switch (settings.name) {
-            case HomeMoviePage.ROUTE_NAME:
+            case HomeMoviePage.routeName:
               return MaterialPageRoute(builder: (_) => HomeMoviePage());
-            case HomeTvPage.ROUTE_NAME:
+            case HomeTvPage.routeName:
               return MaterialPageRoute(builder: (_) => HomeTvPage());
-            case OnTheAirTvsPage.ROUTE_NAME:
+            case OnTheAirTvsPage.routeName:
               return CupertinoPageRoute(builder: (_) => OnTheAirTvsPage());
-            case PopularTvsPage.ROUTE_NAME:
+            case PopularTvsPage.routeName:
               return CupertinoPageRoute(builder: (_) => PopularTvsPage());
-            case TopRatedTvsPage.ROUTE_NAME:
+            case TopRatedTvsPage.routeName:
               return CupertinoPageRoute(builder: (_) => TopRatedTvsPage());
             // Di web, refresh / hot restart membuka ulang route dari URL tanpa
             // arguments, jadi arguments dicek dulu sebelum dipakai.
-            case TvDetailPage.ROUTE_NAME:
+            case TvDetailPage.routeName:
               final args = settings.arguments;
               if (args is! int) {
                 return MaterialPageRoute(builder: (_) => HomeTvPage());
@@ -86,7 +88,7 @@ class MyApp extends StatelessWidget {
                 builder: (_) => TvDetailPage(id: args),
                 settings: settings,
               );
-            case TvSeasonDetailPage.ROUTE_NAME:
+            case TvSeasonDetailPage.routeName:
               final args = settings.arguments;
               if (args is! TvSeasonDetailArgs) {
                 return MaterialPageRoute(builder: (_) => HomeTvPage());
@@ -95,15 +97,15 @@ class MyApp extends StatelessWidget {
                 builder: (_) => TvSeasonDetailPage(args: args),
                 settings: settings,
               );
-            case SearchTvPage.ROUTE_NAME:
+            case SearchTvPage.routeName:
               return CupertinoPageRoute(builder: (_) => SearchTvPage());
-            case WatchlistTvsPage.ROUTE_NAME:
+            case WatchlistTvsPage.routeName:
               return MaterialPageRoute(builder: (_) => WatchlistTvsPage());
-            case PopularMoviesPage.ROUTE_NAME:
+            case PopularMoviesPage.routeName:
               return CupertinoPageRoute(builder: (_) => PopularMoviesPage());
-            case TopRatedMoviesPage.ROUTE_NAME:
+            case TopRatedMoviesPage.routeName:
               return CupertinoPageRoute(builder: (_) => TopRatedMoviesPage());
-            case MovieDetailPage.ROUTE_NAME:
+            case MovieDetailPage.routeName:
               final args = settings.arguments;
               if (args is! int) {
                 return MaterialPageRoute(builder: (_) => HomeMoviePage());
@@ -112,20 +114,20 @@ class MyApp extends StatelessWidget {
                 builder: (_) => MovieDetailPage(id: args),
                 settings: settings,
               );
-            case SearchPage.ROUTE_NAME:
+            case SearchPage.routeName:
               return CupertinoPageRoute(builder: (_) => SearchPage());
-            case WatchlistMoviesPage.ROUTE_NAME:
+            case WatchlistMoviesPage.routeName:
               return MaterialPageRoute(builder: (_) => WatchlistMoviesPage());
-            case AboutPage.ROUTE_NAME:
+            case AboutPage.routeName:
               return MaterialPageRoute(builder: (_) => AboutPage());
             default:
-              return MaterialPageRoute(builder: (_) {
-                return Scaffold(
-                  body: Center(
-                    child: Text('Page not found :('),
-                  ),
-                );
-              });
+              return MaterialPageRoute(
+                builder: (_) {
+                  return Scaffold(
+                    body: Center(child: Text('Page not found :(')),
+                  );
+                },
+              );
           }
         },
       ),

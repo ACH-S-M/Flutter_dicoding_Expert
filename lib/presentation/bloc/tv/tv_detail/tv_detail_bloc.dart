@@ -42,30 +42,31 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
     FetchTvDetail event,
     Emitter<TvDetailState> emit,
   ) async {
-    emit(state.copyWith(tvState: RequestState.Loading));
+    emit(state.copyWith(tvState: RequestState.loading));
 
     final detailResult = await getTvDetail.execute(event.id);
     final recommendationResult = await getTvRecommendations.execute(event.id);
 
     detailResult.fold(
-      (failure) => emit(state.copyWith(
-        tvState: RequestState.Error,
-        message: failure.message,
-      )),
-      (tv) => emit(recommendationResult.fold(
-        (failure) => state.copyWith(
-          tvState: RequestState.Loaded,
-          tv: tv,
-          recommendationState: RequestState.Error,
-          message: failure.message,
+      (failure) => emit(
+        state.copyWith(tvState: RequestState.error, message: failure.message),
+      ),
+      (tv) => emit(
+        recommendationResult.fold(
+          (failure) => state.copyWith(
+            tvState: RequestState.loaded,
+            tv: tv,
+            recommendationState: RequestState.error,
+            message: failure.message,
+          ),
+          (tvs) => state.copyWith(
+            tvState: RequestState.loaded,
+            tv: tv,
+            recommendationState: RequestState.loaded,
+            recommendations: tvs,
+          ),
         ),
-        (tvs) => state.copyWith(
-          tvState: RequestState.Loaded,
-          tv: tv,
-          recommendationState: RequestState.Loaded,
-          recommendations: tvs,
-        ),
-      )),
+      ),
     );
   }
 
@@ -85,10 +86,9 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
     final result = await saveWatchlist.execute(event.tv);
     final message = result.fold((failure) => failure.message, (msg) => msg);
     final isAdded = await getWatchListStatus.execute(event.tv.id);
-    emit(state.copyWith(
-      watchlistMessage: message,
-      isAddedToWatchlist: isAdded,
-    ));
+    emit(
+      state.copyWith(watchlistMessage: message, isAddedToWatchlist: isAdded),
+    );
   }
 
   Future<void> _onRemoveFromWatchlist(
@@ -99,10 +99,9 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
     final result = await removeWatchlist.execute(event.tv);
     final message = result.fold((failure) => failure.message, (msg) => msg);
     final isAdded = await getWatchListStatus.execute(event.tv.id);
-    emit(state.copyWith(
-      watchlistMessage: message,
-      isAddedToWatchlist: isAdded,
-    ));
+    emit(
+      state.copyWith(watchlistMessage: message, isAddedToWatchlist: isAdded),
+    );
   }
 
   /// Kosongkan pesan watchlist sebelumnya agar pesan yang sama tetap

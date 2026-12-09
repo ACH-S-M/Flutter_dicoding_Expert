@@ -16,51 +16,59 @@ void main() {
   });
 
   group('save watchlist', () {
-    test('should return success message when insert to database is success',
-        () async {
-      // arrange
-      when(mockDatabaseHelper.insertWatchlist(testMovieTable))
-          .thenAnswer((_) async => 1);
-      // act
-      final result = await dataSource.insertWatchlist(testMovieTable);
-      // assert
-      expect(result, 'Added to Watchlist');
-    });
+    test(
+      'should return success message when insert to database is success',
+      () async {
+        // arrange
+        when(mockDatabaseHelper.insertWatchlist(testMovieTable))
+            .thenAnswer((_) async => 1);
+        // act
+        final result = await dataSource.insertWatchlist(testMovieTable);
+        // assert
+        expect(result, 'Added to Watchlist');
+      },
+    );
 
-    test('should throw DatabaseException when insert to database is failed',
-        () async {
-      // arrange
-      when(mockDatabaseHelper.insertWatchlist(testMovieTable))
-          .thenThrow(Exception());
-      // act
-      final call = dataSource.insertWatchlist(testMovieTable);
-      // assert
-      expect(() => call, throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'should throw DatabaseException when insert to database is failed',
+      () async {
+        // arrange
+        when(mockDatabaseHelper.insertWatchlist(testMovieTable))
+            .thenThrow(Exception());
+        // act
+        final call = dataSource.insertWatchlist(testMovieTable);
+        // assert
+        expect(() => call, throwsA(isA<DatabaseException>()));
+      },
+    );
   });
 
   group('remove watchlist', () {
-    test('should return success message when remove from database is success',
-        () async {
-      // arrange
-      when(mockDatabaseHelper.removeWatchlist(testMovieTable))
-          .thenAnswer((_) async => 1);
-      // act
-      final result = await dataSource.removeWatchlist(testMovieTable);
-      // assert
-      expect(result, 'Removed from Watchlist');
-    });
+    test(
+      'should return success message when remove from database is success',
+      () async {
+        // arrange
+        when(mockDatabaseHelper.removeWatchlist(testMovieTable))
+            .thenAnswer((_) async => 1);
+        // act
+        final result = await dataSource.removeWatchlist(testMovieTable);
+        // assert
+        expect(result, 'Removed from Watchlist');
+      },
+    );
 
-    test('should throw DatabaseException when remove from database is failed',
-        () async {
-      // arrange
-      when(mockDatabaseHelper.removeWatchlist(testMovieTable))
-          .thenThrow(Exception());
-      // act
-      final call = dataSource.removeWatchlist(testMovieTable);
-      // assert
-      expect(() => call, throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'should throw DatabaseException when remove from database is failed',
+      () async {
+        // arrange
+        when(mockDatabaseHelper.removeWatchlist(testMovieTable))
+            .thenThrow(Exception());
+        // act
+        final call = dataSource.removeWatchlist(testMovieTable);
+        // assert
+        expect(() => call, throwsA(isA<DatabaseException>()));
+      },
+    );
   });
 
   group('Get Movie Detail By Id', () {
@@ -99,20 +107,28 @@ void main() {
   });
 
   group('storage errors', () {
-    test('getMovieById should throw DatabaseException when storage fails',
-        () async {
-      when(mockDatabaseHelper.getMovieById(1))
-          .thenThrow(Exception('no plugin'));
-      expect(
-          () => dataSource.getMovieById(1), throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'getMovieById should throw DatabaseException when storage fails',
+      () async {
+        when(mockDatabaseHelper.getMovieById(1))
+            .thenThrow(Exception('no plugin'));
+        expect(
+          () => dataSource.getMovieById(1),
+          throwsA(isA<DatabaseException>()),
+        );
+      },
+    );
 
-    test('getWatchlistMovies should throw DatabaseException when storage fails',
-        () async {
-      when(mockDatabaseHelper.getWatchlistMovies())
-          .thenThrow(Exception('no plugin'));
-      expect(() => dataSource.getWatchlistMovies(),
-          throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'getWatchlistMovies should throw DatabaseException when storage fails',
+      () async {
+        when(mockDatabaseHelper.getWatchlistMovies())
+            .thenThrow(Exception('no plugin'));
+        expect(
+          () => dataSource.getWatchlistMovies(),
+          throwsA(isA<DatabaseException>()),
+        );
+      },
+    );
   });
 }

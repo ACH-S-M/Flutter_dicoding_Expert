@@ -29,31 +29,39 @@ class SeasonDetailResponse extends Equatable {
         posterPath: json['poster_path'],
         airDate: json['air_date'],
         seasonNumber: json['season_number'] ?? 0,
-        episodes: List<EpisodeModel>.from((json['episodes'] ?? const [])
-            .map((x) => EpisodeModel.fromJson(x))),
+        episodes: List<EpisodeModel>.from(
+          (json['episodes'] ?? const []).map((x) => EpisodeModel.fromJson(x)),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'overview': overview,
-        'poster_path': posterPath,
-        'air_date': airDate,
-        'season_number': seasonNumber,
-        'episodes': List<dynamic>.from(episodes.map((x) => x.toJson())),
-      };
+    'id': id,
+    'name': name,
+    'overview': overview,
+    'poster_path': posterPath,
+    'air_date': airDate,
+    'season_number': seasonNumber,
+    'episodes': List<dynamic>.from(episodes.map((x) => x.toJson())),
+  };
 
   SeasonDetail toEntity() => SeasonDetail(
-        id: id,
-        name: name,
-        overview: overview,
-        posterPath: posterPath,
-        airDate: airDate,
-        seasonNumber: seasonNumber,
-        episodes: episodes.map((e) => e.toEntity()).toList(),
-      );
+    id: id,
+    name: name,
+    overview: overview,
+    posterPath: posterPath,
+    airDate: airDate,
+    seasonNumber: seasonNumber,
+    episodes: episodes.map((e) => e.toEntity()).toList(),
+  );
 
   @override
-  List<Object?> get props =>
-      [id, name, overview, posterPath, airDate, seasonNumber, episodes];
+  List<Object?> get props => [
+    id,
+    name,
+    overview,
+    posterPath,
+    airDate,
+    seasonNumber,
+    episodes,
+  ];
 }

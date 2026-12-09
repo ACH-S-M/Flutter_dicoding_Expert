@@ -16,39 +16,47 @@ void main() {
   });
 
   group('save watchlist', () {
-    test('should return success message when insert to database is success',
-        () async {
-      when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
-          .thenAnswer((_) async => 1);
-      final result = await dataSource.insertWatchlist(testTvTable);
-      expect(result, 'Added to Watchlist');
-    });
+    test(
+      'should return success message when insert to database is success',
+      () async {
+        when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
+            .thenAnswer((_) async => 1);
+        final result = await dataSource.insertWatchlist(testTvTable);
+        expect(result, 'Added to Watchlist');
+      },
+    );
 
-    test('should throw DatabaseException when insert to database is failed',
-        () async {
-      when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
-          .thenThrow(Exception());
-      final call = dataSource.insertWatchlist(testTvTable);
-      expect(() => call, throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'should throw DatabaseException when insert to database is failed',
+      () async {
+        when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
+            .thenThrow(Exception());
+        final call = dataSource.insertWatchlist(testTvTable);
+        expect(() => call, throwsA(isA<DatabaseException>()));
+      },
+    );
   });
 
   group('remove watchlist', () {
-    test('should return success message when remove from database is success',
-        () async {
-      when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
-          .thenAnswer((_) async => 1);
-      final result = await dataSource.removeWatchlist(testTvTable);
-      expect(result, 'Removed from Watchlist');
-    });
+    test(
+      'should return success message when remove from database is success',
+      () async {
+        when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
+            .thenAnswer((_) async => 1);
+        final result = await dataSource.removeWatchlist(testTvTable);
+        expect(result, 'Removed from Watchlist');
+      },
+    );
 
-    test('should throw DatabaseException when remove from database is failed',
-        () async {
-      when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
-          .thenThrow(Exception());
-      final call = dataSource.removeWatchlist(testTvTable);
-      expect(() => call, throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'should throw DatabaseException when remove from database is failed',
+      () async {
+        when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
+            .thenThrow(Exception());
+        final call = dataSource.removeWatchlist(testTvTable);
+        expect(() => call, throwsA(isA<DatabaseException>()));
+      },
+    );
   });
 
   group('Get TV Series By Id', () {
@@ -75,18 +83,27 @@ void main() {
   });
 
   group('storage errors', () {
-    test('getTvById should throw DatabaseException when storage fails',
-        () async {
-      when(mockDatabaseHelper.getTvById(1)).thenThrow(Exception('no plugin'));
-      expect(() => dataSource.getTvById(1), throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'getTvById should throw DatabaseException when storage fails',
+      () async {
+        when(mockDatabaseHelper.getTvById(1)).thenThrow(Exception('no plugin'));
+        expect(
+          () => dataSource.getTvById(1),
+          throwsA(isA<DatabaseException>()),
+        );
+      },
+    );
 
-    test('getWatchlistTvs should throw DatabaseException when storage fails',
-        () async {
-      when(mockDatabaseHelper.getWatchlistTvs())
-          .thenThrow(Exception('no plugin'));
-      expect(() => dataSource.getWatchlistTvs(),
-          throwsA(isA<DatabaseException>()));
-    });
+    test(
+      'getWatchlistTvs should throw DatabaseException when storage fails',
+      () async {
+        when(mockDatabaseHelper.getWatchlistTvs())
+            .thenThrow(Exception('no plugin'));
+        expect(
+          () => dataSource.getWatchlistTvs(),
+          throwsA(isA<DatabaseException>()),
+        );
+      },
+    );
   });
 }

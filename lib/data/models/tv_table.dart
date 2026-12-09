@@ -16,32 +16,32 @@ class TvTable extends Equatable {
   });
 
   factory TvTable.fromEntity(TvDetail tv) => TvTable(
-        id: tv.id,
-        name: tv.name,
-        posterPath: tv.posterPath,
-        overview: tv.overview,
-      );
+    id: tv.id,
+    name: tv.name,
+    posterPath: tv.posterPath,
+    overview: tv.overview,
+  );
 
   factory TvTable.fromMap(Map<String, dynamic> map) => TvTable(
-        id: map['id'],
-        name: map['name'],
-        posterPath: map['posterPath'],
-        overview: map['overview'],
-      );
+    id: map['id'],
+    name: map['name'],
+    posterPath: map['posterPath'],
+    overview: map['overview'],
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'posterPath': posterPath,
-        'overview': overview,
-      };
+    'id': id,
+    'name': name,
+    'posterPath': posterPath,
+    'overview': overview,
+  };
 
   Tv toEntity() => Tv.watchlist(
-        id: id,
-        name: name,
-        overview: overview,
-        posterPath: posterPath,
-      );
+    id: id,
+    name: name,
+    overview: overview,
+    posterPath: posterPath,
+  );
 
   @override
   List<Object?> get props => [id, name, posterPath, overview];

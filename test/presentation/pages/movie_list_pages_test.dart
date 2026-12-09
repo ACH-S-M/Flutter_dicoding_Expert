@@ -8,7 +8,7 @@ import 'package:ditonton/presentation/pages/home_movie_page.dart';
 import 'package:ditonton/presentation/pages/search_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_movies_page.dart';
 import 'package:ditonton/presentation/widgets/movie_card_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -59,8 +59,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNWidgets(3));
     });
 
-    testWidgets('should display three movie lists when loaded',
-        (tester) async {
+    testWidgets('should display three movie lists when loaded', (tester) async {
       arrange(ListLoaded<Movie>(testMovieList));
       await tester.pumpWidget(makeTestableWidget());
       expect(find.text('Now Playing'), findsOneWidget);
@@ -125,8 +124,7 @@ void main() {
       await tester.pumpWidget(makeTestableWidget());
       await tester.enterText(find.byType(TextField), 'spiderman');
       await tester.testTextInput.receiveAction(TextInputAction.search);
-      verify(() => bloc.add(const SearchQuerySubmitted('spiderman')))
-          .called(1);
+      verify(() => bloc.add(const SearchQuerySubmitted('spiderman'))).called(1);
     });
 
     testWidgets('should display progress bar when loading', (tester) async {

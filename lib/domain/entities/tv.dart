@@ -20,13 +20,13 @@ class Tv extends Equatable {
     required this.name,
     required this.overview,
     required this.posterPath,
-  })  : originalName = null,
-        backdropPath = null,
-        genreIds = null,
-        popularity = null,
-        firstAirDate = null,
-        voteAverage = null,
-        voteCount = null;
+  }) : originalName = null,
+       backdropPath = null,
+       genreIds = null,
+       popularity = null,
+       firstAirDate = null,
+       voteAverage = null,
+       voteCount = null;
 
   final int id;
   final String? name;
@@ -42,16 +42,16 @@ class Tv extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        originalName,
-        overview,
-        posterPath,
-        backdropPath,
-        genreIds,
-        popularity,
-        firstAirDate,
-        voteAverage,
-        voteCount,
-      ];
+    id,
+    name,
+    originalName,
+    overview,
+    posterPath,
+    backdropPath,
+    genreIds,
+    popularity,
+    firstAirDate,
+    voteAverage,
+    voteCount,
+  ];
 }

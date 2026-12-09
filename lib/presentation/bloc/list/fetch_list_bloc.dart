@@ -23,14 +23,16 @@ final class FetchListRequested extends FetchListEvent {
 /// ketika dicari lewat `context.read` / `BlocBuilder`.
 abstract class FetchListBloc<T> extends Bloc<FetchListEvent, ListState<T>> {
   FetchListBloc(Future<Either<Failure, List<T>>> Function() fetch)
-      : super(ListEmpty<T>()) {
+    : super(ListEmpty<T>()) {
     on<FetchListRequested>((event, emit) async {
       emit(ListLoading<T>());
       final result = await fetch();
-      emit(result.fold(
-        (failure) => ListError<T>(failure.message),
-        (items) => ListLoaded<T>(items),
-      ));
+      emit(
+        result.fold(
+          (failure) => ListError<T>(failure.message),
+          (items) => ListLoaded<T>(items),
+        ),
+      );
     });
   }
 }

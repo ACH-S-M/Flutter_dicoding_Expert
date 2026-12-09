@@ -3,11 +3,11 @@ import 'package:ditonton/presentation/pages/home_movie_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_movies_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_tvs_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppDrawer extends StatelessWidget {
-  /// Route halaman utama yang sedang aktif ([HomeMoviePage.ROUTE_NAME] atau
-  /// [HomeTvPage.ROUTE_NAME]).
+  /// Route halaman utama yang sedang aktif ([HomeMoviePage.routeName] atau
+  /// [HomeTvPage.routeName]).
   final String currentRoute;
 
   const AppDrawer({super.key, required this.currentRoute});
@@ -33,28 +33,26 @@ class AppDrawer extends StatelessWidget {
             ),
             accountName: Text('Ditonton'),
             accountEmail: Text('ditonton@dicoding.com'),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade900,
-            ),
+            decoration: BoxDecoration(color: Colors.grey.shade900),
           ),
           ListTile(
             leading: Icon(Icons.movie),
             title: Text('Movies'),
-            selected: currentRoute == HomeMoviePage.ROUTE_NAME,
-            onTap: () => _openHome(context, HomeMoviePage.ROUTE_NAME),
+            selected: currentRoute == HomeMoviePage.routeName,
+            onTap: () => _openHome(context, HomeMoviePage.routeName),
           ),
           ListTile(
             leading: Icon(Icons.live_tv),
             title: Text('TV Series'),
-            selected: currentRoute == HomeTvPage.ROUTE_NAME,
-            onTap: () => _openHome(context, HomeTvPage.ROUTE_NAME),
+            selected: currentRoute == HomeTvPage.routeName,
+            onTap: () => _openHome(context, HomeTvPage.routeName),
           ),
           ListTile(
             leading: Icon(Icons.save_alt),
             title: Text('Watchlist Movies'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, WatchlistMoviesPage.ROUTE_NAME);
+              Navigator.pushNamed(context, WatchlistMoviesPage.routeName);
             },
           ),
           ListTile(
@@ -62,7 +60,7 @@ class AppDrawer extends StatelessWidget {
             title: Text('Watchlist TV Series'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, WatchlistTvsPage.ROUTE_NAME);
+              Navigator.pushNamed(context, WatchlistTvsPage.routeName);
             },
           ),
           ListTile(
@@ -70,7 +68,7 @@ class AppDrawer extends StatelessWidget {
             title: Text('About'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, AboutPage.ROUTE_NAME);
+              Navigator.pushNamed(context, AboutPage.routeName);
             },
           ),
         ],

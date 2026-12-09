@@ -13,9 +13,9 @@ class TvDetailState extends Equatable {
   final String watchlistMessage;
 
   const TvDetailState({
-    this.tvState = RequestState.Empty,
+    this.tvState = RequestState.empty,
     this.tv,
-    this.recommendationState = RequestState.Empty,
+    this.recommendationState = RequestState.empty,
     this.recommendations = const [],
     this.message = '',
     this.isAddedToWatchlist = false,
@@ -44,12 +44,12 @@ class TvDetailState extends Equatable {
 
   @override
   List<Object?> get props => [
-        tvState,
-        tv,
-        recommendationState,
-        recommendations,
-        message,
-        isAddedToWatchlist,
-        watchlistMessage,
-      ];
+    tvState,
+    tv,
+    recommendationState,
+    recommendations,
+    message,
+    isAddedToWatchlist,
+    watchlistMessage,
+  ];
 }

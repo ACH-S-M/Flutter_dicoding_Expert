@@ -3,7 +3,7 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/pages/top_rated_movies_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -20,14 +20,13 @@ void main() {
   Widget makeTestableWidget(Widget body) {
     return BlocProvider<TopRatedMoviesBloc>.value(
       value: mockBloc,
-      child: MaterialApp(
-        home: body,
-      ),
+      child: MaterialApp(home: body),
     );
   }
 
-  testWidgets('Page should display progress bar when loading',
-      (WidgetTester tester) async {
+  testWidgets('Page should display progress bar when loading', (
+    WidgetTester tester,
+  ) async {
     when(() => mockBloc.state).thenReturn(const ListLoading<Movie>());
 
     final progressFinder = find.byType(CircularProgressIndicator);
@@ -40,8 +39,9 @@ void main() {
     verify(() => mockBloc.add(const FetchListRequested())).called(1);
   });
 
-  testWidgets('Page should display when data is loaded',
-      (WidgetTester tester) async {
+  testWidgets('Page should display when data is loaded', (
+    WidgetTester tester,
+  ) async {
     when(() => mockBloc.state).thenReturn(const ListLoaded<Movie>(<Movie>[]));
 
     final listViewFinder = find.byType(ListView);
@@ -51,8 +51,9 @@ void main() {
     expect(listViewFinder, findsOneWidget);
   });
 
-  testWidgets('Page should display text with message when Error',
-      (WidgetTester tester) async {
+  testWidgets('Page should display text with message when Error', (
+    WidgetTester tester,
+  ) async {
     when(() => mockBloc.state)
         .thenReturn(const ListError<Movie>('Error message'));
 

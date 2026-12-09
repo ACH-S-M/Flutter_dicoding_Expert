@@ -12,7 +12,8 @@ import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_
 
 // Mock BLoC (bloc_test) untuk widget test halaman.
 
-class MockNowPlayingMoviesBloc extends MockBloc<FetchListEvent, ListState<Movie>>
+class MockNowPlayingMoviesBloc
+    extends MockBloc<FetchListEvent, ListState<Movie>>
     implements NowPlayingMoviesBloc {}
 
 class MockPopularMoviesBloc extends MockBloc<FetchListEvent, ListState<Movie>>

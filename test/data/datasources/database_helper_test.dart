@@ -23,8 +23,9 @@ void main() {
 
       await databaseHelper.insertWatchlist(testMovieTable);
       expect(await databaseHelper.getMovieById(1), testMovieTable.toJson());
-      expect(await databaseHelper.getWatchlistMovies(),
-          [testMovieTable.toJson()]);
+      expect(await databaseHelper.getWatchlistMovies(), [
+        testMovieTable.toJson(),
+      ]);
 
       expect(await databaseHelper.removeWatchlist(testMovieTable), 1);
       expect(await databaseHelper.getMovieById(1), isNull);

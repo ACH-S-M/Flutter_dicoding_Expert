@@ -12,18 +12,19 @@ class TvSeasonDetailBloc
   final GetSeasonDetail getSeasonDetail;
 
   TvSeasonDetailBloc({required this.getSeasonDetail})
-      : super(const TvSeasonDetailEmpty()) {
-    on<FetchTvSeasonDetail>(
-      (event, emit) async {
-        emit(const TvSeasonDetailLoading());
-        final result =
-            await getSeasonDetail.execute(event.tvId, event.seasonNumber);
-        emit(result.fold(
+    : super(const TvSeasonDetailEmpty()) {
+    on<FetchTvSeasonDetail>((event, emit) async {
+      emit(const TvSeasonDetailLoading());
+      final result = await getSeasonDetail.execute(
+        event.tvId,
+        event.seasonNumber,
+      );
+      emit(
+        result.fold(
           (failure) => TvSeasonDetailError(failure.message),
           (season) => TvSeasonDetailLoaded(season),
-        ));
-      },
-      transformer: restartable(),
-    );
+        ),
+      );
+    }, transformer: restartable());
   }
 }

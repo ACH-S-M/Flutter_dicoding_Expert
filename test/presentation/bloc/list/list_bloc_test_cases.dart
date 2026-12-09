@@ -67,7 +67,8 @@ void searchListBlocTests<T>({
     String query,
     Either<Failure, List<T>> result, {
     Duration delay,
-  }) stub,
+  })
+  stub,
   required void Function(String query) verifyCalled,
   required List<T> items,
 }) {
