@@ -1,7 +1,10 @@
-import 'package:ditonton/presentation/provider/popular_tvs_notifier.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
+import 'package:ditonton/presentation/bloc/list/list_state.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PopularTvsPage extends StatefulWidget {
   static const ROUTE_NAME = '/popular-tv';
@@ -16,8 +19,7 @@ class _PopularTvsPageState extends State<PopularTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-        () => Provider.of<PopularTvsNotifier>(context, listen: false).fetchPopularTvs());
+    context.read<PopularTvsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -28,12 +30,8 @@ class _PopularTvsPageState extends State<PopularTvsPage> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Consumer<PopularTvsNotifier>(
-          builder: (context, data, child) => TvListView(
-            state: data.state,
-            tvs: data.tvs,
-            message: data.message,
-          ),
+        child: BlocBuilder<PopularTvsBloc, ListState<Tv>>(
+          builder: (context, state) => TvListView(state: state),
         ),
       ),
     );

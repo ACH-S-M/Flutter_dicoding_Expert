@@ -1,8 +1,11 @@
 import 'package:ditonton/common/utils.dart';
-import 'package:ditonton/presentation/provider/watchlist_tv_notifier.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
+import 'package:ditonton/presentation/bloc/list/list_state.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class WatchlistTvsPage extends StatefulWidget {
   static const ROUTE_NAME = '/watchlist-tv';
@@ -17,9 +20,7 @@ class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<WatchlistTvNotifier>(context, listen: false)
-            .fetchWatchlistTvs());
+    context.read<WatchlistTvsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -30,8 +31,7 @@ class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
 
   @override
   void didPopNext() {
-    Provider.of<WatchlistTvNotifier>(context, listen: false)
-        .fetchWatchlistTvs();
+    context.read<WatchlistTvsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -42,11 +42,9 @@ class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Consumer<WatchlistTvNotifier>(
-          builder: (context, data, child) => TvListView(
-            state: data.state,
-            tvs: data.tvs,
-            message: data.message,
+        child: BlocBuilder<WatchlistTvsBloc, ListState<Tv>>(
+          builder: (context, state) => TvListView(
+            state: state,
             emptyMessage: 'Your TV series watchlist is empty',
           ),
         ),

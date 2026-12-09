@@ -6,10 +6,10 @@ import 'package:ditonton/domain/entities/season.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/domain/entities/tv_detail.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
-import 'package:ditonton/presentation/provider/tv_detail_notifier.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:provider/provider.dart';
 
 class TvDetailPage extends StatefulWidget {
   static const ROUTE_NAME = '/detail-tv';
@@ -25,38 +25,41 @@ class _TvDetailPageState extends State<TvDetailPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      Provider.of<TvDetailNotifier>(context, listen: false)
-          .fetchTvDetail(widget.id);
-      Provider.of<TvDetailNotifier>(context, listen: false)
-          .loadWatchlistStatus(widget.id);
-    });
+    context.read<TvDetailBloc>()
+      ..add(FetchTvDetail(widget.id))
+      ..add(LoadTvWatchlistStatus(widget.id));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer<TvDetailNotifier>(
-        builder: (context, provider, child) {
-          if (provider.tvState == RequestState.Loading) {
+      body: BlocConsumer<TvDetailBloc, TvDetailState>(
+        listenWhen: (previous, current) =>
+            previous.watchlistMessage != current.watchlistMessage &&
+            current.watchlistMessage.isNotEmpty,
+        listener: (context, state) =>
+            _showWatchlistMessage(context, state.watchlistMessage),
+        builder: (context, state) {
+          if (state.tvState == RequestState.Loading) {
             return Center(
               child: CircularProgressIndicator(),
             );
-          } else if (provider.tvState == RequestState.Loaded) {
+          } else if (state.tvState == RequestState.Loaded &&
+              state.tv != null) {
             return SafeArea(
               child: TvDetailContent(
-                provider.tv,
-                provider.tvRecommendations,
-                provider.isAddedToWatchlist,
+                state.tv!,
+                state.recommendations,
+                state.isAddedToWatchlist,
               ),
             );
-          } else if (provider.tvState == RequestState.Error) {
+          } else if (state.tvState == RequestState.Error) {
             return SafeArea(
               child: Center(
                 key: Key('error_message'),
                 child: Text(
-                  provider.message.isNotEmpty
-                      ? provider.message
+                  state.message.isNotEmpty
+                      ? state.message
                       : 'Failed to load data',
                   textAlign: TextAlign.center,
                 ),
@@ -67,6 +70,23 @@ class _TvDetailPageState extends State<TvDetailPage> {
         },
       ),
     );
+  }
+
+  void _showWatchlistMessage(BuildContext context, String message) {
+    if (message == TvDetailBloc.watchlistAddSuccessMessage ||
+        message == TvDetailBloc.watchlistRemoveSuccessMessage) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    } else {
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            content: Text(message),
+          );
+        },
+      );
+    }
   }
 }
 
@@ -237,8 +257,8 @@ class TvDetailContent extends StatelessWidget {
   }
 
   Widget _buildRecommendations() {
-    return Consumer<TvDetailNotifier>(
-      builder: (context, data, child) {
+    return BlocBuilder<TvDetailBloc, TvDetailState>(
+      builder: (context, data) {
         if (data.recommendationState == RequestState.Loading) {
           return Center(
             child: CircularProgressIndicator(),
@@ -307,31 +327,13 @@ class _WatchlistButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       key: Key('watchlist_button'),
-      onPressed: () async {
-        final notifier = Provider.of<TvDetailNotifier>(context, listen: false);
-        if (!isAddedWatchlist) {
-          await notifier.addWatchlist(tv);
-        } else {
-          await notifier.removeFromWatchlist(tv);
-        }
-
-        if (!context.mounted) return;
-        final message = notifier.watchlistMessage;
-
-        if (message == TvDetailNotifier.watchlistAddSuccessMessage ||
-            message == TvDetailNotifier.watchlistRemoveSuccessMessage) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(message)));
-        } else {
-          showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                content: Text(message),
-              );
-            },
-          );
-        }
+      onPressed: () {
+        // Pesan hasilnya ditampilkan oleh BlocConsumer di TvDetailPage.
+        context.read<TvDetailBloc>().add(
+              isAddedWatchlist
+                  ? RemoveTvFromWatchlist(tv)
+                  : AddTvToWatchlist(tv),
+            );
       },
       child: Row(
         mainAxisSize: MainAxisSize.min,

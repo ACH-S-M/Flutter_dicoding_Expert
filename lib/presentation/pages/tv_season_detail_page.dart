@@ -1,11 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
-import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/episode.dart';
 import 'package:ditonton/domain/entities/season_detail.dart';
-import 'package:ditonton/presentation/provider/tv_season_detail_notifier.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TvSeasonDetailArgs {
   final int tvId;
@@ -34,9 +33,10 @@ class _TvSeasonDetailPageState extends State<TvSeasonDetailPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<TvSeasonDetailNotifier>(context, listen: false)
-            .fetchSeasonDetail(widget.args.tvId, widget.args.seasonNumber));
+    context.read<TvSeasonDetailBloc>().add(FetchTvSeasonDetail(
+          tvId: widget.args.tvId,
+          seasonNumber: widget.args.seasonNumber,
+        ));
   }
 
   @override
@@ -49,23 +49,21 @@ class _TvSeasonDetailPageState extends State<TvSeasonDetailPage> {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      body: Consumer<TvSeasonDetailNotifier>(
-        builder: (context, data, child) {
-          if (data.state == RequestState.Loading) {
-            return Center(child: CircularProgressIndicator());
-          } else if (data.state == RequestState.Loaded &&
-              data.seasonDetail != null) {
-            return _SeasonContent(data.seasonDetail!);
-          } else if (data.state == RequestState.Error) {
-            return Center(
-              key: Key('error_message'),
-              child: Text(
-                data.message.isNotEmpty ? data.message : 'Failed to load data',
-                textAlign: TextAlign.center,
+      body: BlocBuilder<TvSeasonDetailBloc, TvSeasonDetailState>(
+        builder: (context, state) {
+          return switch (state) {
+            TvSeasonDetailLoading() =>
+              Center(child: CircularProgressIndicator()),
+            TvSeasonDetailLoaded(:final season) => _SeasonContent(season),
+            TvSeasonDetailError(:final message) => Center(
+                key: Key('error_message'),
+                child: Text(
+                  message.isNotEmpty ? message : 'Failed to load data',
+                  textAlign: TextAlign.center,
+                ),
               ),
-            );
-          }
-          return Container();
+            TvSeasonDetailEmpty() => Container(),
+          };
         },
       ),
     );

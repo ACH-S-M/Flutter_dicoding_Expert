@@ -1,16 +1,17 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ditonton/common/constants.dart';
-import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/presentation/pages/on_the_air_tvs_page.dart';
 import 'package:ditonton/presentation/pages/popular_tvs_page.dart';
 import 'package:ditonton/presentation/pages/search_tv_page.dart';
 import 'package:ditonton/presentation/pages/top_rated_tvs_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
-import 'package:ditonton/presentation/provider/tv_list_notifier.dart';
+import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
+import 'package:ditonton/presentation/bloc/list/list_state.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeTvPage extends StatefulWidget {
   static const ROUTE_NAME = '/home-tv';
@@ -25,10 +26,9 @@ class _HomeTvPageState extends State<HomeTvPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => Provider.of<TvListNotifier>(context, listen: false)
-      ..fetchOnTheAirTvs()
-      ..fetchPopularTvs()
-      ..fetchTopRatedTvs());
+    context.read<OnTheAirTvsBloc>().add(const FetchListRequested());
+    context.read<PopularTvsBloc>().add(const FetchListRequested());
+    context.read<TopRatedTvsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -58,36 +58,24 @@ class _HomeTvPageState extends State<HomeTvPage> {
                 onTap: () =>
                     Navigator.pushNamed(context, OnTheAirTvsPage.ROUTE_NAME),
               ),
-              Consumer<TvListNotifier>(
-                builder: (context, data, child) => _buildSection(
-                  data.onTheAirState,
-                  data.onTheAirTvs,
-                  data.message,
-                ),
+              BlocBuilder<OnTheAirTvsBloc, ListState<Tv>>(
+                builder: (context, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Popular',
                 onTap: () =>
                     Navigator.pushNamed(context, PopularTvsPage.ROUTE_NAME),
               ),
-              Consumer<TvListNotifier>(
-                builder: (context, data, child) => _buildSection(
-                  data.popularTvsState,
-                  data.popularTvs,
-                  data.message,
-                ),
+              BlocBuilder<PopularTvsBloc, ListState<Tv>>(
+                builder: (context, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Top Rated',
                 onTap: () =>
                     Navigator.pushNamed(context, TopRatedTvsPage.ROUTE_NAME),
               ),
-              Consumer<TvListNotifier>(
-                builder: (context, data, child) => _buildSection(
-                  data.topRatedTvsState,
-                  data.topRatedTvs,
-                  data.message,
-                ),
+              BlocBuilder<TopRatedTvsBloc, ListState<Tv>>(
+                builder: (context, state) => _buildSection(state),
               ),
             ],
           ),
@@ -96,26 +84,24 @@ class _HomeTvPageState extends State<HomeTvPage> {
     );
   }
 
-  Widget _buildSection(RequestState state, List<Tv> tvs, String message) {
-    if (state == RequestState.Loading) {
-      return SizedBox(
-        height: 200,
-        child: Center(child: CircularProgressIndicator()),
-      );
-    } else if (state == RequestState.Loaded) {
-      return TvList(tvs);
-    } else if (state == RequestState.Error) {
-      return SizedBox(
-        height: 200,
-        child: Center(
-          child: Text(
-            message.isNotEmpty ? message : 'Failed',
-            textAlign: TextAlign.center,
+  Widget _buildSection(ListState<Tv> state) {
+    return switch (state) {
+      ListLoading() => SizedBox(
+          height: 200,
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ListLoaded(items: final tvs) => TvList(tvs),
+      ListError(:final message) => SizedBox(
+          height: 200,
+          child: Center(
+            child: Text(
+              message.isNotEmpty ? message : 'Failed',
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
-      );
-    }
-    return SizedBox(height: 200);
+      ListEmpty() => SizedBox(height: 200),
+    };
   }
 
   Widget _buildSubHeading({required String title, required Function() onTap}) {

@@ -1,35 +1,33 @@
+import 'package:bloc_test/bloc_test.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/season_detail.dart';
 import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_bloc.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
-import 'package:ditonton/presentation/provider/tv_detail_notifier.dart';
-import 'package:ditonton/presentation/provider/tv_season_detail_notifier.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
-import 'package:mockito/mockito.dart';
-import 'package:provider/provider.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../dummy_data/dummy_tv_objects.dart';
-import 'tv_detail_page_test.mocks.dart';
+import '../../helpers/mock_blocs.dart';
 
-@GenerateMocks([TvDetailNotifier, TvSeasonDetailNotifier])
 void main() {
-  late MockTvDetailNotifier mockNotifier;
-  late MockTvSeasonDetailNotifier mockSeasonNotifier;
+  late MockTvDetailBloc mockBloc;
+  late MockTvSeasonDetailBloc mockSeasonBloc;
 
   setUp(() {
-    mockNotifier = MockTvDetailNotifier();
-    mockSeasonNotifier = MockTvSeasonDetailNotifier();
+    mockBloc = MockTvDetailBloc();
+    mockSeasonBloc = MockTvSeasonDetailBloc();
   });
 
   Widget makeTestableWidget(Widget body) {
-    return MultiProvider(
+    return MultiBlocProvider(
       providers: [
-        ChangeNotifierProvider<TvDetailNotifier>.value(value: mockNotifier),
-        ChangeNotifierProvider<TvSeasonDetailNotifier>.value(
-            value: mockSeasonNotifier),
+        BlocProvider<TvDetailBloc>.value(value: mockBloc),
+        BlocProvider<TvSeasonDetailBloc>.value(value: mockSeasonBloc),
       ],
       child: MaterialApp(
         home: body,
@@ -52,25 +50,42 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  void arrangeLoaded({bool isAdded = false, List<Tv> recommendations = testTvList}) {
-    when(mockNotifier.tvState).thenReturn(RequestState.Loaded);
-    when(mockNotifier.tv).thenReturn(testTvDetail);
-    when(mockNotifier.recommendationState).thenReturn(RequestState.Loaded);
-    when(mockNotifier.tvRecommendations).thenReturn(recommendations);
-    when(mockNotifier.isAddedToWatchlist).thenReturn(isAdded);
-    when(mockNotifier.message).thenReturn('');
+  TvDetailState loadedState({
+    bool isAdded = false,
+    List<Tv> recommendations = testTvList,
+    String watchlistMessage = '',
+  }) {
+    return TvDetailState(
+      tvState: RequestState.Loaded,
+      tv: testTvDetail,
+      recommendationState: RequestState.Loaded,
+      recommendations: recommendations,
+      isAddedToWatchlist: isAdded,
+      watchlistMessage: watchlistMessage,
+    );
+  }
+
+  void arrangeLoaded({
+    bool isAdded = false,
+    List<Tv> recommendations = testTvList,
+  }) {
+    when(() => mockBloc.state).thenReturn(
+        loadedState(isAdded: isAdded, recommendations: recommendations));
   }
 
   group('TvDetailPage', () {
     testWidgets('should display progress bar when loading', (tester) async {
-      when(mockNotifier.tvState).thenReturn(RequestState.Loading);
+      when(() => mockBloc.state)
+          .thenReturn(const TvDetailState(tvState: RequestState.Loading));
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('should display error message when Error', (tester) async {
-      when(mockNotifier.tvState).thenReturn(RequestState.Error);
-      when(mockNotifier.message).thenReturn('Server Failure');
+      when(() => mockBloc.state).thenReturn(const TvDetailState(
+        tvState: RequestState.Error,
+        message: 'Server Failure',
+      ));
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
       expect(find.text('Server Failure'), findsOneWidget);
     });
@@ -91,8 +106,8 @@ void main() {
       expect(find.byType(SeasonCard), findsOneWidget);
       expect(find.text('Season 1'), findsOneWidget);
       expect(find.text('8 Episodes'), findsOneWidget);
-      verify(mockNotifier.fetchTvDetail(1));
-      verify(mockNotifier.loadWatchlistStatus(1));
+      verify(() => mockBloc.add(const FetchTvDetail(1))).called(1);
+      verify(() => mockBloc.add(const LoadTvWatchlistStatus(1))).called(1);
     });
 
     testWidgets('should show add icon when not added to watchlist',
@@ -109,40 +124,67 @@ void main() {
       expect(find.byIcon(Icons.check), findsOneWidget);
     });
 
-    testWidgets('should display Snackbar when added to watchlist',
+    testWidgets('should add to watchlist when watchlist button is tapped',
         (tester) async {
       arrangeLoaded(isAdded: false);
-      when(mockNotifier.watchlistMessage).thenReturn('Added to Watchlist');
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
 
       await tester.tap(find.byKey(const Key('watchlist_button')));
-      await tester.pump();
 
-      verify(mockNotifier.addWatchlist(testTvDetail));
-      expect(find.byType(SnackBar), findsOneWidget);
-      expect(find.text('Added to Watchlist'), findsOneWidget);
+      verify(() => mockBloc.add(AddTvToWatchlist(testTvDetail))).called(1);
     });
 
     testWidgets('should remove from watchlist when already added',
         (tester) async {
       arrangeLoaded(isAdded: true);
-      when(mockNotifier.watchlistMessage).thenReturn('Removed from Watchlist');
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
 
       await tester.tap(find.byKey(const Key('watchlist_button')));
+
+      verify(() => mockBloc.add(RemoveTvFromWatchlist(testTvDetail)))
+          .called(1);
+    });
+
+    testWidgets('should display Snackbar when added to watchlist',
+        (tester) async {
+      whenListen(
+        mockBloc,
+        Stream.value(loadedState(
+          isAdded: true,
+          watchlistMessage: TvDetailBloc.watchlistAddSuccessMessage,
+        )),
+        initialState: loadedState(),
+      );
+      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
       await tester.pump();
 
-      verify(mockNotifier.removeFromWatchlist(testTvDetail));
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.text('Added to Watchlist'), findsOneWidget);
+    });
+
+    testWidgets('should display Snackbar when removed from watchlist',
+        (tester) async {
+      whenListen(
+        mockBloc,
+        Stream.value(loadedState(
+          watchlistMessage: TvDetailBloc.watchlistRemoveSuccessMessage,
+        )),
+        initialState: loadedState(isAdded: true),
+      );
+      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pump();
+
       expect(find.text('Removed from Watchlist'), findsOneWidget);
     });
 
     testWidgets('should display AlertDialog when add to watchlist failed',
         (tester) async {
-      arrangeLoaded(isAdded: false);
-      when(mockNotifier.watchlistMessage).thenReturn('Failed');
+      whenListen(
+        mockBloc,
+        Stream.value(loadedState(watchlistMessage: 'Failed')),
+        initialState: loadedState(),
+      );
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
-
-      await tester.tap(find.byKey(const Key('watchlist_button')));
       await tester.pump();
 
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -159,7 +201,8 @@ void main() {
     testWidgets('should open season detail page when a season is tapped',
         (tester) async {
       arrangeLoaded();
-      when(mockSeasonNotifier.state).thenReturn(RequestState.Loading);
+      when(() => mockSeasonBloc.state)
+          .thenReturn(const TvSeasonDetailLoading());
       await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
 
       await tester.ensureVisible(find.byType(SeasonCard));
@@ -168,7 +211,8 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.byType(TvSeasonDetailPage), findsOneWidget);
-      verify(mockSeasonNotifier.fetchSeasonDetail(1, 1));
+      verify(() => mockSeasonBloc
+          .add(const FetchTvSeasonDetail(tvId: 1, seasonNumber: 1))).called(1);
     });
   });
 
@@ -176,7 +220,8 @@ void main() {
     const args = TvSeasonDetailArgs(tvId: 1, seasonNumber: 1, tvName: 'Name');
 
     testWidgets('should display progress bar when loading', (tester) async {
-      when(mockSeasonNotifier.state).thenReturn(RequestState.Loading);
+      when(() => mockSeasonBloc.state)
+          .thenReturn(const TvSeasonDetailLoading());
       await tester
           .pumpWidget(makeTestableWidget(const TvSeasonDetailPage(args: args)));
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -185,8 +230,8 @@ void main() {
     testWidgets('should display season info and episodes when loaded',
         (tester) async {
       useSmallScreen(tester);
-      when(mockSeasonNotifier.state).thenReturn(RequestState.Loaded);
-      when(mockSeasonNotifier.seasonDetail).thenReturn(testSeasonDetail);
+      when(() => mockSeasonBloc.state)
+          .thenReturn(const TvSeasonDetailLoaded(testSeasonDetail));
       await tester
           .pumpWidget(makeTestableWidget(const TvSeasonDetailPage(args: args)));
 
@@ -201,8 +246,8 @@ void main() {
 
     testWidgets('should display empty message when season has no episodes',
         (tester) async {
-      when(mockSeasonNotifier.state).thenReturn(RequestState.Loaded);
-      when(mockSeasonNotifier.seasonDetail).thenReturn(const SeasonDetail(
+      when(() => mockSeasonBloc.state)
+          .thenReturn(const TvSeasonDetailLoaded(SeasonDetail(
         id: 1,
         name: 'Specials',
         overview: '',
@@ -210,15 +255,15 @@ void main() {
         airDate: null,
         seasonNumber: 0,
         episodes: [],
-      ));
+      )));
       await tester
           .pumpWidget(makeTestableWidget(const TvSeasonDetailPage(args: args)));
       expect(find.byKey(const Key('empty_message')), findsOneWidget);
     });
 
     testWidgets('should display error message when Error', (tester) async {
-      when(mockSeasonNotifier.state).thenReturn(RequestState.Error);
-      when(mockSeasonNotifier.message).thenReturn('Server Failure');
+      when(() => mockSeasonBloc.state)
+          .thenReturn(const TvSeasonDetailError('Server Failure'));
       await tester
           .pumpWidget(makeTestableWidget(const TvSeasonDetailPage(args: args)));
       expect(find.text('Server Failure'), findsOneWidget);
