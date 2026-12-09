@@ -23,6 +23,7 @@ class TvRepositoryImpl implements TvRepository {
   });
 
   static const _connectionFailureMessage = 'Failed to connect to the network';
+  static const _sslFailureMessage = 'Certificate not valid';
 
   /// Menjalankan request remote dan memetakan exception ke [Failure].
   /// `http.ClientException` ditangani juga karena di web koneksi gagal tidak
@@ -36,6 +37,9 @@ class TvRepositoryImpl implements TvRepository {
       return Left(ConnectionFailure(_connectionFailureMessage));
     } on http.ClientException {
       return Left(ConnectionFailure(_connectionFailureMessage));
+    } on TlsException {
+      // Ditolak SSL pinning: sertifikat server bukan milik TMDB.
+      return Left(SslFailure(_sslFailureMessage));
     }
   }
 

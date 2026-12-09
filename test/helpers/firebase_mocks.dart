@@ -5,6 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 const _crashlyticsRecordErrorChannel =
     'dev.flutter.pigeon.firebase_crashlytics_platform_interface.'
     'FirebaseCrashlyticsHostApi.recordError';
+const _crashlyticsCrashChannel =
+    'dev.flutter.pigeon.firebase_crashlytics_platform_interface.'
+    'FirebaseCrashlyticsHostApi.crash';
 
 /// Mengganti plugin native Firebase dengan versi palsu, supaya kode yang
 /// memanggil Firebase bisa dijalankan di unit/widget test.
@@ -22,6 +25,18 @@ List<ByteData?> mockFirebase() {
         return const StandardMessageCodec().encodeMessage(<Object?>[null]);
       });
   return recordedErrors;
+}
+
+/// Mencegat `FirebaseCrashlytics.instance.crash()` supaya test tidak benar-benar
+/// crash. Mengembalikan list yang bertambah setiap kali `crash()` dipanggil.
+List<ByteData?> mockCrashlyticsCrash() {
+  final crashCalls = <ByteData?>[];
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMessageHandler(_crashlyticsCrashChannel, (message) async {
+        crashCalls.add(message);
+        return const StandardMessageCodec().encodeMessage(<Object?>[null]);
+      });
+  return crashCalls;
 }
 
 /// Sama seperti `MockFirebaseApp` bawaan firebase_core, ditambah konstanta

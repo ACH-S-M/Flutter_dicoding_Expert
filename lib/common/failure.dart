@@ -17,6 +17,11 @@ class ConnectionFailure extends Failure {
   const ConnectionFailure(super.message);
 }
 
+/// Sertifikat server tidak cocok dengan yang di-pin (lihat `ssl_pinning.dart`).
+class SslFailure extends Failure {
+  const SslFailure(super.message);
+}
+
 class DatabaseFailure extends Failure {
   const DatabaseFailure(super.message);
 }

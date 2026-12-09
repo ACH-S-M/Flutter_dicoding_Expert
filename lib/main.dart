@@ -29,7 +29,7 @@ import 'package:ditonton/injection.dart' as di;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final analyticsObserver = await setUpFirebase();
-  di.init();
+  await di.init();
   runApp(MyApp(analyticsObserver: analyticsObserver));
 }
 

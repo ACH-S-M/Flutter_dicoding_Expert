@@ -19,77 +19,62 @@ class MovieRepositoryImpl implements MovieRepository {
     required this.localDataSource,
   });
 
-  @override
-  Future<Either<Failure, List<Movie>>> getNowPlayingMovies() async {
+  /// Menjalankan request remote dan memetakan exception ke [Failure].
+  Future<Either<Failure, T>> _guard<T>(Future<T> Function() call) async {
     try {
-      final result = await remoteDataSource.getNowPlayingMovies();
-      return Right(result.map((model) => model.toEntity()).toList());
+      return Right(await call());
     } on ServerException {
       return Left(ServerFailure(''));
     } on SocketException {
       return Left(ConnectionFailure('Failed to connect to the network'));
+    } on TlsException {
+      // Ditolak SSL pinning: sertifikat server bukan milik TMDB.
+      return Left(SslFailure('Certificate not valid'));
     }
   }
 
   @override
-  Future<Either<Failure, MovieDetail>> getMovieDetail(int id) async {
-    try {
-      final result = await remoteDataSource.getMovieDetail(id);
-      return Right(result.toEntity());
-    } on ServerException {
-      return Left(ServerFailure(''));
-    } on SocketException {
-      return Left(ConnectionFailure('Failed to connect to the network'));
-    }
-  }
+  Future<Either<Failure, List<Movie>>> getNowPlayingMovies() => _guard(
+    () async => (await remoteDataSource.getNowPlayingMovies())
+        .map((model) => model.toEntity())
+        .toList(),
+  );
 
   @override
-  Future<Either<Failure, List<Movie>>> getMovieRecommendations(int id) async {
-    try {
-      final result = await remoteDataSource.getMovieRecommendations(id);
-      return Right(result.map((model) => model.toEntity()).toList());
-    } on ServerException {
-      return Left(ServerFailure(''));
-    } on SocketException {
-      return Left(ConnectionFailure('Failed to connect to the network'));
-    }
-  }
+  Future<Either<Failure, MovieDetail>> getMovieDetail(int id) => _guard(
+    () async => (await remoteDataSource.getMovieDetail(id)).toEntity(),
+  );
 
   @override
-  Future<Either<Failure, List<Movie>>> getPopularMovies() async {
-    try {
-      final result = await remoteDataSource.getPopularMovies();
-      return Right(result.map((model) => model.toEntity()).toList());
-    } on ServerException {
-      return Left(ServerFailure(''));
-    } on SocketException {
-      return Left(ConnectionFailure('Failed to connect to the network'));
-    }
-  }
+  Future<Either<Failure, List<Movie>>> getMovieRecommendations(int id) =>
+      _guard(
+        () async =>
+            (await remoteDataSource.getMovieRecommendations(id))
+                .map((model) => model.toEntity())
+                .toList(),
+      );
 
   @override
-  Future<Either<Failure, List<Movie>>> getTopRatedMovies() async {
-    try {
-      final result = await remoteDataSource.getTopRatedMovies();
-      return Right(result.map((model) => model.toEntity()).toList());
-    } on ServerException {
-      return Left(ServerFailure(''));
-    } on SocketException {
-      return Left(ConnectionFailure('Failed to connect to the network'));
-    }
-  }
+  Future<Either<Failure, List<Movie>>> getPopularMovies() => _guard(
+    () async => (await remoteDataSource.getPopularMovies())
+        .map((model) => model.toEntity())
+        .toList(),
+  );
 
   @override
-  Future<Either<Failure, List<Movie>>> searchMovies(String query) async {
-    try {
-      final result = await remoteDataSource.searchMovies(query);
-      return Right(result.map((model) => model.toEntity()).toList());
-    } on ServerException {
-      return Left(ServerFailure(''));
-    } on SocketException {
-      return Left(ConnectionFailure('Failed to connect to the network'));
-    }
-  }
+  Future<Either<Failure, List<Movie>>> getTopRatedMovies() => _guard(
+    () async => (await remoteDataSource.getTopRatedMovies())
+        .map((model) => model.toEntity())
+        .toList(),
+  );
+
+  @override
+  Future<Either<Failure, List<Movie>>> searchMovies(String query) => _guard(
+    () async =>
+        (await remoteDataSource.searchMovies(query))
+            .map((model) => model.toEntity())
+            .toList(),
+  );
 
   @override
   Future<Either<Failure, String>> saveWatchlist(MovieDetail movie) async {

@@ -29,7 +29,7 @@ void main() {
 
   setUp(() async {
     await di.locator.reset();
-    di.init();
+    await di.init();
     di.locator.allowReassignment = true;
     di.locator.registerLazySingleton<http.Client>(createFakeTmdbClient);
 

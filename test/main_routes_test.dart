@@ -32,7 +32,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     DatabaseHelper.useKeyValueStorage = true;
     await di.locator.reset();
-    di.init();
+    await di.init();
     di.locator.allowReassignment = true;
     di.locator.registerLazySingleton<http.Client>(
       () => MockClient((_) async => http.Response('Not Found', 404)),

@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   setUp(() async {
     await di.locator.reset();
-    di.init();
+    await di.init();
   });
 
   test('should resolve every BLoC with all of its dependencies', () {

@@ -63,6 +63,16 @@ void main() {
       );
 
       test(
+        'should return SslFailure when the certificate is rejected',
+        () async {
+          when(remoteCall())
+              .thenThrow(HandshakeException('CERTIFICATE_VERIFY_FAILED'));
+          final result = await repoCall();
+          expect(result, equals(Left(SslFailure('Certificate not valid'))));
+        },
+      );
+
+      test(
         'should return ConnectionFailure on ClientException (web)',
         () async {
           when(remoteCall()).thenThrow(http.ClientException('XMLHttpRequest'));

@@ -429,4 +429,50 @@ void main() {
       },
     );
   });
+
+  group('certificate rejected by SSL pinning', () {
+    final remoteCalls =
+        <
+          String,
+          (
+            Future<dynamic> Function(),
+            Future<Either<Failure, dynamic>> Function(),
+          )
+        >{
+          'now playing': (
+            () => mockRemoteDataSource.getNowPlayingMovies(),
+            () => repository.getNowPlayingMovies(),
+          ),
+          'popular': (
+            () => mockRemoteDataSource.getPopularMovies(),
+            () => repository.getPopularMovies(),
+          ),
+          'top rated': (
+            () => mockRemoteDataSource.getTopRatedMovies(),
+            () => repository.getTopRatedMovies(),
+          ),
+          'detail': (
+            () => mockRemoteDataSource.getMovieDetail(1),
+            () => repository.getMovieDetail(1),
+          ),
+          'recommendations': (
+            () => mockRemoteDataSource.getMovieRecommendations(1),
+            () => repository.getMovieRecommendations(1),
+          ),
+          'search': (
+            () => mockRemoteDataSource.searchMovies('spiderman'),
+            () => repository.searchMovies('spiderman'),
+          ),
+        };
+
+    remoteCalls.forEach((name, calls) {
+      final (remoteCall, repoCall) = calls;
+      test('$name should return SslFailure', () async {
+        when(remoteCall())
+            .thenThrow(HandshakeException('CERTIFICATE_VERIFY_FAILED'));
+        final result = await repoCall();
+        expect(result, equals(Left(SslFailure('Certificate not valid'))));
+      });
+    });
+  });
 }
