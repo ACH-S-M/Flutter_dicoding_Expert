@@ -1,4 +1,5 @@
 import 'package:ditonton/common/constants.dart';
+import 'package:ditonton/common/firebase_setup.dart';
 import 'package:ditonton/common/utils.dart';
 import 'package:ditonton/presentation/pages/about_page.dart';
 import 'package:ditonton/presentation/pages/movie_detail_page.dart';
@@ -25,14 +26,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ditonton/injection.dart' as di;
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final analyticsObserver = await setUpFirebase();
   di.init();
-  runApp(MyApp());
+  runApp(MyApp(analyticsObserver: analyticsObserver));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  /// Observer Firebase Analytics untuk mencatat halaman yang dibuka.
+  /// `null` di test dan di platform tanpa Firebase.
+  final NavigatorObserver? analyticsObserver;
+
+  const MyApp({super.key, this.analyticsObserver});
 
   @override
   Widget build(BuildContext context) {
@@ -64,19 +70,34 @@ class MyApp extends StatelessWidget {
           drawerTheme: kDrawerTheme,
         ),
         home: HomeMoviePage(),
-        navigatorObservers: [routeObserver],
+        navigatorObservers: [routeObserver, ?analyticsObserver],
         onGenerateRoute: (RouteSettings settings) {
           switch (settings.name) {
             case HomeMoviePage.routeName:
-              return MaterialPageRoute(builder: (_) => HomeMoviePage());
+              return MaterialPageRoute(
+                builder: (_) => HomeMoviePage(),
+                settings: settings,
+              );
             case HomeTvPage.routeName:
-              return MaterialPageRoute(builder: (_) => HomeTvPage());
+              return MaterialPageRoute(
+                builder: (_) => HomeTvPage(),
+                settings: settings,
+              );
             case OnTheAirTvsPage.routeName:
-              return CupertinoPageRoute(builder: (_) => OnTheAirTvsPage());
+              return CupertinoPageRoute(
+                builder: (_) => OnTheAirTvsPage(),
+                settings: settings,
+              );
             case PopularTvsPage.routeName:
-              return CupertinoPageRoute(builder: (_) => PopularTvsPage());
+              return CupertinoPageRoute(
+                builder: (_) => PopularTvsPage(),
+                settings: settings,
+              );
             case TopRatedTvsPage.routeName:
-              return CupertinoPageRoute(builder: (_) => TopRatedTvsPage());
+              return CupertinoPageRoute(
+                builder: (_) => TopRatedTvsPage(),
+                settings: settings,
+              );
             // Di web, refresh / hot restart membuka ulang route dari URL tanpa
             // arguments, jadi arguments dicek dulu sebelum dipakai.
             case TvDetailPage.routeName:
@@ -98,13 +119,25 @@ class MyApp extends StatelessWidget {
                 settings: settings,
               );
             case SearchTvPage.routeName:
-              return CupertinoPageRoute(builder: (_) => SearchTvPage());
+              return CupertinoPageRoute(
+                builder: (_) => SearchTvPage(),
+                settings: settings,
+              );
             case WatchlistTvsPage.routeName:
-              return MaterialPageRoute(builder: (_) => WatchlistTvsPage());
+              return MaterialPageRoute(
+                builder: (_) => WatchlistTvsPage(),
+                settings: settings,
+              );
             case PopularMoviesPage.routeName:
-              return CupertinoPageRoute(builder: (_) => PopularMoviesPage());
+              return CupertinoPageRoute(
+                builder: (_) => PopularMoviesPage(),
+                settings: settings,
+              );
             case TopRatedMoviesPage.routeName:
-              return CupertinoPageRoute(builder: (_) => TopRatedMoviesPage());
+              return CupertinoPageRoute(
+                builder: (_) => TopRatedMoviesPage(),
+                settings: settings,
+              );
             case MovieDetailPage.routeName:
               final args = settings.arguments;
               if (args is! int) {
@@ -115,11 +148,20 @@ class MyApp extends StatelessWidget {
                 settings: settings,
               );
             case SearchPage.routeName:
-              return CupertinoPageRoute(builder: (_) => SearchPage());
+              return CupertinoPageRoute(
+                builder: (_) => SearchPage(),
+                settings: settings,
+              );
             case WatchlistMoviesPage.routeName:
-              return MaterialPageRoute(builder: (_) => WatchlistMoviesPage());
+              return MaterialPageRoute(
+                builder: (_) => WatchlistMoviesPage(),
+                settings: settings,
+              );
             case AboutPage.routeName:
-              return MaterialPageRoute(builder: (_) => AboutPage());
+              return MaterialPageRoute(
+                builder: (_) => AboutPage(),
+                settings: settings,
+              );
             default:
               return MaterialPageRoute(
                 builder: (_) {

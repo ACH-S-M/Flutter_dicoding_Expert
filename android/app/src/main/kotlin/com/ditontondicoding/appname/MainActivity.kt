@@ -1,4 +1,4 @@
-package com.dicoding.ditonton
+package com.ditontondicoding.appname
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,6 +1,5 @@
 
-[![Codemagic build status](https://api.codemagic.io/apps/6b18df78002d23c152748347/6b18df78002d23c152748346/status_badge.svg)](https://codemagic.io/app/6b18df78002d23c152748347)
-
+[![Codemagic build status](https://api.codemagic.io/apps/6b18df78002d23c152748347/6b18df78002d23c152748346/status_badge.svg)](https://codemagic.io/app/6b18df78002d23c152748347/6b18df78002d23c152748346/latest_build)
 
 # a199-flutter-expert-project
 

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "760525079529",
+    "project_id": "ditonton-7fb18",
+    "storage_bucket": "ditonton-7fb18.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:760525079529:android:c041df5c0ac2ad12020178",
+        "android_client_info": {
+          "package_name": "com.ditontondicoding.appname"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhzHltVV11S9LiblRYFCvOTgfnkbqlpeM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

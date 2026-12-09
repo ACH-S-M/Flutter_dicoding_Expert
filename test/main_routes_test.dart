@@ -22,6 +22,8 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/firebase_mocks.dart';
+
 /// Menguji aplikasi utuh (`MyApp` + dependency injection asli): setiap route
 /// membuka halaman yang benar. API selalu gagal dan watchlist disimpan di
 /// memori, jadi test tidak butuh internet maupun SQLite.
@@ -124,12 +126,19 @@ void main() {
   testWidgets('main should set up dependencies and show the movie home', (
     tester,
   ) async {
+    mockFirebase();
+    final originalFlutterOnError = FlutterError.onError;
     await di.locator.reset();
 
-    app.main();
+    await app.main();
     await tester.pump();
 
     expect(di.locator.isRegistered<http.Client>(), isTrue);
     expect(find.byType(HomeMoviePage), findsOneWidget);
+    final myApp = tester.widget<app.MyApp>(find.byType(app.MyApp));
+    expect(myApp.analyticsObserver, isNotNull);
+
+    // main() memasang handler Crashlytics; kembalikan agar test lain bersih.
+    FlutterError.onError = originalFlutterOnError;
   });
 }
