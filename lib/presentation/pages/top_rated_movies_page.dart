@@ -3,8 +3,8 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/movie_list_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TopRatedMoviesPage extends StatefulWidget {
   static const routeName = '/top-rated-movie';
@@ -29,7 +29,7 @@ class _TopRatedMoviesPageState extends State<TopRatedMoviesPage> {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: BlocBuilder<TopRatedMoviesBloc, ListState<Movie>>(
-          builder: (context, state) => MovieListView(state: state),
+          builder: (_, state) => MovieListView(state: state),
         ),
       ),
     );

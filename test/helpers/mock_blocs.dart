@@ -31,24 +31,24 @@ class MockSearchMoviesBloc extends MockBloc<SearchEvent, ListState<Movie>>
 class MockMovieDetailBloc extends MockBloc<MovieDetailEvent, MovieDetailState>
     implements MovieDetailBloc {}
 
-class MockOnTheAirTvsBloc extends MockBloc<FetchListEvent, ListState<Tv>>
-    implements OnTheAirTvsBloc {}
+class MockOnTheAirTVsBloc extends MockBloc<FetchListEvent, ListState<TV>>
+    implements OnTheAirTVsBloc {}
 
-class MockPopularTvsBloc extends MockBloc<FetchListEvent, ListState<Tv>>
-    implements PopularTvsBloc {}
+class MockPopularTVsBloc extends MockBloc<FetchListEvent, ListState<TV>>
+    implements PopularTVsBloc {}
 
-class MockTopRatedTvsBloc extends MockBloc<FetchListEvent, ListState<Tv>>
-    implements TopRatedTvsBloc {}
+class MockTopRatedTVsBloc extends MockBloc<FetchListEvent, ListState<TV>>
+    implements TopRatedTVsBloc {}
 
-class MockWatchlistTvsBloc extends MockBloc<FetchListEvent, ListState<Tv>>
-    implements WatchlistTvsBloc {}
+class MockWatchlistTVsBloc extends MockBloc<FetchListEvent, ListState<TV>>
+    implements WatchlistTVsBloc {}
 
-class MockSearchTvsBloc extends MockBloc<SearchEvent, ListState<Tv>>
-    implements SearchTvsBloc {}
+class MockSearchTVsBloc extends MockBloc<SearchEvent, ListState<TV>>
+    implements SearchTVsBloc {}
 
-class MockTvDetailBloc extends MockBloc<TvDetailEvent, TvDetailState>
-    implements TvDetailBloc {}
+class MockTVDetailBloc extends MockBloc<TVDetailEvent, TVDetailState>
+    implements TVDetailBloc {}
 
-class MockTvSeasonDetailBloc
-    extends MockBloc<TvSeasonDetailEvent, TvSeasonDetailState>
-    implements TvSeasonDetailBloc {}
+class MockTVSeasonDetailBloc
+    extends MockBloc<TVSeasonDetailEvent, TVSeasonDetailState>
+    implements TVSeasonDetailBloc {}

@@ -19,13 +19,13 @@ void main() {
     expect(di.locator<WatchlistMoviesBloc>(), isA<WatchlistMoviesBloc>());
     expect(di.locator<SearchMoviesBloc>(), isA<SearchMoviesBloc>());
     expect(di.locator<MovieDetailBloc>(), isA<MovieDetailBloc>());
-    expect(di.locator<OnTheAirTvsBloc>(), isA<OnTheAirTvsBloc>());
-    expect(di.locator<PopularTvsBloc>(), isA<PopularTvsBloc>());
-    expect(di.locator<TopRatedTvsBloc>(), isA<TopRatedTvsBloc>());
-    expect(di.locator<WatchlistTvsBloc>(), isA<WatchlistTvsBloc>());
-    expect(di.locator<SearchTvsBloc>(), isA<SearchTvsBloc>());
-    expect(di.locator<TvDetailBloc>(), isA<TvDetailBloc>());
-    expect(di.locator<TvSeasonDetailBloc>(), isA<TvSeasonDetailBloc>());
+    expect(di.locator<OnTheAirTVsBloc>(), isA<OnTheAirTVsBloc>());
+    expect(di.locator<PopularTVsBloc>(), isA<PopularTVsBloc>());
+    expect(di.locator<TopRatedTVsBloc>(), isA<TopRatedTVsBloc>());
+    expect(di.locator<WatchlistTVsBloc>(), isA<WatchlistTVsBloc>());
+    expect(di.locator<SearchTVsBloc>(), isA<SearchTVsBloc>());
+    expect(di.locator<TVDetailBloc>(), isA<TVDetailBloc>());
+    expect(di.locator<TVSeasonDetailBloc>(), isA<TVSeasonDetailBloc>());
   });
 
   test('should create a new BLoC instance on every lookup', () {

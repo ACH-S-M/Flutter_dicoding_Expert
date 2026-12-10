@@ -4,7 +4,7 @@ import 'package:ditonton/domain/entities/season_detail.dart';
 import 'package:ditonton/domain/repositories/tv_repository.dart';
 
 class GetSeasonDetail {
-  final TvRepository repository;
+  final TVRepository repository;
 
   GetSeasonDetail(this.repository);
 

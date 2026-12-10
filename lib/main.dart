@@ -1,30 +1,30 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/common/firebase_setup.dart';
 import 'package:ditonton/common/utils.dart';
-import 'package:ditonton/presentation/pages/about_page.dart';
-import 'package:ditonton/presentation/pages/movie_detail_page.dart';
-import 'package:ditonton/presentation/pages/home_movie_page.dart';
-import 'package:ditonton/presentation/pages/popular_movies_page.dart';
-import 'package:ditonton/presentation/pages/search_page.dart';
-import 'package:ditonton/presentation/pages/top_rated_movies_page.dart';
-import 'package:ditonton/presentation/pages/watchlist_movies_page.dart';
+import 'package:ditonton/injection.dart' as di;
 import 'package:ditonton/presentation/bloc/movie/movie_detail/movie_detail_bloc.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_bloc.dart';
+import 'package:ditonton/presentation/pages/about_page.dart';
+import 'package:ditonton/presentation/pages/home_movie_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_page.dart';
+import 'package:ditonton/presentation/pages/movie_detail_page.dart';
 import 'package:ditonton/presentation/pages/on_the_air_tvs_page.dart';
+import 'package:ditonton/presentation/pages/popular_movies_page.dart';
 import 'package:ditonton/presentation/pages/popular_tvs_page.dart';
+import 'package:ditonton/presentation/pages/search_page.dart';
 import 'package:ditonton/presentation/pages/search_tv_page.dart';
+import 'package:ditonton/presentation/pages/top_rated_movies_page.dart';
 import 'package:ditonton/presentation/pages/top_rated_tvs_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
+import 'package:ditonton/presentation/pages/watchlist_movies_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_tvs_page.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ditonton/injection.dart' as di;
+import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,22 +52,22 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => di.locator<SearchMoviesBloc>()),
         BlocProvider(create: (_) => di.locator<MovieDetailBloc>()),
         // tv series
-        BlocProvider(create: (_) => di.locator<OnTheAirTvsBloc>()),
-        BlocProvider(create: (_) => di.locator<PopularTvsBloc>()),
-        BlocProvider(create: (_) => di.locator<TopRatedTvsBloc>()),
-        BlocProvider(create: (_) => di.locator<WatchlistTvsBloc>()),
-        BlocProvider(create: (_) => di.locator<SearchTvsBloc>()),
-        BlocProvider(create: (_) => di.locator<TvDetailBloc>()),
-        BlocProvider(create: (_) => di.locator<TvSeasonDetailBloc>()),
+        BlocProvider(create: (_) => di.locator<OnTheAirTVsBloc>()),
+        BlocProvider(create: (_) => di.locator<PopularTVsBloc>()),
+        BlocProvider(create: (_) => di.locator<TopRatedTVsBloc>()),
+        BlocProvider(create: (_) => di.locator<WatchlistTVsBloc>()),
+        BlocProvider(create: (_) => di.locator<SearchTVsBloc>()),
+        BlocProvider(create: (_) => di.locator<TVDetailBloc>()),
+        BlocProvider(create: (_) => di.locator<TVSeasonDetailBloc>()),
       ],
       child: MaterialApp(
         title: 'Ditonton',
         theme: ThemeData.dark().copyWith(
-          colorScheme: kColorScheme,
-          primaryColor: kRichBlack,
-          scaffoldBackgroundColor: kRichBlack,
-          textTheme: kTextTheme,
-          drawerTheme: kDrawerTheme,
+          colorScheme: appColorScheme,
+          primaryColor: richBlack,
+          scaffoldBackgroundColor: richBlack,
+          textTheme: appTextTheme,
+          drawerTheme: appDrawerTheme,
         ),
         home: HomeMoviePage(),
         navigatorObservers: [routeObserver, ?analyticsObserver],
@@ -78,54 +78,54 @@ class MyApp extends StatelessWidget {
                 builder: (_) => HomeMoviePage(),
                 settings: settings,
               );
-            case HomeTvPage.routeName:
+            case HomeTVPage.routeName:
               return MaterialPageRoute(
-                builder: (_) => HomeTvPage(),
+                builder: (_) => HomeTVPage(),
                 settings: settings,
               );
-            case OnTheAirTvsPage.routeName:
+            case OnTheAirTVsPage.routeName:
               return CupertinoPageRoute(
-                builder: (_) => OnTheAirTvsPage(),
+                builder: (_) => OnTheAirTVsPage(),
                 settings: settings,
               );
-            case PopularTvsPage.routeName:
+            case PopularTVsPage.routeName:
               return CupertinoPageRoute(
-                builder: (_) => PopularTvsPage(),
+                builder: (_) => PopularTVsPage(),
                 settings: settings,
               );
-            case TopRatedTvsPage.routeName:
+            case TopRatedTVsPage.routeName:
               return CupertinoPageRoute(
-                builder: (_) => TopRatedTvsPage(),
+                builder: (_) => TopRatedTVsPage(),
                 settings: settings,
               );
             // Di web, refresh / hot restart membuka ulang route dari URL tanpa
             // arguments, jadi arguments dicek dulu sebelum dipakai.
-            case TvDetailPage.routeName:
+            case TVDetailPage.routeName:
               final args = settings.arguments;
               if (args is! int) {
-                return MaterialPageRoute(builder: (_) => HomeTvPage());
+                return MaterialPageRoute(builder: (_) => HomeTVPage());
               }
               return MaterialPageRoute(
-                builder: (_) => TvDetailPage(id: args),
+                builder: (_) => TVDetailPage(id: args),
                 settings: settings,
               );
-            case TvSeasonDetailPage.routeName:
+            case TVSeasonDetailPage.routeName:
               final args = settings.arguments;
-              if (args is! TvSeasonDetailArgs) {
-                return MaterialPageRoute(builder: (_) => HomeTvPage());
+              if (args is! TVSeasonDetailArgs) {
+                return MaterialPageRoute(builder: (_) => HomeTVPage());
               }
               return MaterialPageRoute(
-                builder: (_) => TvSeasonDetailPage(args: args),
+                builder: (_) => TVSeasonDetailPage(args: args),
                 settings: settings,
               );
-            case SearchTvPage.routeName:
+            case SearchTVPage.routeName:
               return CupertinoPageRoute(
-                builder: (_) => SearchTvPage(),
+                builder: (_) => SearchTVPage(),
                 settings: settings,
               );
-            case WatchlistTvsPage.routeName:
+            case WatchlistTVsPage.routeName:
               return MaterialPageRoute(
-                builder: (_) => WatchlistTvsPage(),
+                builder: (_) => WatchlistTVsPage(),
                 settings: settings,
               );
             case PopularMoviesPage.routeName:

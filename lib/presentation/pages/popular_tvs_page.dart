@@ -3,23 +3,23 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class PopularTvsPage extends StatefulWidget {
+class PopularTVsPage extends StatefulWidget {
   static const routeName = '/popular-tv';
 
-  const PopularTvsPage({super.key});
+  const PopularTVsPage({super.key});
 
   @override
-  State<PopularTvsPage> createState() => _PopularTvsPageState();
+  State<PopularTVsPage> createState() => _PopularTVsPageState();
 }
 
-class _PopularTvsPageState extends State<PopularTvsPage> {
+class _PopularTVsPageState extends State<PopularTVsPage> {
   @override
   void initState() {
     super.initState();
-    context.read<PopularTvsBloc>().add(const FetchListRequested());
+    context.read<PopularTVsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -28,8 +28,8 @@ class _PopularTvsPageState extends State<PopularTvsPage> {
       appBar: AppBar(title: Text('Popular TV Series')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: BlocBuilder<PopularTvsBloc, ListState<Tv>>(
-          builder: (context, state) => TvListView(state: state),
+        child: BlocBuilder<PopularTVsBloc, ListState<TV>>(
+          builder: (_, state) => TVListView(state: state),
         ),
       ),
     );

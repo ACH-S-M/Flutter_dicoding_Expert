@@ -3,23 +3,23 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class TopRatedTvsPage extends StatefulWidget {
+class TopRatedTVsPage extends StatefulWidget {
   static const routeName = '/top-rated-tv';
 
-  const TopRatedTvsPage({super.key});
+  const TopRatedTVsPage({super.key});
 
   @override
-  State<TopRatedTvsPage> createState() => _TopRatedTvsPageState();
+  State<TopRatedTVsPage> createState() => _TopRatedTVsPageState();
 }
 
-class _TopRatedTvsPageState extends State<TopRatedTvsPage> {
+class _TopRatedTVsPageState extends State<TopRatedTVsPage> {
   @override
   void initState() {
     super.initState();
-    context.read<TopRatedTvsBloc>().add(const FetchListRequested());
+    context.read<TopRatedTVsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -28,8 +28,8 @@ class _TopRatedTvsPageState extends State<TopRatedTvsPage> {
       appBar: AppBar(title: Text('Top Rated TV Series')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: BlocBuilder<TopRatedTvsBloc, ListState<Tv>>(
-          builder: (context, state) => TvListView(state: state),
+        child: BlocBuilder<TopRatedTVsBloc, ListState<TV>>(
+          builder: (_, state) => TVListView(state: state),
         ),
       ),
     );

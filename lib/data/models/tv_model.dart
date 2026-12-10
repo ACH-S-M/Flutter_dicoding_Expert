@@ -1,8 +1,8 @@
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:equatable/equatable.dart';
 
-class TvModel extends Equatable {
-  const TvModel({
+class TVModel extends Equatable {
+  const TVModel({
     required this.id,
     required this.name,
     required this.originalName,
@@ -28,7 +28,7 @@ class TvModel extends Equatable {
   final double voteAverage;
   final int voteCount;
 
-  factory TvModel.fromJson(Map<String, dynamic> json) => TvModel(
+  factory TVModel.fromJson(Map<String, dynamic> json) => TVModel(
     id: json['id'],
     name: json['name'] ?? '',
     originalName: json['original_name'] ?? '',
@@ -56,7 +56,7 @@ class TvModel extends Equatable {
     'vote_count': voteCount,
   };
 
-  Tv toEntity() => Tv(
+  TV toEntity() => TV(
     id: id,
     name: name,
     originalName: originalName,

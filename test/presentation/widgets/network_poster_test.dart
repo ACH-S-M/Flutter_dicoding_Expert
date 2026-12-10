@@ -50,7 +50,7 @@ void main() {
       expect(find.byType(CachedNetworkImage), findsNothing);
       expect(find.byIcon(Icons.tv), findsOneWidget);
       final box = tester.widget<Container>(find.byType(Container));
-      expect(box.color, kGrey);
+      expect(box.color, grey);
     },
   );
 

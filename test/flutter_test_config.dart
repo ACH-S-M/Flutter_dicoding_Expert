@@ -20,7 +20,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   GoogleFonts.config.allowRuntimeFetching = false;
 
   // Reading the constants triggers loading every Poppins weight the app uses.
-  await GoogleFonts.pendingFonts([kHeading5, kHeading6, kSubtitle, kBodyText]);
+  await GoogleFonts.pendingFonts([heading5, heading6, subtitle, bodyText]);
 
   await testMain();
 }

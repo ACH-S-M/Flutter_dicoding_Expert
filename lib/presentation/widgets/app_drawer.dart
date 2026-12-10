@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 class AppDrawer extends StatelessWidget {
   /// Route halaman utama yang sedang aktif ([HomeMoviePage.routeName] atau
-  /// [HomeTvPage.routeName]).
+  /// [HomeTVPage.routeName]).
   final String currentRoute;
 
   const AppDrawer({super.key, required this.currentRoute});
@@ -44,8 +44,8 @@ class AppDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.live_tv),
             title: Text('TV Series'),
-            selected: currentRoute == HomeTvPage.routeName,
-            onTap: () => _openHome(context, HomeTvPage.routeName),
+            selected: currentRoute == HomeTVPage.routeName,
+            onTap: () => _openHome(context, HomeTVPage.routeName),
           ),
           ListTile(
             leading: Icon(Icons.save_alt),
@@ -60,7 +60,7 @@ class AppDrawer extends StatelessWidget {
             title: Text('Watchlist TV Series'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, WatchlistTvsPage.routeName);
+              Navigator.pushNamed(context, WatchlistTVsPage.routeName);
             },
           ),
           ListTile(

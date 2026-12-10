@@ -2,8 +2,8 @@ import 'package:ditonton/domain/entities/genre.dart';
 import 'package:ditonton/domain/entities/season.dart';
 import 'package:equatable/equatable.dart';
 
-class TvDetail extends Equatable {
-  const TvDetail({
+class TVDetail extends Equatable {
+  const TVDetail({
     required this.id,
     required this.name,
     required this.originalName,

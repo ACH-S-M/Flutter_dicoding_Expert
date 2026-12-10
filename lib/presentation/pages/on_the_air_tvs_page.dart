@@ -3,23 +3,23 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class OnTheAirTvsPage extends StatefulWidget {
+class OnTheAirTVsPage extends StatefulWidget {
   static const routeName = '/on-the-air-tv';
 
-  const OnTheAirTvsPage({super.key});
+  const OnTheAirTVsPage({super.key});
 
   @override
-  State<OnTheAirTvsPage> createState() => _OnTheAirTvsPageState();
+  State<OnTheAirTVsPage> createState() => _OnTheAirTVsPageState();
 }
 
-class _OnTheAirTvsPageState extends State<OnTheAirTvsPage> {
+class _OnTheAirTVsPageState extends State<OnTheAirTVsPage> {
   @override
   void initState() {
     super.initState();
-    context.read<OnTheAirTvsBloc>().add(const FetchListRequested());
+    context.read<OnTheAirTVsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -28,8 +28,8 @@ class _OnTheAirTvsPageState extends State<OnTheAirTvsPage> {
       appBar: AppBar(title: Text('On The Air TV Series')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: BlocBuilder<OnTheAirTvsBloc, ListState<Tv>>(
-          builder: (context, state) => TvListView(state: state),
+        child: BlocBuilder<OnTheAirTVsBloc, ListState<TV>>(
+          builder: (_, state) => TVListView(state: state),
         ),
       ),
     );

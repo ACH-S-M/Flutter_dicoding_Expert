@@ -44,24 +44,24 @@ class MockSaveWatchlist extends Mock implements SaveWatchlist {}
 
 class MockRemoveWatchlist extends Mock implements RemoveWatchlist {}
 
-class MockGetOnTheAirTvs extends Mock implements GetOnTheAirTvs {}
+class MockGetOnTheAirTVs extends Mock implements GetOnTheAirTVs {}
 
-class MockGetPopularTvs extends Mock implements GetPopularTvs {}
+class MockGetPopularTVs extends Mock implements GetPopularTVs {}
 
-class MockGetTopRatedTvs extends Mock implements GetTopRatedTvs {}
+class MockGetTopRatedTVs extends Mock implements GetTopRatedTVs {}
 
-class MockGetWatchlistTvs extends Mock implements GetWatchlistTvs {}
+class MockGetWatchlistTVs extends Mock implements GetWatchlistTVs {}
 
-class MockSearchTvs extends Mock implements SearchTvs {}
+class MockSearchTVs extends Mock implements SearchTVs {}
 
-class MockGetTvDetail extends Mock implements GetTvDetail {}
+class MockGetTVDetail extends Mock implements GetTVDetail {}
 
-class MockGetTvRecommendations extends Mock implements GetTvRecommendations {}
+class MockGetTVRecommendations extends Mock implements GetTVRecommendations {}
 
-class MockGetTvWatchlistStatus extends Mock implements GetTvWatchlistStatus {}
+class MockGetTVWatchlistStatus extends Mock implements GetTVWatchlistStatus {}
 
-class MockSaveTvWatchlist extends Mock implements SaveTvWatchlist {}
+class MockSaveTVWatchlist extends Mock implements SaveTVWatchlist {}
 
-class MockRemoveTvWatchlist extends Mock implements RemoveTvWatchlist {}
+class MockRemoveTVWatchlist extends Mock implements RemoveTVWatchlist {}
 
 class MockGetSeasonDetail extends Mock implements GetSeasonDetail {}

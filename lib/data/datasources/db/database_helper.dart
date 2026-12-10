@@ -36,7 +36,7 @@ class DatabaseHelper {
   }
 
   static const String _tblWatchlist = 'watchlist';
-  static const String _tblWatchlistTv = 'watchlist_tv';
+  static const String _tblWatchlistTV = 'watchlist_tv';
 
   Future<Database> _initDb() async {
     final path = await getDatabasesPath();
@@ -50,7 +50,7 @@ class DatabaseHelper {
     );
   }
 
-  Future<void> _onCreate(Database db, int version) async {
+  Future<void> _onCreate(Database db, int _) async {
     await db.execute('''
       CREATE TABLE  $_tblWatchlist (
         id INTEGER PRIMARY KEY,
@@ -59,18 +59,18 @@ class DatabaseHelper {
         posterPath TEXT
       );
     ''');
-    await _createTvTable(db);
+    await _createTVTable(db);
   }
 
-  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+  Future<void> _onUpgrade(Database db, int oldVersion, int _) async {
     if (oldVersion < 2) {
-      await _createTvTable(db);
+      await _createTVTable(db);
     }
   }
 
-  Future<void> _createTvTable(Database db) async {
+  Future<void> _createTVTable(Database db) async {
     await db.execute('''
-      CREATE TABLE  $_tblWatchlistTv (
+      CREATE TABLE  $_tblWatchlistTV (
         id INTEGER PRIMARY KEY,
         name TEXT,
         overview TEXT,
@@ -95,16 +95,16 @@ class DatabaseHelper {
 
   // ------------------------------------------------------------- TV Series
 
-  Future<int> insertTvWatchlist(TvTable tv) =>
-      _insert(_tblWatchlistTv, tv.id, tv.toJson());
+  Future<int> insertTVWatchlist(TVTable tv) =>
+      _insert(_tblWatchlistTV, tv.id, tv.toJson());
 
-  Future<int> removeTvWatchlist(TvTable tv) => _delete(_tblWatchlistTv, tv.id);
+  Future<int> removeTVWatchlist(TVTable tv) => _delete(_tblWatchlistTV, tv.id);
 
-  Future<Map<String, dynamic>?> getTvById(int id) =>
-      _getById(_tblWatchlistTv, id);
+  Future<Map<String, dynamic>?> getTVById(int id) =>
+      _getById(_tblWatchlistTV, id);
 
-  Future<List<Map<String, dynamic>>> getWatchlistTvs() =>
-      _getAll(_tblWatchlistTv);
+  Future<List<Map<String, dynamic>>> getWatchlistTVs() =>
+      _getAll(_tblWatchlistTV);
 
   // --------------------------------------------------------------- helpers
 

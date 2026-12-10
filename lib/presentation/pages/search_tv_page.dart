@@ -4,13 +4,13 @@ import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/list/search_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_card_list.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SearchTvPage extends StatelessWidget {
+class SearchTVPage extends StatelessWidget {
   static const routeName = '/search-tv';
 
-  const SearchTvPage({super.key});
+  const SearchTVPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class SearchTvPage extends StatelessWidget {
               key: Key('search_tv_field'),
               onSubmitted: (query) {
                 if (query.trim().isEmpty) return;
-                context.read<SearchTvsBloc>().add(
+                context.read<SearchTVsBloc>().add(
                   SearchQuerySubmitted(query.trim()),
                 );
               },
@@ -37,9 +37,9 @@ class SearchTvPage extends StatelessWidget {
               textInputAction: TextInputAction.search,
             ),
             SizedBox(height: 16),
-            Text('Search Result', style: kHeading6),
+            Text('Search Result', style: heading6),
             Expanded(
-              child: BlocBuilder<SearchTvsBloc, ListState<Tv>>(
+              child: BlocBuilder<SearchTVsBloc, ListState<TV>>(
                 builder: (context, state) {
                   return switch (state) {
                     ListLoading() => Center(child: CircularProgressIndicator()),
@@ -50,7 +50,7 @@ class SearchTvPage extends StatelessWidget {
                       ),
                     ListLoaded(items: final result) => ListView.builder(
                       padding: const EdgeInsets.all(8),
-                      itemBuilder: (context, index) => TvCard(result[index]),
+                      itemBuilder: (_, index) => TVCard(result[index]),
                       itemCount: result.length,
                     ),
                     ListError(:final message) => Center(

@@ -8,65 +8,65 @@ import '../../../helpers/mock_usecases.dart';
 import '../list/list_bloc_test_cases.dart';
 
 void main() {
-  late MockGetOnTheAirTvs getOnTheAirTvs;
-  late MockGetPopularTvs getPopularTvs;
-  late MockGetTopRatedTvs getTopRatedTvs;
-  late MockGetWatchlistTvs getWatchlistTvs;
-  late MockSearchTvs searchTvs;
+  late MockGetOnTheAirTVs getOnTheAirTVs;
+  late MockGetPopularTVs getPopularTVs;
+  late MockGetTopRatedTVs getTopRatedTVs;
+  late MockGetWatchlistTVs getWatchlistTVs;
+  late MockSearchTVs searchTVs;
 
   setUp(() {
-    getOnTheAirTvs = MockGetOnTheAirTvs();
-    getPopularTvs = MockGetPopularTvs();
-    getTopRatedTvs = MockGetTopRatedTvs();
-    getWatchlistTvs = MockGetWatchlistTvs();
-    searchTvs = MockSearchTvs();
+    getOnTheAirTVs = MockGetOnTheAirTVs();
+    getPopularTVs = MockGetPopularTVs();
+    getTopRatedTVs = MockGetTopRatedTVs();
+    getWatchlistTVs = MockGetWatchlistTVs();
+    searchTVs = MockSearchTVs();
   });
 
-  fetchListBlocTests<Tv>(
-    name: 'OnTheAirTvsBloc',
-    build: () => OnTheAirTvsBloc(getOnTheAirTvs),
+  fetchListBlocTests<TV>(
+    name: 'OnTheAirTVsBloc',
+    build: () => OnTheAirTVsBloc(getOnTheAirTVs),
     stub: (result) =>
-        when(() => getOnTheAirTvs.execute()).thenAnswer((_) async => result),
-    verifyCalled: () => verify(() => getOnTheAirTvs.execute()).called(1),
-    items: testTvList,
+        when(() => getOnTheAirTVs.execute()).thenAnswer((_) async => result),
+    verifyCalled: () => verify(() => getOnTheAirTVs.execute()).called(1),
+    items: testTVList,
   );
 
-  fetchListBlocTests<Tv>(
-    name: 'PopularTvsBloc',
-    build: () => PopularTvsBloc(getPopularTvs),
+  fetchListBlocTests<TV>(
+    name: 'PopularTVsBloc',
+    build: () => PopularTVsBloc(getPopularTVs),
     stub: (result) =>
-        when(() => getPopularTvs.execute()).thenAnswer((_) async => result),
-    verifyCalled: () => verify(() => getPopularTvs.execute()).called(1),
-    items: testTvList,
+        when(() => getPopularTVs.execute()).thenAnswer((_) async => result),
+    verifyCalled: () => verify(() => getPopularTVs.execute()).called(1),
+    items: testTVList,
   );
 
-  fetchListBlocTests<Tv>(
-    name: 'TopRatedTvsBloc',
-    build: () => TopRatedTvsBloc(getTopRatedTvs),
+  fetchListBlocTests<TV>(
+    name: 'TopRatedTVsBloc',
+    build: () => TopRatedTVsBloc(getTopRatedTVs),
     stub: (result) =>
-        when(() => getTopRatedTvs.execute()).thenAnswer((_) async => result),
-    verifyCalled: () => verify(() => getTopRatedTvs.execute()).called(1),
-    items: testTvList,
+        when(() => getTopRatedTVs.execute()).thenAnswer((_) async => result),
+    verifyCalled: () => verify(() => getTopRatedTVs.execute()).called(1),
+    items: testTVList,
   );
 
-  fetchListBlocTests<Tv>(
-    name: 'WatchlistTvsBloc',
-    build: () => WatchlistTvsBloc(getWatchlistTvs),
+  fetchListBlocTests<TV>(
+    name: 'WatchlistTVsBloc',
+    build: () => WatchlistTVsBloc(getWatchlistTVs),
     stub: (result) =>
-        when(() => getWatchlistTvs.execute()).thenAnswer((_) async => result),
-    verifyCalled: () => verify(() => getWatchlistTvs.execute()).called(1),
-    items: [testWatchlistTv],
+        when(() => getWatchlistTVs.execute()).thenAnswer((_) async => result),
+    verifyCalled: () => verify(() => getWatchlistTVs.execute()).called(1),
+    items: [testWatchlistTV],
   );
 
-  searchListBlocTests<Tv>(
-    name: 'SearchTvsBloc',
-    build: () => SearchTvsBloc(searchTvs),
+  searchListBlocTests<TV>(
+    name: 'SearchTVsBloc',
+    build: () => SearchTVsBloc(searchTVs),
     stub: (query, result, {delay = Duration.zero}) =>
-        when(() => searchTvs.execute(query)).thenAnswer((_) async {
+        when(() => searchTVs.execute(query)).thenAnswer((_) async {
           await Future.delayed(delay);
           return result;
         }),
-    verifyCalled: (query) => verify(() => searchTvs.execute(query)).called(1),
-    items: testTvList,
+    verifyCalled: (query) => verify(() => searchTVs.execute(query)).called(1),
+    items: testTVList,
   );
 }

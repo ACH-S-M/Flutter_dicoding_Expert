@@ -10,215 +10,215 @@ import '../../../dummy_data/dummy_tv_objects.dart';
 import '../../../helpers/mock_usecases.dart';
 
 void main() {
-  late MockGetTvDetail getTvDetail;
-  late MockGetTvRecommendations getTvRecommendations;
-  late MockGetTvWatchlistStatus getWatchListStatus;
-  late MockSaveTvWatchlist saveWatchlist;
-  late MockRemoveTvWatchlist removeWatchlist;
+  late MockGetTVDetail getTVDetail;
+  late MockGetTVRecommendations getTVRecommendations;
+  late MockGetTVWatchlistStatus getWatchListStatus;
+  late MockSaveTVWatchlist saveWatchlist;
+  late MockRemoveTVWatchlist removeWatchlist;
 
   const tId = 1;
 
   setUp(() {
-    getTvDetail = MockGetTvDetail();
-    getTvRecommendations = MockGetTvRecommendations();
-    getWatchListStatus = MockGetTvWatchlistStatus();
-    saveWatchlist = MockSaveTvWatchlist();
-    removeWatchlist = MockRemoveTvWatchlist();
+    getTVDetail = MockGetTVDetail();
+    getTVRecommendations = MockGetTVRecommendations();
+    getWatchListStatus = MockGetTVWatchlistStatus();
+    saveWatchlist = MockSaveTVWatchlist();
+    removeWatchlist = MockRemoveTVWatchlist();
   });
 
-  TvDetailBloc buildBloc() => TvDetailBloc(
-    getTvDetail: getTvDetail,
-    getTvRecommendations: getTvRecommendations,
+  TVDetailBloc buildBloc() => TVDetailBloc(
+    getTVDetail: getTVDetail,
+    getTVRecommendations: getTVRecommendations,
     getWatchListStatus: getWatchListStatus,
     saveWatchlist: saveWatchlist,
     removeWatchlist: removeWatchlist,
   );
 
   test('initial state should be empty', () {
-    expect(buildBloc().state, const TvDetailState());
+    expect(buildBloc().state, const TVDetailState());
     expect(buildBloc().state.tvState, RequestState.empty);
   });
 
-  group('FetchTvDetail', () {
-    blocTest<TvDetailBloc, TvDetailState>(
+  group('FetchTVDetail', () {
+    blocTest<TVDetailBloc, TVDetailState>(
       'should emit [Loading, Loaded] with detail and recommendations',
       build: () {
-        when(() => getTvDetail.execute(tId))
-            .thenAnswer((_) async => Right(testTvDetail));
-        when(() => getTvRecommendations.execute(tId))
-            .thenAnswer((_) async => const Right(testTvList));
+        when(() => getTVDetail.execute(tId))
+            .thenAnswer((_) async => Right(testTVDetail));
+        when(() => getTVRecommendations.execute(tId))
+            .thenAnswer((_) async => const Right(testTVList));
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const FetchTvDetail(tId)),
+      act: (bloc) => bloc.add(const FetchTVDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.loading),
-        TvDetailState(
+        const TVDetailState(tvState: RequestState.loading),
+        TVDetailState(
           tvState: RequestState.loaded,
-          tv: testTvDetail,
+          tv: testTVDetail,
           recommendationState: RequestState.loaded,
-          recommendations: testTvList,
+          recommendations: testTVList,
         ),
       ],
       verify: (_) {
-        verify(() => getTvDetail.execute(tId)).called(1);
-        verify(() => getTvRecommendations.execute(tId)).called(1);
+        verify(() => getTVDetail.execute(tId)).called(1);
+        verify(() => getTVRecommendations.execute(tId)).called(1);
       },
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should emit [Loading, Error] when getting detail fails',
       build: () {
-        when(() => getTvDetail.execute(tId))
+        when(() => getTVDetail.execute(tId))
             .thenAnswer((_) async => Left(ServerFailure('Server Failure')));
-        when(() => getTvRecommendations.execute(tId))
-            .thenAnswer((_) async => const Right(testTvList));
+        when(() => getTVRecommendations.execute(tId))
+            .thenAnswer((_) async => const Right(testTVList));
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const FetchTvDetail(tId)),
+      act: (bloc) => bloc.add(const FetchTVDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.loading),
-        const TvDetailState(
+        const TVDetailState(tvState: RequestState.loading),
+        const TVDetailState(
           tvState: RequestState.error,
           message: 'Server Failure',
         ),
       ],
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should emit recommendation Error when getting recommendations fails',
       build: () {
-        when(() => getTvDetail.execute(tId))
-            .thenAnswer((_) async => Right(testTvDetail));
-        when(() => getTvRecommendations.execute(tId))
+        when(() => getTVDetail.execute(tId))
+            .thenAnswer((_) async => Right(testTVDetail));
+        when(() => getTVRecommendations.execute(tId))
             .thenAnswer((_) async => Left(ConnectionFailure('No connection')));
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const FetchTvDetail(tId)),
+      act: (bloc) => bloc.add(const FetchTVDetail(tId)),
       expect: () => [
-        const TvDetailState(tvState: RequestState.loading),
-        TvDetailState(
+        const TVDetailState(tvState: RequestState.loading),
+        TVDetailState(
           tvState: RequestState.loaded,
-          tv: testTvDetail,
+          tv: testTVDetail,
           recommendationState: RequestState.error,
           message: 'No connection',
         ),
       ],
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should only keep the result of the latest request',
       build: () {
-        when(() => getTvDetail.execute(tId)).thenAnswer((_) async {
+        when(() => getTVDetail.execute(tId)).thenAnswer((_) async {
           await Future.delayed(const Duration(milliseconds: 100));
           return Left(ServerFailure('stale'));
         });
-        when(() => getTvDetail.execute(2))
-            .thenAnswer((_) async => Right(testTvDetail));
-        when(() => getTvRecommendations.execute(any()))
-            .thenAnswer((_) async => const Right(testTvList));
+        when(() => getTVDetail.execute(2))
+            .thenAnswer((_) async => Right(testTVDetail));
+        when(() => getTVRecommendations.execute(any()))
+            .thenAnswer((_) async => const Right(testTVList));
         return buildBloc();
       },
       act: (bloc) => bloc
-        ..add(const FetchTvDetail(tId))
-        ..add(const FetchTvDetail(2)),
+        ..add(const FetchTVDetail(tId))
+        ..add(const FetchTVDetail(2)),
       wait: const Duration(milliseconds: 200),
       expect: () => [
-        const TvDetailState(tvState: RequestState.loading),
-        TvDetailState(
+        const TVDetailState(tvState: RequestState.loading),
+        TVDetailState(
           tvState: RequestState.loaded,
-          tv: testTvDetail,
+          tv: testTVDetail,
           recommendationState: RequestState.loaded,
-          recommendations: testTvList,
+          recommendations: testTVList,
         ),
       ],
     );
   });
 
   group('Watchlist', () {
-    blocTest<TvDetailBloc, TvDetailState>(
-      'should update watchlist status when LoadTvWatchlistStatus is added',
+    blocTest<TVDetailBloc, TVDetailState>(
+      'should update watchlist status when LoadTVWatchlistStatus is added',
       build: () {
         when(() => getWatchListStatus.execute(tId))
             .thenAnswer((_) async => true);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const LoadTvWatchlistStatus(tId)),
-      expect: () => [const TvDetailState(isAddedToWatchlist: true)],
+      act: (bloc) => bloc.add(const LoadTVWatchlistStatus(tId)),
+      expect: () => [const TVDetailState(isAddedToWatchlist: true)],
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should save to watchlist, then emit success message and new status',
       build: () {
-        when(() => saveWatchlist.execute(testTvDetail))
+        when(() => saveWatchlist.execute(testTVDetail))
             .thenAnswer((_) async => const Right('Added to Watchlist'));
-        when(() => getWatchListStatus.execute(testTvDetail.id))
+        when(() => getWatchListStatus.execute(testTVDetail.id))
             .thenAnswer((_) async => true);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(AddTvToWatchlist(testTvDetail)),
+      act: (bloc) => bloc.add(AddTVToWatchlist(testTVDetail)),
       expect: () => [
-        const TvDetailState(
+        const TVDetailState(
           isAddedToWatchlist: true,
-          watchlistMessage: TvDetailBloc.watchlistAddSuccessMessage,
+          watchlistMessage: TVDetailBloc.watchlistAddSuccessMessage,
         ),
       ],
       verify: (_) {
-        verify(() => saveWatchlist.execute(testTvDetail)).called(1);
-        verify(() => getWatchListStatus.execute(testTvDetail.id)).called(1);
+        verify(() => saveWatchlist.execute(testTVDetail)).called(1);
+        verify(() => getWatchListStatus.execute(testTVDetail.id)).called(1);
       },
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should emit the same failure message again on a repeated failure',
-      seed: () => const TvDetailState(watchlistMessage: 'Failed'),
+      seed: () => const TVDetailState(watchlistMessage: 'Failed'),
       build: () {
-        when(() => saveWatchlist.execute(testTvDetail))
+        when(() => saveWatchlist.execute(testTVDetail))
             .thenAnswer((_) async => Left(DatabaseFailure('Failed')));
-        when(() => getWatchListStatus.execute(testTvDetail.id))
+        when(() => getWatchListStatus.execute(testTVDetail.id))
             .thenAnswer((_) async => false);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(AddTvToWatchlist(testTvDetail)),
+      act: (bloc) => bloc.add(AddTVToWatchlist(testTVDetail)),
       expect: () => [
-        const TvDetailState(),
-        const TvDetailState(watchlistMessage: 'Failed'),
+        const TVDetailState(),
+        const TVDetailState(watchlistMessage: 'Failed'),
       ],
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should remove from watchlist and emit success message',
-      seed: () => const TvDetailState(isAddedToWatchlist: true),
+      seed: () => const TVDetailState(isAddedToWatchlist: true),
       build: () {
-        when(() => removeWatchlist.execute(testTvDetail))
+        when(() => removeWatchlist.execute(testTVDetail))
             .thenAnswer((_) async => const Right('Removed from Watchlist'));
-        when(() => getWatchListStatus.execute(testTvDetail.id))
+        when(() => getWatchListStatus.execute(testTVDetail.id))
             .thenAnswer((_) async => false);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(RemoveTvFromWatchlist(testTvDetail)),
+      act: (bloc) => bloc.add(RemoveTVFromWatchlist(testTVDetail)),
       expect: () => [
-        const TvDetailState(
-          watchlistMessage: TvDetailBloc.watchlistRemoveSuccessMessage,
+        const TVDetailState(
+          watchlistMessage: TVDetailBloc.watchlistRemoveSuccessMessage,
         ),
       ],
       verify: (_) {
-        verify(() => removeWatchlist.execute(testTvDetail)).called(1);
+        verify(() => removeWatchlist.execute(testTVDetail)).called(1);
       },
     );
 
-    blocTest<TvDetailBloc, TvDetailState>(
+    blocTest<TVDetailBloc, TVDetailState>(
       'should emit failure message when removing from watchlist fails',
-      seed: () => const TvDetailState(isAddedToWatchlist: true),
+      seed: () => const TVDetailState(isAddedToWatchlist: true),
       build: () {
-        when(() => removeWatchlist.execute(testTvDetail))
+        when(() => removeWatchlist.execute(testTVDetail))
             .thenAnswer((_) async => Left(DatabaseFailure('Failed')));
-        when(() => getWatchListStatus.execute(testTvDetail.id))
+        when(() => getWatchListStatus.execute(testTVDetail.id))
             .thenAnswer((_) async => true);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(RemoveTvFromWatchlist(testTvDetail)),
+      act: (bloc) => bloc.add(RemoveTVFromWatchlist(testTVDetail)),
       expect: () => [
-        const TvDetailState(
+        const TVDetailState(
           isAddedToWatchlist: true,
           watchlistMessage: 'Failed',
         ),

@@ -60,14 +60,14 @@ void main() {
     });
   });
 
-  group('TvCard', () {
+  group('TVCard', () {
     testWidgets('should show a dash when name and overview are missing', (
       tester,
     ) async {
       await tester.pumpWidget(
         makeTestableWidget(
-          const TvCard(
-            Tv.watchlist(id: 2, name: null, posterPath: null, overview: null),
+          const TVCard(
+            TV.watchlist(id: 2, name: null, posterPath: null, overview: null),
           ),
         ),
       );
@@ -76,12 +76,12 @@ void main() {
     });
 
     testWidgets('should open tv detail when tapped', (tester) async {
-      await tester.pumpWidget(makeTestableWidget(const TvCard(testTv)));
+      await tester.pumpWidget(makeTestableWidget(const TVCard(testTV)));
 
       await tester.tap(find.byType(InkWell));
       await pumpRouteTransition(tester);
 
-      expect(findRoute(TvDetailPage.routeName, testTv.id), findsOneWidget);
+      expect(findRoute(TVDetailPage.routeName, testTV.id), findsOneWidget);
     });
   });
 
@@ -98,11 +98,11 @@ void main() {
       expect(find.byKey(const Key('error_message')), findsNothing);
     });
 
-    testWidgets('TvListView should show nothing before data is requested', (
+    testWidgets('TVListView should show nothing before data is requested', (
       tester,
     ) async {
       await tester.pumpWidget(
-        makeTestableWidget(const TvListView(state: ListEmpty<Tv>())),
+        makeTestableWidget(const TVListView(state: ListEmpty<TV>())),
       );
 
       expect(find.byType(ListView), findsNothing);

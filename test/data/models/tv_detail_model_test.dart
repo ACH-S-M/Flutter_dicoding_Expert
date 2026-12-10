@@ -8,27 +8,27 @@ import '../../dummy_data/dummy_tv_objects.dart';
 import '../../json_reader.dart';
 
 void main() {
-  group('TvDetailResponse', () {
+  group('TVDetailResponse', () {
     test('fromJson should return a valid model', () {
       final Map<String, dynamic> jsonMap = json.decode(
         readJson('dummy_data/tv_detail.json'),
       );
-      expect(TvDetailResponse.fromJson(jsonMap), testTvDetailResponse);
+      expect(TVDetailResponse.fromJson(jsonMap), testTVDetailResponse);
     });
 
     test('toJson should produce a map that can be parsed back', () {
       expect(
-        TvDetailResponse.fromJson(testTvDetailResponse.toJson()),
-        testTvDetailResponse,
+        TVDetailResponse.fromJson(testTVDetailResponse.toJson()),
+        testTVDetailResponse,
       );
     });
 
-    test('toEntity should return TvDetail entity with seasons', () {
-      expect(testTvDetailResponse.toEntity(), testTvDetail);
+    test('toEntity should return TVDetail entity with seasons', () {
+      expect(testTVDetailResponse.toEntity(), testTVDetail);
     });
 
     test('fromJson should handle null and missing values', () {
-      final result = TvDetailResponse.fromJson({'id': 5});
+      final result = TVDetailResponse.fromJson({'id': 5});
       expect(result.genres, isEmpty);
       expect(result.seasons, isEmpty);
       expect(result.episodeRunTime, isEmpty);

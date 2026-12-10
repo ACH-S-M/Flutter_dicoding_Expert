@@ -5,9 +5,9 @@ import 'package:http/testing.dart';
 
 /// HTTP client palsu yang meniru respons API TMDB, supaya integration test
 /// tidak bergantung pada koneksi internet dan datanya selalu sama.
-const fakeTvId = 9001;
-const fakeTvName = 'Integration Show';
-const fakeSearchTvName = 'Searched Show';
+const fakeTVId = 9001;
+const fakeTVName = 'Integration Show';
+const fakeSearchTVName = 'Searched Show';
 const fakeMovieId = 8001;
 const fakeMovieTitle = 'Integration Movie';
 const fakeSearchMovieTitle = 'Searched Movie';
@@ -58,7 +58,7 @@ Map<String, dynamic> _tvItem(int id, String name) => {
 };
 
 final _tvDetail = {
-  ..._tvItem(fakeTvId, fakeTvName),
+  ..._tvItem(fakeTVId, fakeTVName),
   'genres': [
     {'id': 18, 'name': 'Drama'},
   ],
@@ -131,17 +131,17 @@ http.Client createFakeTmdbClient() {
       };
     } else if (path == '/search/tv') {
       body = {
-        'results': [_tvItem(fakeTvId + 1, fakeSearchTvName)],
+        'results': [_tvItem(fakeTVId + 1, fakeSearchTVName)],
       };
-    } else if (path == '/tv/$fakeTvId') {
+    } else if (path == '/tv/$fakeTVId') {
       body = _tvDetail;
-    } else if (path == '/tv/$fakeTvId/season/1') {
+    } else if (path == '/tv/$fakeTVId/season/1') {
       body = _seasonDetail;
-    } else if (path == '/tv/$fakeTvId/recommendations') {
+    } else if (path == '/tv/$fakeTVId/recommendations') {
       body = {'results': []};
     } else if (path.startsWith('/tv/')) {
       body = {
-        'results': [_tvItem(fakeTvId, fakeTvName)],
+        'results': [_tvItem(fakeTVId, fakeTVName)],
       };
     } else {
       return http.Response('Not Found', 404);

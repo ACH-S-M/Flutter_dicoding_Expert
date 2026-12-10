@@ -60,17 +60,17 @@ void main() {
       MovieDetailPage.routeName: (MovieDetailPage, 1),
       SearchPage.routeName: (SearchPage, null),
       WatchlistMoviesPage.routeName: (WatchlistMoviesPage, null),
-      HomeTvPage.routeName: (HomeTvPage, null),
-      OnTheAirTvsPage.routeName: (OnTheAirTvsPage, null),
-      PopularTvsPage.routeName: (PopularTvsPage, null),
-      TopRatedTvsPage.routeName: (TopRatedTvsPage, null),
-      TvDetailPage.routeName: (TvDetailPage, 1),
-      TvSeasonDetailPage.routeName: (
-        TvSeasonDetailPage,
-        const TvSeasonDetailArgs(tvId: 1, seasonNumber: 1, tvName: 'Name'),
+      HomeTVPage.routeName: (HomeTVPage, null),
+      OnTheAirTVsPage.routeName: (OnTheAirTVsPage, null),
+      PopularTVsPage.routeName: (PopularTVsPage, null),
+      TopRatedTVsPage.routeName: (TopRatedTVsPage, null),
+      TVDetailPage.routeName: (TVDetailPage, 1),
+      TVSeasonDetailPage.routeName: (
+        TVSeasonDetailPage,
+        const TVSeasonDetailArgs(tvId: 1, seasonNumber: 1, tvName: 'Name'),
       ),
-      SearchTvPage.routeName: (SearchTvPage, null),
-      WatchlistTvsPage.routeName: (WatchlistTvsPage, null),
+      SearchTVPage.routeName: (SearchTVPage, null),
+      WatchlistTVsPage.routeName: (WatchlistTVsPage, null),
       AboutPage.routeName: (AboutPage, null),
     };
 
@@ -97,19 +97,19 @@ void main() {
     testWidgets('TV detail without id should fall back to TV home', (
       tester,
     ) async {
-      await openRoute(tester, TvDetailPage.routeName);
+      await openRoute(tester, TVDetailPage.routeName);
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(HomeTvPage), findsOneWidget);
+      expect(find.byType(HomeTVPage), findsOneWidget);
     });
 
     testWidgets('TV season without args should fall back to TV home', (
       tester,
     ) async {
-      await openRoute(tester, TvSeasonDetailPage.routeName);
+      await openRoute(tester, TVSeasonDetailPage.routeName);
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(HomeTvPage), findsOneWidget);
+      expect(find.byType(HomeTVPage), findsOneWidget);
     });
 
     testWidgets('Movie detail without id should fall back to Movie home', (

@@ -4,8 +4,8 @@ import 'package:ditonton/presentation/pages/home_tv_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_movies_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_tvs_page.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   Widget makeApp(String currentRoute) {
@@ -47,31 +47,31 @@ void main() {
   ) async {
     await tester.pumpWidget(makeApp(HomeMoviePage.routeName));
     await openDrawerAndTap(tester, 'TV Series');
-    expect(find.text('route:${HomeTvPage.routeName}'), findsOneWidget);
+    expect(find.text('route:${HomeTVPage.routeName}'), findsOneWidget);
   });
 
   testWidgets('should only close drawer when selecting the current home', (
     tester,
   ) async {
-    await tester.pumpWidget(makeApp(HomeTvPage.routeName));
+    await tester.pumpWidget(makeApp(HomeTVPage.routeName));
     await openDrawerAndTap(tester, 'TV Series');
     expect(find.text('current'), findsOneWidget);
     expect(find.textContaining('route:'), findsNothing);
   });
 
   testWidgets('should navigate to Movies home from TV home', (tester) async {
-    await tester.pumpWidget(makeApp(HomeTvPage.routeName));
+    await tester.pumpWidget(makeApp(HomeTVPage.routeName));
     await openDrawerAndTap(tester, 'Movies');
     expect(find.text('route:${HomeMoviePage.routeName}'), findsOneWidget);
   });
 
   for (final entry in {
-    'Watchlist TV Series': WatchlistTvsPage.routeName,
+    'Watchlist TV Series': WatchlistTVsPage.routeName,
     'Watchlist Movies': WatchlistMoviesPage.routeName,
     'About': AboutPage.routeName,
   }.entries) {
     testWidgets('should open ${entry.key} page', (tester) async {
-      await tester.pumpWidget(makeApp(HomeTvPage.routeName));
+      await tester.pumpWidget(makeApp(HomeTVPage.routeName));
       await openDrawerAndTap(tester, entry.key);
       expect(find.text('route:${entry.value}'), findsOneWidget);
     });

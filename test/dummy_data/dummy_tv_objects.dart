@@ -13,7 +13,7 @@ import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/domain/entities/tv_detail.dart';
 
 /// Sesuai dengan item pertama di file tv_*.json (list).
-const testTvModel = TvModel(
+const testTVModel = TVModel(
   id: 1,
   name: 'Name',
   originalName: 'Original Name',
@@ -27,9 +27,9 @@ const testTvModel = TvModel(
   voteCount: 1,
 );
 
-const testTvModelList = <TvModel>[testTvModel];
+const testTVModelList = <TVModel>[testTVModel];
 
-const testTv = Tv(
+const testTV = TV(
   id: 1,
   name: 'Name',
   originalName: 'Original Name',
@@ -43,10 +43,10 @@ const testTv = Tv(
   voteCount: 1,
 );
 
-const testTvList = <Tv>[testTv];
+const testTVList = <TV>[testTV];
 
 /// Sesuai dengan tv_detail.json.
-final testTvDetailResponse = TvDetailResponse(
+final testTVDetailResponse = TVDetailResponse(
   id: 1,
   name: 'Name',
   originalName: 'Original Name',
@@ -85,7 +85,7 @@ const testSeason = Season(
   episodeCount: 8,
 );
 
-final testTvDetail = TvDetail(
+final testTVDetail = TVDetail(
   id: 1,
   name: 'Name',
   originalName: 'Original Name',
@@ -149,21 +149,21 @@ const testSeasonDetail = SeasonDetail(
   episodes: [testEpisode],
 );
 
-const testWatchlistTv = Tv.watchlist(
+const testWatchlistTV = TV.watchlist(
   id: 1,
   name: 'Name',
   posterPath: '/poster.jpg',
   overview: 'Overview',
 );
 
-const testTvTable = TvTable(
+const testTVTable = TVTable(
   id: 1,
   name: 'Name',
   posterPath: '/poster.jpg',
   overview: 'Overview',
 );
 
-final testTvMap = {
+final testTVMap = {
   'id': 1,
   'name': 'Name',
   'posterPath': '/poster.jpg',

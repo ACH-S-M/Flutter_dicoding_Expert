@@ -16,15 +16,15 @@ void main() {
   const apiKey = 'api_key=2174d146bb9c0eab47529b2e77d6b526';
   const baseUrl = 'https://api.themoviedb.org/3';
 
-  late TvRemoteDataSourceImpl dataSource;
+  late TVRemoteDataSourceImpl dataSource;
   late MockHttpClient mockHttpClient;
 
   setUp(() {
     mockHttpClient = MockHttpClient();
-    dataSource = TvRemoteDataSourceImpl(client: mockHttpClient);
+    dataSource = TVRemoteDataSourceImpl(client: mockHttpClient);
   });
 
-  void testTvList({
+  void testTVList({
     required String description,
     required String url,
     required String fixture,
@@ -32,18 +32,18 @@ void main() {
   }) {
     group(description, () {
       final uri = Uri.parse(url);
-      final tTvList = TvResponse.fromJson(
+      final tTVList = TVResponse.fromJson(
         json.decode(readJson('dummy_data/$fixture')),
       ).tvList;
 
       test(
-        'should return list of TvModel when the response code is 200',
+        'should return list of TVModel when the response code is 200',
         () async {
           when(mockHttpClient.get(uri)).thenAnswer(
             (_) async => http.Response(readJson('dummy_data/$fixture'), 200),
           );
           final result = await call();
-          expect(result, equals(tTvList));
+          expect(result, equals(tTVList));
         },
       );
 
@@ -58,52 +58,52 @@ void main() {
     });
   }
 
-  testTvList(
+  testTVList(
     description: 'get On The Air TV Series',
     url: '$baseUrl/tv/on_the_air?$apiKey',
     fixture: 'tv_on_the_air.json',
-    call: () => dataSource.getOnTheAirTvs(),
+    call: () => dataSource.getOnTheAirTVs(),
   );
-  testTvList(
+  testTVList(
     description: 'get Popular TV Series',
     url: '$baseUrl/tv/popular?$apiKey',
     fixture: 'tv_popular.json',
-    call: () => dataSource.getPopularTvs(),
+    call: () => dataSource.getPopularTVs(),
   );
-  testTvList(
+  testTVList(
     description: 'get Top Rated TV Series',
     url: '$baseUrl/tv/top_rated?$apiKey',
     fixture: 'tv_top_rated.json',
-    call: () => dataSource.getTopRatedTvs(),
+    call: () => dataSource.getTopRatedTVs(),
   );
-  testTvList(
+  testTVList(
     description: 'get TV Series recommendations',
     url: '$baseUrl/tv/1/recommendations?$apiKey',
     fixture: 'tv_recommendations.json',
-    call: () => dataSource.getTvRecommendations(1),
+    call: () => dataSource.getTVRecommendations(1),
   );
-  testTvList(
+  testTVList(
     description: 'search TV Series',
     url: '$baseUrl/search/tv?$apiKey&query=breaking+bad',
     fixture: 'tv_search.json',
-    call: () => dataSource.searchTvs('breaking bad'),
+    call: () => dataSource.searchTVs('breaking bad'),
   );
 
   group('get TV Series detail', () {
     final url = Uri.parse('$baseUrl/tv/1?$apiKey');
-    final tTvDetail = TvDetailResponse.fromJson(
+    final tTVDetail = TVDetailResponse.fromJson(
       json.decode(readJson('dummy_data/tv_detail.json')),
     );
 
     test(
-      'should return TvDetailResponse when the response code is 200',
+      'should return TVDetailResponse when the response code is 200',
       () async {
         when(mockHttpClient.get(url)).thenAnswer(
           (_) async =>
               http.Response(readJson('dummy_data/tv_detail.json'), 200),
         );
-        final result = await dataSource.getTvDetail(1);
-        expect(result, equals(tTvDetail));
+        final result = await dataSource.getTVDetail(1);
+        expect(result, equals(tTVDetail));
       },
     );
 
@@ -113,7 +113,7 @@ void main() {
         when(mockHttpClient.get(url))
             .thenAnswer((_) async => http.Response('Not Found', 404));
         expect(
-          () => dataSource.getTvDetail(1),
+          () => dataSource.getTVDetail(1),
           throwsA(isA<ServerException>()),
         );
       },

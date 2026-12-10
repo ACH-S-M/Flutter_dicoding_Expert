@@ -7,21 +7,21 @@ import '../../dummy_data/dummy_tv_objects.dart';
 import '../../helpers/test_helper.mocks.dart';
 
 void main() {
-  late TvLocalDataSourceImpl dataSource;
+  late TVLocalDataSourceImpl dataSource;
   late MockDatabaseHelper mockDatabaseHelper;
 
   setUp(() {
     mockDatabaseHelper = MockDatabaseHelper();
-    dataSource = TvLocalDataSourceImpl(databaseHelper: mockDatabaseHelper);
+    dataSource = TVLocalDataSourceImpl(databaseHelper: mockDatabaseHelper);
   });
 
   group('save watchlist', () {
     test(
       'should return success message when insert to database is success',
       () async {
-        when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
+        when(mockDatabaseHelper.insertTVWatchlist(testTVTable))
             .thenAnswer((_) async => 1);
-        final result = await dataSource.insertWatchlist(testTvTable);
+        final result = await dataSource.insertWatchlist(testTVTable);
         expect(result, 'Added to Watchlist');
       },
     );
@@ -29,9 +29,9 @@ void main() {
     test(
       'should throw DatabaseException when insert to database is failed',
       () async {
-        when(mockDatabaseHelper.insertTvWatchlist(testTvTable))
+        when(mockDatabaseHelper.insertTVWatchlist(testTVTable))
             .thenThrow(Exception());
-        final call = dataSource.insertWatchlist(testTvTable);
+        final call = dataSource.insertWatchlist(testTVTable);
         expect(() => call, throwsA(isA<DatabaseException>()));
       },
     );
@@ -41,9 +41,9 @@ void main() {
     test(
       'should return success message when remove from database is success',
       () async {
-        when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
+        when(mockDatabaseHelper.removeTVWatchlist(testTVTable))
             .thenAnswer((_) async => 1);
-        final result = await dataSource.removeWatchlist(testTvTable);
+        final result = await dataSource.removeWatchlist(testTVTable);
         expect(result, 'Removed from Watchlist');
       },
     );
@@ -51,56 +51,56 @@ void main() {
     test(
       'should throw DatabaseException when remove from database is failed',
       () async {
-        when(mockDatabaseHelper.removeTvWatchlist(testTvTable))
+        when(mockDatabaseHelper.removeTVWatchlist(testTVTable))
             .thenThrow(Exception());
-        final call = dataSource.removeWatchlist(testTvTable);
+        final call = dataSource.removeWatchlist(testTVTable);
         expect(() => call, throwsA(isA<DatabaseException>()));
       },
     );
   });
 
   group('Get TV Series By Id', () {
-    test('should return TvTable when data is found', () async {
-      when(mockDatabaseHelper.getTvById(1)).thenAnswer((_) async => testTvMap);
-      final result = await dataSource.getTvById(1);
-      expect(result, testTvTable);
+    test('should return TVTable when data is found', () async {
+      when(mockDatabaseHelper.getTVById(1)).thenAnswer((_) async => testTVMap);
+      final result = await dataSource.getTVById(1);
+      expect(result, testTVTable);
     });
 
     test('should return null when data is not found', () async {
-      when(mockDatabaseHelper.getTvById(1)).thenAnswer((_) async => null);
-      final result = await dataSource.getTvById(1);
+      when(mockDatabaseHelper.getTVById(1)).thenAnswer((_) async => null);
+      final result = await dataSource.getTVById(1);
       expect(result, null);
     });
   });
 
   group('get watchlist TV Series', () {
-    test('should return list of TvTable from database', () async {
-      when(mockDatabaseHelper.getWatchlistTvs())
-          .thenAnswer((_) async => [testTvMap]);
-      final result = await dataSource.getWatchlistTvs();
-      expect(result, [testTvTable]);
+    test('should return list of TVTable from database', () async {
+      when(mockDatabaseHelper.getWatchlistTVs())
+          .thenAnswer((_) async => [testTVMap]);
+      final result = await dataSource.getWatchlistTVs();
+      expect(result, [testTVTable]);
     });
   });
 
   group('storage errors', () {
     test(
-      'getTvById should throw DatabaseException when storage fails',
+      'getTVById should throw DatabaseException when storage fails',
       () async {
-        when(mockDatabaseHelper.getTvById(1)).thenThrow(Exception('no plugin'));
+        when(mockDatabaseHelper.getTVById(1)).thenThrow(Exception('no plugin'));
         expect(
-          () => dataSource.getTvById(1),
+          () => dataSource.getTVById(1),
           throwsA(isA<DatabaseException>()),
         );
       },
     );
 
     test(
-      'getWatchlistTvs should throw DatabaseException when storage fails',
+      'getWatchlistTVs should throw DatabaseException when storage fails',
       () async {
-        when(mockDatabaseHelper.getWatchlistTvs())
+        when(mockDatabaseHelper.getWatchlistTVs())
             .thenThrow(Exception('no plugin'));
         expect(
-          () => dataSource.getWatchlistTvs(),
+          () => dataSource.getWatchlistTVs(),
           throwsA(isA<DatabaseException>()),
         );
       },

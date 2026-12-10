@@ -4,14 +4,14 @@ import 'package:ditonton/data/models/tv_table.dart';
 import 'package:ditonton/injection.dart' as di;
 import 'package:ditonton/main.dart';
 import 'package:ditonton/presentation/pages/home_movie_page.dart';
-import 'package:ditonton/presentation/pages/movie_detail_page.dart';
 import 'package:ditonton/presentation/pages/home_tv_page.dart';
+import 'package:ditonton/presentation/pages/movie_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'fake_tmdb_client.dart';
 
@@ -43,8 +43,8 @@ void main() {
         overview: null,
       ),
     );
-    await databaseHelper.removeTvWatchlist(
-      const TvTable(id: fakeTvId, name: null, posterPath: null, overview: null),
+    await databaseHelper.removeTVWatchlist(
+      const TVTable(id: fakeTVId, name: null, posterPath: null, overview: null),
     );
   });
 
@@ -142,8 +142,8 @@ void main() {
 
     // 1. Pindah ke halaman TV Series lewat drawer.
     await openDrawerItem(tester, 'TV Series');
-    await pumpUntilFound(tester, find.byType(TvList));
-    expect(find.byType(HomeTvPage), findsOneWidget);
+    await pumpUntilFound(tester, find.byType(TVList));
+    expect(find.byType(HomeTVPage), findsOneWidget);
     expect(find.text('On The Air'), findsOneWidget);
     expect(find.text('Popular'), findsOneWidget);
     expect(find.text('Top Rated'), findsOneWidget);
@@ -151,13 +151,13 @@ void main() {
     // 2. Buka detail dari daftar "On The Air".
     final firstPoster = find
         .descendant(
-          of: find.byType(TvList).first,
+          of: find.byType(TVList).first,
           matching: find.byType(InkWell),
         )
         .first;
     await tester.tap(firstPoster);
-    await pumpUntilFound(tester, find.text(fakeTvName));
-    expect(find.byType(TvDetailPage), findsOneWidget);
+    await pumpUntilFound(tester, find.text(fakeTVName));
+    expect(find.byType(TVDetailPage), findsOneWidget);
     expect(find.text('Drama'), findsOneWidget);
     expect(find.text('1 Seasons'), findsOneWidget);
 
@@ -171,7 +171,7 @@ void main() {
     await tester.ensureVisible(find.byType(SeasonCard));
     await tester.tap(find.byType(SeasonCard));
     await pumpUntilFound(tester, find.text('Pilot'));
-    expect(find.byType(TvSeasonDetailPage), findsOneWidget);
+    expect(find.byType(TVSeasonDetailPage), findsOneWidget);
     expect(find.text('Episode 1'), findsOneWidget);
     expect(find.text('Second Episode'), findsOneWidget);
 
@@ -181,7 +181,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await pumpTransition(tester);
     await openDrawerItem(tester, 'Watchlist TV Series');
-    await pumpUntilFound(tester, find.text(fakeTvName));
+    await pumpUntilFound(tester, find.text(fakeTVName));
     expect(find.text('Watchlist TV Series'), findsOneWidget);
 
     // 6. Kembali dan cari TV series lewat API.
@@ -191,6 +191,6 @@ void main() {
     await pumpTransition(tester);
     await tester.enterText(find.byKey(const Key('search_tv_field')), 'show');
     await tester.testTextInput.receiveAction(TextInputAction.search);
-    await pumpUntilFound(tester, find.text(fakeSearchTvName));
+    await pumpUntilFound(tester, find.text(fakeSearchTVName));
   });
 }

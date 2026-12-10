@@ -13,39 +13,39 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'tv_detail_event.dart';
 part 'tv_detail_state.dart';
 
-class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
+class TVDetailBloc extends Bloc<TVDetailEvent, TVDetailState> {
   static const watchlistAddSuccessMessage = 'Added to Watchlist';
   static const watchlistRemoveSuccessMessage = 'Removed from Watchlist';
 
-  final GetTvDetail getTvDetail;
-  final GetTvRecommendations getTvRecommendations;
-  final GetTvWatchlistStatus getWatchListStatus;
-  final SaveTvWatchlist saveWatchlist;
-  final RemoveTvWatchlist removeWatchlist;
+  final GetTVDetail getTVDetail;
+  final GetTVRecommendations getTVRecommendations;
+  final GetTVWatchlistStatus getWatchListStatus;
+  final SaveTVWatchlist saveWatchlist;
+  final RemoveTVWatchlist removeWatchlist;
 
-  TvDetailBloc({
-    required this.getTvDetail,
-    required this.getTvRecommendations,
+  TVDetailBloc({
+    required this.getTVDetail,
+    required this.getTVRecommendations,
     required this.getWatchListStatus,
     required this.saveWatchlist,
     required this.removeWatchlist,
-  }) : super(const TvDetailState()) {
+  }) : super(const TVDetailState()) {
     // restartable: kalau pengguna pindah ke tv series lain (rekomendasi)
     // sebelum data sebelumnya selesai dimuat, hasil lama diabaikan.
-    on<FetchTvDetail>(_onFetchTvDetail, transformer: restartable());
-    on<LoadTvWatchlistStatus>(_onLoadWatchlistStatus);
-    on<AddTvToWatchlist>(_onAddToWatchlist);
-    on<RemoveTvFromWatchlist>(_onRemoveFromWatchlist);
+    on<FetchTVDetail>(_onFetchTVDetail, transformer: restartable());
+    on<LoadTVWatchlistStatus>(_onLoadWatchlistStatus);
+    on<AddTVToWatchlist>(_onAddToWatchlist);
+    on<RemoveTVFromWatchlist>(_onRemoveFromWatchlist);
   }
 
-  Future<void> _onFetchTvDetail(
-    FetchTvDetail event,
-    Emitter<TvDetailState> emit,
+  Future<void> _onFetchTVDetail(
+    FetchTVDetail event,
+    Emitter<TVDetailState> emit,
   ) async {
     emit(state.copyWith(tvState: RequestState.loading));
 
-    final detailResult = await getTvDetail.execute(event.id);
-    final recommendationResult = await getTvRecommendations.execute(event.id);
+    final detailResult = await getTVDetail.execute(event.id);
+    final recommendationResult = await getTVRecommendations.execute(event.id);
 
     detailResult.fold(
       (failure) => emit(
@@ -71,16 +71,16 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
   }
 
   Future<void> _onLoadWatchlistStatus(
-    LoadTvWatchlistStatus event,
-    Emitter<TvDetailState> emit,
+    LoadTVWatchlistStatus event,
+    Emitter<TVDetailState> emit,
   ) async {
     final isAdded = await getWatchListStatus.execute(event.id);
     emit(state.copyWith(isAddedToWatchlist: isAdded));
   }
 
   Future<void> _onAddToWatchlist(
-    AddTvToWatchlist event,
-    Emitter<TvDetailState> emit,
+    AddTVToWatchlist event,
+    Emitter<TVDetailState> emit,
   ) async {
     _clearWatchlistMessage(emit);
     final result = await saveWatchlist.execute(event.tv);
@@ -92,8 +92,8 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
   }
 
   Future<void> _onRemoveFromWatchlist(
-    RemoveTvFromWatchlist event,
-    Emitter<TvDetailState> emit,
+    RemoveTVFromWatchlist event,
+    Emitter<TVDetailState> emit,
   ) async {
     _clearWatchlistMessage(emit);
     final result = await removeWatchlist.execute(event.tv);
@@ -106,7 +106,7 @@ class TvDetailBloc extends Bloc<TvDetailEvent, TvDetailState> {
 
   /// Kosongkan pesan watchlist sebelumnya agar pesan yang sama tetap
   /// memicu BlocListener ketika muncul lagi.
-  void _clearWatchlistMessage(Emitter<TvDetailState> emit) {
+  void _clearWatchlistMessage(Emitter<TVDetailState> emit) {
     if (state.watchlistMessage.isNotEmpty) {
       emit(state.copyWith(watchlistMessage: ''));
     }

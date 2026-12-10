@@ -1,14 +1,14 @@
 part of 'tv_season_detail_bloc.dart';
 
-sealed class TvSeasonDetailEvent extends Equatable {
-  const TvSeasonDetailEvent();
+sealed class TVSeasonDetailEvent extends Equatable {
+  const TVSeasonDetailEvent();
 }
 
-final class FetchTvSeasonDetail extends TvSeasonDetailEvent {
+final class FetchTVSeasonDetail extends TVSeasonDetailEvent {
   final int tvId;
   final int seasonNumber;
 
-  const FetchTvSeasonDetail({required this.tvId, required this.seasonNumber});
+  const FetchTVSeasonDetail({required this.tvId, required this.seasonNumber});
 
   @override
   List<Object?> get props => [tvId, seasonNumber];

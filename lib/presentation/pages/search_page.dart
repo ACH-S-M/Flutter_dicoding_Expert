@@ -4,8 +4,8 @@ import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/list/search_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/movie_card_list.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchPage extends StatelessWidget {
   static const routeName = '/search';
@@ -36,7 +36,7 @@ class SearchPage extends StatelessWidget {
               textInputAction: TextInputAction.search,
             ),
             SizedBox(height: 16),
-            Text('Search Result', style: kHeading6),
+            Text('Search Result', style: heading6),
             BlocBuilder<SearchMoviesBloc, ListState<Movie>>(
               builder: (context, state) {
                 return switch (state) {
@@ -44,7 +44,7 @@ class SearchPage extends StatelessWidget {
                   ListLoaded(items: final result) => Expanded(
                     child: ListView.builder(
                       padding: const EdgeInsets.all(8),
-                      itemBuilder: (context, index) => MovieCard(result[index]),
+                      itemBuilder: (_, index) => MovieCard(result[index]),
                       itemCount: result.length,
                     ),
                   ),

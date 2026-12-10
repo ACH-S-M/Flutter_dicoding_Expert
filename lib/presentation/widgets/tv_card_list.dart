@@ -1,13 +1,13 @@
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:material_ui/material_ui.dart';
 
-class TvCard extends StatelessWidget {
-  final Tv tv;
+class TVCard extends StatelessWidget {
+  final TV tv;
 
-  const TvCard(this.tv, {super.key});
+  const TVCard(this.tv, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,7 @@ class TvCard extends StatelessWidget {
         onTap: () {
           Navigator.pushNamed(
             context,
-            TvDetailPage.routeName,
+            TVDetailPage.routeName,
             arguments: tv.id,
           );
         },
@@ -38,7 +38,7 @@ class TvCard extends StatelessWidget {
                       tv.name ?? '-',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: kHeading6,
+                      style: heading6,
                     ),
                     SizedBox(height: 16),
                     Text(

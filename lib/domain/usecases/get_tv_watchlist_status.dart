@@ -1,9 +1,9 @@
 import 'package:ditonton/domain/repositories/tv_repository.dart';
 
-class GetTvWatchlistStatus {
-  final TvRepository repository;
+class GetTVWatchlistStatus {
+  final TVRepository repository;
 
-  GetTvWatchlistStatus(this.repository);
+  GetTVWatchlistStatus(this.repository);
 
   Future<bool> execute(int id) async {
     return repository.isAddedToWatchlist(id);

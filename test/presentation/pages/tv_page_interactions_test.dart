@@ -29,16 +29,16 @@ import '../../helpers/navigation_helper.dart';
 
 /// Navigasi dan state yang jarang muncul di halaman-halaman TV series.
 void main() {
-  group('HomeTvPage navigation', () {
-    late MockOnTheAirTvsBloc onTheAirBloc;
-    late MockPopularTvsBloc popularBloc;
-    late MockTopRatedTvsBloc topRatedBloc;
+  group('HomeTVPage navigation', () {
+    late MockOnTheAirTVsBloc onTheAirBloc;
+    late MockPopularTVsBloc popularBloc;
+    late MockTopRatedTVsBloc topRatedBloc;
 
     setUp(() {
-      onTheAirBloc = MockOnTheAirTvsBloc();
-      popularBloc = MockPopularTvsBloc();
-      topRatedBloc = MockTopRatedTvsBloc();
-      const loaded = ListLoaded<Tv>(testTvList);
+      onTheAirBloc = MockOnTheAirTVsBloc();
+      popularBloc = MockPopularTVsBloc();
+      topRatedBloc = MockTopRatedTVsBloc();
+      const loaded = ListLoaded<TV>(testTVList);
       when(() => onTheAirBloc.state).thenReturn(loaded);
       when(() => popularBloc.state).thenReturn(loaded);
       when(() => topRatedBloc.state).thenReturn(loaded);
@@ -48,12 +48,12 @@ void main() {
       return tester.pumpWidget(
         MultiBlocProvider(
           providers: [
-            BlocProvider<OnTheAirTvsBloc>.value(value: onTheAirBloc),
-            BlocProvider<PopularTvsBloc>.value(value: popularBloc),
-            BlocProvider<TopRatedTvsBloc>.value(value: topRatedBloc),
+            BlocProvider<OnTheAirTVsBloc>.value(value: onTheAirBloc),
+            BlocProvider<PopularTVsBloc>.value(value: popularBloc),
+            BlocProvider<TopRatedTVsBloc>.value(value: topRatedBloc),
           ],
           child: const MaterialApp(
-            home: HomeTvPage(),
+            home: HomeTVPage(),
             onGenerateRoute: stubRoute,
           ),
         ),
@@ -66,15 +66,15 @@ void main() {
       await tester.tap(find.byKey(const Key('search_tv_button')));
       await pumpRouteTransition(tester);
 
-      expect(findRoute(SearchTvPage.routeName), findsOneWidget);
+      expect(findRoute(SearchTVPage.routeName), findsOneWidget);
     });
 
     testWidgets('See More should open each category page', (tester) async {
       await pumpHome(tester);
       final routes = [
-        OnTheAirTvsPage.routeName,
-        PopularTvsPage.routeName,
-        TopRatedTvsPage.routeName,
+        OnTheAirTVsPage.routeName,
+        PopularTVsPage.routeName,
+        TopRatedTVsPage.routeName,
       ];
 
       for (var i = 0; i < routes.length; i++) {
@@ -95,52 +95,52 @@ void main() {
       await tester.tap(
         find
             .descendant(
-              of: find.byType(TvList).first,
+              of: find.byType(TVList).first,
               matching: find.byType(InkWell),
             )
             .first,
       );
       await pumpRouteTransition(tester);
 
-      expect(findRoute(TvDetailPage.routeName, testTv.id), findsOneWidget);
+      expect(findRoute(TVDetailPage.routeName, testTV.id), findsOneWidget);
     });
   });
 
-  group('TvDetailPage', () {
-    late MockTvDetailBloc bloc;
+  group('TVDetailPage', () {
+    late MockTVDetailBloc bloc;
 
-    setUp(() => bloc = MockTvDetailBloc());
+    setUp(() => bloc = MockTVDetailBloc());
 
-    TvDetail tvDetail({List<Season> seasons = const [testSeason]}) => TvDetail(
-      id: testTvDetail.id,
-      name: testTvDetail.name,
-      originalName: testTvDetail.originalName,
-      overview: testTvDetail.overview,
-      posterPath: testTvDetail.posterPath,
-      backdropPath: testTvDetail.backdropPath,
-      genres: testTvDetail.genres,
-      firstAirDate: testTvDetail.firstAirDate,
-      lastAirDate: testTvDetail.lastAirDate,
-      status: testTvDetail.status,
+    TVDetail tvDetail({List<Season> seasons = const [testSeason]}) => TVDetail(
+      id: testTVDetail.id,
+      name: testTVDetail.name,
+      originalName: testTVDetail.originalName,
+      overview: testTVDetail.overview,
+      posterPath: testTVDetail.posterPath,
+      backdropPath: testTVDetail.backdropPath,
+      genres: testTVDetail.genres,
+      firstAirDate: testTVDetail.firstAirDate,
+      lastAirDate: testTVDetail.lastAirDate,
+      status: testTVDetail.status,
       numberOfSeasons: seasons.length,
-      numberOfEpisodes: testTvDetail.numberOfEpisodes,
-      episodeRunTime: testTvDetail.episodeRunTime,
-      voteAverage: testTvDetail.voteAverage,
-      voteCount: testTvDetail.voteCount,
+      numberOfEpisodes: testTVDetail.numberOfEpisodes,
+      episodeRunTime: testTVDetail.episodeRunTime,
+      voteAverage: testTVDetail.voteAverage,
+      voteCount: testTVDetail.voteCount,
       seasons: seasons,
     );
 
     void arrange({
-      TvDetail? tv,
+      TVDetail? tv,
       RequestState recommendationState = RequestState.loaded,
       String message = '',
     }) {
       when(() => bloc.state).thenReturn(
-        TvDetailState(
+        TVDetailState(
           tvState: RequestState.loaded,
           tv: tv ?? tvDetail(),
           recommendationState: recommendationState,
-          recommendations: testTvList,
+          recommendations: testTVList,
           message: message,
         ),
       );
@@ -149,15 +149,15 @@ void main() {
     /// Membuka detail di atas halaman '/' agar tombol kembali bisa diuji.
     Future<void> pumpDetail(WidgetTester tester) async {
       await tester.pumpWidget(
-        BlocProvider<TvDetailBloc>.value(
+        BlocProvider<TVDetailBloc>.value(
           value: bloc,
           child: MaterialApp(
-            initialRoute: TvDetailPage.routeName,
+            initialRoute: TVDetailPage.routeName,
             onGenerateRoute: (settings) =>
-                settings.name == TvDetailPage.routeName
+                settings.name == TVDetailPage.routeName
                 ? MaterialPageRoute(
                     builder: (_) =>
-                        TvDetailPage(id: settings.arguments as int? ?? 1),
+                        TVDetailPage(id: settings.arguments as int? ?? 1),
                   )
                 : stubRoute(settings),
           ),
@@ -180,12 +180,12 @@ void main() {
     testWidgets('should show nothing before the detail is requested', (
       tester,
     ) async {
-      when(() => bloc.state).thenReturn(const TvDetailState());
+      when(() => bloc.state).thenReturn(const TVDetailState());
       await pumpDetail(tester);
 
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byKey(const Key('error_message')), findsNothing);
-      expect(find.byType(TvDetailContent), findsNothing);
+      expect(find.byType(TVDetailContent), findsNothing);
     });
 
     testWidgets('should show a spinner while recommendations load', (
@@ -271,7 +271,7 @@ void main() {
       await tester.tap(recommendation);
       await pumpRouteTransition(tester);
 
-      verify(() => bloc.add(FetchTvDetail(testTv.id))).called(1);
+      verify(() => bloc.add(FetchTVDetail(testTV.id))).called(1);
     });
 
     testWidgets('back button should close the detail page', (tester) async {
@@ -281,22 +281,22 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_back));
       await pumpRouteTransition(tester);
 
-      expect(find.byType(TvDetailPage), findsNothing);
+      expect(find.byType(TVDetailPage), findsNothing);
       expect(findRoute('/'), findsOneWidget);
     });
   });
 
-  group('TvSeasonDetailPage', () {
-    late MockTvSeasonDetailBloc bloc;
-    const args = TvSeasonDetailArgs(tvId: 1, seasonNumber: 0, tvName: 'Name');
+  group('TVSeasonDetailPage', () {
+    late MockTVSeasonDetailBloc bloc;
+    const args = TVSeasonDetailArgs(tvId: 1, seasonNumber: 0, tvName: 'Name');
 
-    setUp(() => bloc = MockTvSeasonDetailBloc());
+    setUp(() => bloc = MockTVSeasonDetailBloc());
 
     Future<void> pumpSeason(WidgetTester tester) {
       return tester.pumpWidget(
-        BlocProvider<TvSeasonDetailBloc>.value(
+        BlocProvider<TVSeasonDetailBloc>.value(
           value: bloc,
-          child: const MaterialApp(home: TvSeasonDetailPage(args: args)),
+          child: const MaterialApp(home: TVSeasonDetailPage(args: args)),
         ),
       );
     }
@@ -304,11 +304,11 @@ void main() {
     testWidgets('should request the season and show nothing until then', (
       tester,
     ) async {
-      when(() => bloc.state).thenReturn(const TvSeasonDetailEmpty());
+      when(() => bloc.state).thenReturn(const TVSeasonDetailEmpty());
       await pumpSeason(tester);
 
       verify(
-        () => bloc.add(const FetchTvSeasonDetail(tvId: 1, seasonNumber: 0)),
+        () => bloc.add(const FetchTVSeasonDetail(tvId: 1, seasonNumber: 0)),
       ).called(1);
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byKey(const Key('error_message')), findsNothing);
@@ -329,7 +329,7 @@ void main() {
         voteAverage: 0,
       );
       when(() => bloc.state).thenReturn(
-        const TvSeasonDetailLoaded(
+        const TVSeasonDetailLoaded(
           SeasonDetail(
             id: 2,
             name: 'Specials',
@@ -349,16 +349,16 @@ void main() {
     });
   });
 
-  testWidgets('WatchlistTvsPage should reload when coming back to it', (
+  testWidgets('WatchlistTVsPage should reload when coming back to it', (
     tester,
   ) async {
-    final bloc = MockWatchlistTvsBloc();
-    when(() => bloc.state).thenReturn(const ListLoaded<Tv>([testWatchlistTv]));
+    final bloc = MockWatchlistTVsBloc();
+    when(() => bloc.state).thenReturn(const ListLoaded<TV>([testWatchlistTV]));
     await tester.pumpWidget(
-      BlocProvider<WatchlistTvsBloc>.value(
+      BlocProvider<WatchlistTVsBloc>.value(
         value: bloc,
         child: MaterialApp(
-          home: const WatchlistTvsPage(),
+          home: const WatchlistTVsPage(),
           navigatorObservers: [routeObserver],
           onGenerateRoute: stubRoute,
         ),
@@ -366,7 +366,7 @@ void main() {
     );
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
 
-    navigator.pushNamed(TvDetailPage.routeName, arguments: 1);
+    navigator.pushNamed(TVDetailPage.routeName, arguments: 1);
     await pumpRouteTransition(tester);
     navigator.pop();
     await pumpRouteTransition(tester);

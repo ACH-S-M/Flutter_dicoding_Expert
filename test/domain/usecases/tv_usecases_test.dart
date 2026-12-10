@@ -18,116 +18,116 @@ import '../../dummy_data/dummy_tv_objects.dart';
 import '../../helpers/test_helper.mocks.dart';
 
 void main() {
-  late MockTvRepository mockTvRepository;
+  late MockTVRepository mockTVRepository;
 
   setUp(() {
-    mockTvRepository = MockTvRepository();
+    mockTVRepository = MockTVRepository();
   });
 
-  final tTvs = <Tv>[];
+  final tTVs = <TV>[];
 
   test(
-    'GetOnTheAirTvs should get list of TV Series from the repository',
+    'GetOnTheAirTVs should get list of TV Series from the repository',
     () async {
-      when(mockTvRepository.getOnTheAirTvs())
-          .thenAnswer((_) async => Right(tTvs));
-      final result = await GetOnTheAirTvs(mockTvRepository).execute();
-      expect(result, Right(tTvs));
+      when(mockTVRepository.getOnTheAirTVs())
+          .thenAnswer((_) async => Right(tTVs));
+      final result = await GetOnTheAirTVs(mockTVRepository).execute();
+      expect(result, Right(tTVs));
     },
   );
 
   test(
-    'GetPopularTvs should get list of TV Series from the repository',
+    'GetPopularTVs should get list of TV Series from the repository',
     () async {
-      when(mockTvRepository.getPopularTvs())
-          .thenAnswer((_) async => Right(tTvs));
-      final result = await GetPopularTvs(mockTvRepository).execute();
-      expect(result, Right(tTvs));
+      when(mockTVRepository.getPopularTVs())
+          .thenAnswer((_) async => Right(tTVs));
+      final result = await GetPopularTVs(mockTVRepository).execute();
+      expect(result, Right(tTVs));
     },
   );
 
   test(
-    'GetTopRatedTvs should get list of TV Series from the repository',
+    'GetTopRatedTVs should get list of TV Series from the repository',
     () async {
-      when(mockTvRepository.getTopRatedTvs())
-          .thenAnswer((_) async => Right(tTvs));
-      final result = await GetTopRatedTvs(mockTvRepository).execute();
-      expect(result, Right(tTvs));
+      when(mockTVRepository.getTopRatedTVs())
+          .thenAnswer((_) async => Right(tTVs));
+      final result = await GetTopRatedTVs(mockTVRepository).execute();
+      expect(result, Right(tTVs));
     },
   );
 
-  test('GetTvDetail should get TV Series detail from the repository', () async {
-    when(mockTvRepository.getTvDetail(1))
-        .thenAnswer((_) async => Right(testTvDetail));
-    final result = await GetTvDetail(mockTvRepository).execute(1);
-    expect(result, Right(testTvDetail));
+  test('GetTVDetail should get TV Series detail from the repository', () async {
+    when(mockTVRepository.getTVDetail(1))
+        .thenAnswer((_) async => Right(testTVDetail));
+    final result = await GetTVDetail(mockTVRepository).execute(1);
+    expect(result, Right(testTVDetail));
   });
 
   test(
-    'GetTvRecommendations should get list of TV Series from the repository',
+    'GetTVRecommendations should get list of TV Series from the repository',
     () async {
-      when(mockTvRepository.getTvRecommendations(1))
-          .thenAnswer((_) async => Right(tTvs));
-      final result = await GetTvRecommendations(mockTvRepository).execute(1);
-      expect(result, Right(tTvs));
+      when(mockTVRepository.getTVRecommendations(1))
+          .thenAnswer((_) async => Right(tTVs));
+      final result = await GetTVRecommendations(mockTVRepository).execute(1);
+      expect(result, Right(tTVs));
     },
   );
 
   test(
     'GetSeasonDetail should get season detail from the repository',
     () async {
-      when(mockTvRepository.getSeasonDetail(1, 1))
+      when(mockTVRepository.getSeasonDetail(1, 1))
           .thenAnswer((_) async => Right(testSeasonDetail));
-      final result = await GetSeasonDetail(mockTvRepository).execute(1, 1);
+      final result = await GetSeasonDetail(mockTVRepository).execute(1, 1);
       expect(result, Right(testSeasonDetail));
     },
   );
 
-  test('SearchTvs should get list of TV Series from the repository', () async {
-    when(mockTvRepository.searchTvs('name'))
-        .thenAnswer((_) async => Right(testTvList));
-    final result = await SearchTvs(mockTvRepository).execute('name');
-    expect(result, Right(testTvList));
+  test('SearchTVs should get list of TV Series from the repository', () async {
+    when(mockTVRepository.searchTVs('name'))
+        .thenAnswer((_) async => Right(testTVList));
+    final result = await SearchTVs(mockTVRepository).execute('name');
+    expect(result, Right(testTVList));
   });
 
   test(
-    'GetTvWatchlistStatus should get watchlist status from the repository',
+    'GetTVWatchlistStatus should get watchlist status from the repository',
     () async {
-      when(mockTvRepository.isAddedToWatchlist(1))
+      when(mockTVRepository.isAddedToWatchlist(1))
           .thenAnswer((_) async => true);
-      final result = await GetTvWatchlistStatus(mockTvRepository).execute(1);
+      final result = await GetTVWatchlistStatus(mockTVRepository).execute(1);
       expect(result, true);
     },
   );
 
-  test('SaveTvWatchlist should save TV Series to the repository', () async {
-    when(mockTvRepository.saveWatchlist(testTvDetail))
+  test('SaveTVWatchlist should save TV Series to the repository', () async {
+    when(mockTVRepository.saveWatchlist(testTVDetail))
         .thenAnswer((_) async => Right('Added to Watchlist'));
-    final result = await SaveTvWatchlist(mockTvRepository)
-        .execute(testTvDetail);
-    verify(mockTvRepository.saveWatchlist(testTvDetail));
+    final result = await SaveTVWatchlist(mockTVRepository)
+        .execute(testTVDetail);
+    verify(mockTVRepository.saveWatchlist(testTVDetail));
     expect(result, Right('Added to Watchlist'));
   });
 
   test(
-    'RemoveTvWatchlist should remove TV Series from the repository',
+    'RemoveTVWatchlist should remove TV Series from the repository',
     () async {
-      when(mockTvRepository.removeWatchlist(testTvDetail))
+      when(mockTVRepository.removeWatchlist(testTVDetail))
           .thenAnswer((_) async => Right('Removed from Watchlist'));
-      final result = await RemoveTvWatchlist(mockTvRepository)
-          .execute(testTvDetail);
-      verify(mockTvRepository.removeWatchlist(testTvDetail));
+      final result = await RemoveTVWatchlist(mockTVRepository)
+          .execute(testTVDetail);
+      verify(mockTVRepository.removeWatchlist(testTVDetail));
       expect(result, Right('Removed from Watchlist'));
     },
   );
 
   test(
-    'GetWatchlistTvs should get list of TV Series from the repository',
+    'GetWatchlistTVs should get list of TV Series from the repository',
     () async {
-      when(mockTvRepository.getWatchlistTvs())
-          .thenAnswer((_) async => Right(testTvList));
-      final result = await GetWatchlistTvs(mockTvRepository).execute();
-      expect(result, Right(testTvList));
+      when(mockTVRepository.getWatchlistTVs())
+          .thenAnswer((_) async => Right(testTVList));
+      final result = await GetWatchlistTVs(mockTVRepository).execute();
+      expect(result, Right(testTVList));
     },
   );
 }

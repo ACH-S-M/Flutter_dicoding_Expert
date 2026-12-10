@@ -1,10 +1,10 @@
 part of 'tv_detail_bloc.dart';
 
-class TvDetailState extends Equatable {
+class TVDetailState extends Equatable {
   final RequestState tvState;
-  final TvDetail? tv;
+  final TVDetail? tv;
   final RequestState recommendationState;
-  final List<Tv> recommendations;
+  final List<TV> recommendations;
   final String message;
   final bool isAddedToWatchlist;
 
@@ -12,7 +12,7 @@ class TvDetailState extends Equatable {
   /// watchlist dimulai, sehingga UI bisa menampilkan pesan yang sama lagi.
   final String watchlistMessage;
 
-  const TvDetailState({
+  const TVDetailState({
     this.tvState = RequestState.empty,
     this.tv,
     this.recommendationState = RequestState.empty,
@@ -22,16 +22,16 @@ class TvDetailState extends Equatable {
     this.watchlistMessage = '',
   });
 
-  TvDetailState copyWith({
+  TVDetailState copyWith({
     RequestState? tvState,
-    TvDetail? tv,
+    TVDetail? tv,
     RequestState? recommendationState,
-    List<Tv>? recommendations,
+    List<TV>? recommendations,
     String? message,
     bool? isAddedToWatchlist,
     String? watchlistMessage,
   }) {
-    return TvDetailState(
+    return TVDetailState(
       tvState: tvState ?? this.tvState,
       tv: tv ?? this.tv,
       recommendationState: recommendationState ?? this.recommendationState,

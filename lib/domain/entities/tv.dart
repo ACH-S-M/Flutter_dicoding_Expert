@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class Tv extends Equatable {
-  const Tv({
+class TV extends Equatable {
+  const TV({
     required this.id,
     required this.name,
     required this.originalName,
@@ -15,7 +15,7 @@ class Tv extends Equatable {
     required this.voteCount,
   });
 
-  const Tv.watchlist({
+  const TV.watchlist({
     required this.id,
     required this.name,
     required this.overview,

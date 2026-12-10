@@ -15,7 +15,7 @@ class MovieListView extends StatelessWidget {
     return switch (state) {
       ListLoading() => Center(child: CircularProgressIndicator()),
       ListLoaded(items: final movies) => ListView.builder(
-        itemBuilder: (context, index) => MovieCard(movies[index]),
+        itemBuilder: (_, index) => MovieCard(movies[index]),
         itemCount: movies.length,
       ),
       ListError(:final message) => Center(

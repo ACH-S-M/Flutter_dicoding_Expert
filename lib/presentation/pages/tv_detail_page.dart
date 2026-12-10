@@ -4,64 +4,54 @@ import 'package:ditonton/domain/entities/genre.dart';
 import 'package:ditonton/domain/entities/season.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/domain/entities/tv_detail.dart';
-import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
+import 'package:ditonton/presentation/widgets/detail_sheet.dart';
 import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class TvDetailPage extends StatefulWidget {
+class TVDetailPage extends StatefulWidget {
   static const routeName = '/detail-tv';
 
   final int id;
-  const TvDetailPage({super.key, required this.id});
+  const TVDetailPage({super.key, required this.id});
 
   @override
-  State<TvDetailPage> createState() => _TvDetailPageState();
+  State<TVDetailPage> createState() => _TVDetailPageState();
 }
 
-class _TvDetailPageState extends State<TvDetailPage> {
+class _TVDetailPageState extends State<TVDetailPage> {
   @override
   void initState() {
     super.initState();
-    context.read<TvDetailBloc>()
-      ..add(FetchTvDetail(widget.id))
-      ..add(LoadTvWatchlistStatus(widget.id));
+    context.read<TVDetailBloc>()
+      ..add(FetchTVDetail(widget.id))
+      ..add(LoadTVWatchlistStatus(widget.id));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocConsumer<TvDetailBloc, TvDetailState>(
+      body: BlocConsumer<TVDetailBloc, TVDetailState>(
         listenWhen: (previous, current) =>
             previous.watchlistMessage != current.watchlistMessage &&
             current.watchlistMessage.isNotEmpty,
         listener: (context, state) =>
             _showWatchlistMessage(context, state.watchlistMessage),
-        builder: (context, state) {
+        builder: (_, state) {
           if (state.tvState == RequestState.loading) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (state.tvState == RequestState.loaded && state.tv != null) {
             return SafeArea(
-              child: TvDetailContent(
+              child: TVDetailContent(
                 state.tv!,
                 state.recommendations,
                 state.isAddedToWatchlist,
               ),
             );
           } else if (state.tvState == RequestState.error) {
-            return SafeArea(
-              child: Center(
-                key: Key('error_message'),
-                child: Text(
-                  state.message.isNotEmpty
-                      ? state.message
-                      : 'Failed to load data',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
+            return SafeArea(child: _ErrorMessage(state.message));
           }
           return Container();
         },
@@ -70,27 +60,42 @@ class _TvDetailPageState extends State<TvDetailPage> {
   }
 
   void _showWatchlistMessage(BuildContext context, String message) {
-    if (message == TvDetailBloc.watchlistAddSuccessMessage ||
-        message == TvDetailBloc.watchlistRemoveSuccessMessage) {
+    if (message == TVDetailBloc.watchlistAddSuccessMessage ||
+        message == TVDetailBloc.watchlistRemoveSuccessMessage) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
     } else {
       showDialog(
         context: context,
-        builder: (context) {
-          return AlertDialog(content: Text(message));
-        },
+        builder: (_) => AlertDialog(content: Text(message)),
       );
     }
   }
 }
 
-class TvDetailContent extends StatelessWidget {
-  final TvDetail tv;
-  final List<Tv> recommendations;
+class _ErrorMessage extends StatelessWidget {
+  final String message;
+
+  const _ErrorMessage(this.message);
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      key: const Key('error_message'),
+      child: Text(
+        message.isNotEmpty ? message : 'Failed to load data',
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+class TVDetailContent extends StatelessWidget {
+  final TVDetail tv;
+  final List<TV> recommendations;
   final bool isAddedWatchlist;
 
-  const TvDetailContent(
+  const TVDetailContent(
     this.tv,
     this.recommendations,
     this.isAddedWatchlist, {
@@ -99,108 +104,36 @@ class TvDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return Stack(
+    return DetailSheet(
+      posterPath: tv.posterPath,
       children: [
-        NetworkPoster(tv.posterPath, width: screenWidth),
-        Container(
-          margin: const EdgeInsets.only(top: 48 + 8),
-          child: DraggableScrollableSheet(
-            minChildSize: 0.25,
-            builder: (context, scrollController) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: kRichBlack,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                ),
-                padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
-                child: Stack(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 16),
-                      child: SingleChildScrollView(
-                        controller: scrollController,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(tv.name, style: kHeading5),
-                            _WatchlistButton(
-                              tv: tv,
-                              isAddedWatchlist: isAddedWatchlist,
-                            ),
-                            if (tv.genres.isNotEmpty)
-                              Text(_showGenres(tv.genres)),
-                            SizedBox(height: 4),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 4,
-                              children: _buildInfoChips(),
-                            ),
-                            SizedBox(height: 4),
-                            Row(
-                              children: [
-                                RatingBarIndicator(
-                                  rating: tv.voteAverage / 2,
-                                  itemCount: 5,
-                                  itemBuilder: (context, index) =>
-                                      Icon(Icons.star, color: kMikadoYellow),
-                                  itemSize: 24,
-                                ),
-                                SizedBox(width: 4),
-                                Flexible(
-                                  child: Text(
-                                    tv.voteAverage.toStringAsFixed(1),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 16),
-                            Text('Overview', style: kHeading6),
-                            Text(
-                              tv.overview.isNotEmpty
-                                  ? tv.overview
-                                  : 'No overview available.',
-                            ),
-                            SizedBox(height: 16),
-                            Text('Seasons', style: kHeading6),
-                            SizedBox(height: 8),
-                            _SeasonList(tv: tv),
-                            SizedBox(height: 16),
-                            Text('Recommendations', style: kHeading6),
-                            _buildRecommendations(),
-                            SizedBox(height: 16),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.topCenter,
-                      child: Container(
-                        color: Colors.white,
-                        height: 4,
-                        width: 48,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+        Text(tv.name, style: heading5),
+        WatchlistButton(
+          isAddedWatchlist: isAddedWatchlist,
+          // Pesan hasilnya ditampilkan oleh BlocConsumer di TVDetailPage.
+          onPressed: () => context.read<TVDetailBloc>().add(
+            isAddedWatchlist ? RemoveTVFromWatchlist(tv) : AddTVToWatchlist(tv),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: CircleAvatar(
-            backgroundColor: kRichBlack,
-            foregroundColor: Colors.white,
-            child: IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          ),
+        if (tv.genres.isNotEmpty) Text(_showGenres(tv.genres)),
+        const SizedBox(height: 4),
+        Wrap(spacing: 8, runSpacing: 4, children: _buildInfoChips()),
+        const SizedBox(height: 4),
+        RatingRow(
+          voteAverage: tv.voteAverage,
+          label: tv.voteAverage.toStringAsFixed(1),
         ),
+        const SizedBox(height: 16),
+        Text('Overview', style: heading6),
+        Text(tv.overview.isNotEmpty ? tv.overview : 'No overview available.'),
+        const SizedBox(height: 16),
+        Text('Seasons', style: heading6),
+        const SizedBox(height: 8),
+        _SeasonList(tv: tv),
+        const SizedBox(height: 16),
+        Text('Recommendations', style: heading6),
+        _TVRecommendations(recommendations),
+        const SizedBox(height: 16),
       ],
     );
   }
@@ -214,66 +147,7 @@ class TvDetailContent extends StatelessWidget {
       if (tv.episodeRunTime.isNotEmpty) '${tv.episodeRunTime.first}m / eps',
       if (tv.status.isNotEmpty) tv.status,
     ];
-    return items
-        .map(
-          (text) => Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              border: Border.all(color: kDavysGrey),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(text, style: kBodyText),
-          ),
-        )
-        .toList();
-  }
-
-  Widget _buildRecommendations() {
-    return BlocBuilder<TvDetailBloc, TvDetailState>(
-      builder: (context, data) {
-        if (data.recommendationState == RequestState.loading) {
-          return Center(child: CircularProgressIndicator());
-        } else if (data.recommendationState == RequestState.error) {
-          return Text(data.message);
-        } else if (data.recommendationState == RequestState.loaded) {
-          if (recommendations.isEmpty) {
-            return Text('No recommendations yet.');
-          }
-          return SizedBox(
-            height: 150,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                final tv = recommendations[index];
-                return Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.pushReplacementNamed(
-                        context,
-                        TvDetailPage.routeName,
-                        arguments: tv.id,
-                      );
-                    },
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      child: NetworkPoster(
-                        tv.posterPath,
-                        width: 100,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                );
-              },
-              itemCount: recommendations.length,
-            ),
-          );
-        } else {
-          return Container();
-        }
-      },
-    );
+    return items.map((text) => _InfoChip(text)).toList();
   }
 
   String _showGenres(List<Genre> genres) {
@@ -281,51 +155,71 @@ class TvDetailContent extends StatelessWidget {
   }
 }
 
-class _WatchlistButton extends StatelessWidget {
-  final TvDetail tv;
-  final bool isAddedWatchlist;
+class _InfoChip extends StatelessWidget {
+  final String text;
 
-  const _WatchlistButton({required this.tv, required this.isAddedWatchlist});
+  const _InfoChip(this.text);
 
   @override
   Widget build(BuildContext context) {
-    return FilledButton(
-      key: Key('watchlist_button'),
-      onPressed: () {
-        // Pesan hasilnya ditampilkan oleh BlocConsumer di TvDetailPage.
-        context.read<TvDetailBloc>().add(
-          isAddedWatchlist ? RemoveTvFromWatchlist(tv) : AddTvToWatchlist(tv),
-        );
-      },
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          isAddedWatchlist ? Icon(Icons.check) : Icon(Icons.add),
-          Text('Watchlist'),
-        ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        border: Border.all(color: davysGrey),
+        borderRadius: BorderRadius.circular(4),
       ),
+      child: Text(text, style: bodyText),
+    );
+  }
+}
+
+class _TVRecommendations extends StatelessWidget {
+  final List<TV> recommendations;
+
+  const _TVRecommendations(this.recommendations);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<TVDetailBloc, TVDetailState>(
+      builder: (_, state) => switch (state.recommendationState) {
+        RequestState.loading => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        RequestState.error => Text(state.message),
+        RequestState.loaded when recommendations.isEmpty => const Text(
+          'No recommendations yet.',
+        ),
+        RequestState.loaded => RecommendationList(
+          routeName: TVDetailPage.routeName,
+          items: [
+            for (final tv in recommendations)
+              (id: tv.id, posterPath: tv.posterPath),
+          ],
+        ),
+        RequestState.empty => Container(),
+      },
     );
   }
 }
 
 class _SeasonList extends StatelessWidget {
-  final TvDetail tv;
+  final TVDetail tv;
 
   const _SeasonList({required this.tv});
 
   @override
   Widget build(BuildContext context) {
     if (tv.seasons.isEmpty) {
-      return Text('No season information yet.');
+      return const Text('No season information yet.');
     }
     return SizedBox(
       height: 210,
       child: ListView.separated(
-        key: Key('season_list'),
+        key: const Key('season_list'),
         scrollDirection: Axis.horizontal,
         itemCount: tv.seasons.length,
-        separatorBuilder: (context, index) => SizedBox(width: 8),
-        itemBuilder: (context, index) =>
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (_, index) =>
             SeasonCard(tvId: tv.id, tvName: tv.name, season: tv.seasons[index]),
       ),
     );
@@ -350,17 +244,15 @@ class SeasonCard extends StatelessWidget {
       width: 110,
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
-        onTap: () {
-          Navigator.pushNamed(
-            context,
-            TvSeasonDetailPage.routeName,
-            arguments: TvSeasonDetailArgs(
-              tvId: tvId,
-              seasonNumber: season.seasonNumber,
-              tvName: tvName,
-            ),
-          );
-        },
+        onTap: () => Navigator.pushNamed(
+          context,
+          TVSeasonDetailPage.routeName,
+          arguments: TVSeasonDetailArgs(
+            tvId: tvId,
+            seasonNumber: season.seasonNumber,
+            tvName: tvName,
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -375,18 +267,18 @@ class SeasonCard extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 4),
+            const SizedBox(height: 4),
             Text(
               season.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: kBodyText.copyWith(fontWeight: FontWeight.w600),
+              style: bodyText.copyWith(fontWeight: FontWeight.w600),
             ),
             Text(
               '${season.episodeCount} Episodes',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: kBodyText.copyWith(color: Colors.white70),
+              style: bodyText.copyWith(color: Colors.white70),
             ),
           ],
         ),

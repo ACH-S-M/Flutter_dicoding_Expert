@@ -4,23 +4,23 @@ import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
 import 'package:ditonton/presentation/bloc/list/list_state.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/tv_list_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class WatchlistTvsPage extends StatefulWidget {
+class WatchlistTVsPage extends StatefulWidget {
   static const routeName = '/watchlist-tv';
 
-  const WatchlistTvsPage({super.key});
+  const WatchlistTVsPage({super.key});
 
   @override
-  State<WatchlistTvsPage> createState() => _WatchlistTvsPageState();
+  State<WatchlistTVsPage> createState() => _WatchlistTVsPageState();
 }
 
-class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
+class _WatchlistTVsPageState extends State<WatchlistTVsPage> with RouteAware {
   @override
   void initState() {
     super.initState();
-    context.read<WatchlistTvsBloc>().add(const FetchListRequested());
+    context.read<WatchlistTVsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -31,7 +31,7 @@ class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
 
   @override
   void didPopNext() {
-    context.read<WatchlistTvsBloc>().add(const FetchListRequested());
+    context.read<WatchlistTVsBloc>().add(const FetchListRequested());
   }
 
   @override
@@ -40,8 +40,8 @@ class _WatchlistTvsPageState extends State<WatchlistTvsPage> with RouteAware {
       appBar: AppBar(title: Text('Watchlist TV Series')),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: BlocBuilder<WatchlistTvsBloc, ListState<Tv>>(
-          builder: (context, state) => TvListView(
+        child: BlocBuilder<WatchlistTVsBloc, ListState<TV>>(
+          builder: (_, state) => TVListView(
             state: state,
             emptyMessage: 'Your TV series watchlist is empty',
           ),

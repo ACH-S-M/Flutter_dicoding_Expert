@@ -3,12 +3,12 @@ import 'package:ditonton/common/failure.dart';
 import 'package:ditonton/domain/entities/tv.dart';
 import 'package:ditonton/domain/repositories/tv_repository.dart';
 
-class GetWatchlistTvs {
-  final TvRepository repository;
+class GetWatchlistTVs {
+  final TVRepository repository;
 
-  GetWatchlistTvs(this.repository);
+  GetWatchlistTVs(this.repository);
 
-  Future<Either<Failure, List<Tv>>> execute() {
-    return repository.getWatchlistTvs();
+  Future<Either<Failure, List<TV>>> execute() {
+    return repository.getWatchlistTVs();
   }
 }

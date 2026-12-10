@@ -2,22 +2,22 @@ import 'package:ditonton/common/exception.dart';
 import 'package:ditonton/data/datasources/db/database_helper.dart';
 import 'package:ditonton/data/models/tv_table.dart';
 
-abstract class TvLocalDataSource {
-  Future<String> insertWatchlist(TvTable tv);
-  Future<String> removeWatchlist(TvTable tv);
-  Future<TvTable?> getTvById(int id);
-  Future<List<TvTable>> getWatchlistTvs();
+abstract class TVLocalDataSource {
+  Future<String> insertWatchlist(TVTable tv);
+  Future<String> removeWatchlist(TVTable tv);
+  Future<TVTable?> getTVById(int id);
+  Future<List<TVTable>> getWatchlistTVs();
 }
 
-class TvLocalDataSourceImpl implements TvLocalDataSource {
+class TVLocalDataSourceImpl implements TVLocalDataSource {
   final DatabaseHelper databaseHelper;
 
-  TvLocalDataSourceImpl({required this.databaseHelper});
+  TVLocalDataSourceImpl({required this.databaseHelper});
 
   @override
-  Future<String> insertWatchlist(TvTable tv) async {
+  Future<String> insertWatchlist(TVTable tv) async {
     try {
-      await databaseHelper.insertTvWatchlist(tv);
+      await databaseHelper.insertTVWatchlist(tv);
       return 'Added to Watchlist';
     } catch (e) {
       throw DatabaseException(e.toString());
@@ -25,9 +25,9 @@ class TvLocalDataSourceImpl implements TvLocalDataSource {
   }
 
   @override
-  Future<String> removeWatchlist(TvTable tv) async {
+  Future<String> removeWatchlist(TVTable tv) async {
     try {
-      await databaseHelper.removeTvWatchlist(tv);
+      await databaseHelper.removeTVWatchlist(tv);
       return 'Removed from Watchlist';
     } catch (e) {
       throw DatabaseException(e.toString());
@@ -35,20 +35,20 @@ class TvLocalDataSourceImpl implements TvLocalDataSource {
   }
 
   @override
-  Future<TvTable?> getTvById(int id) async {
+  Future<TVTable?> getTVById(int id) async {
     try {
-      final result = await databaseHelper.getTvById(id);
-      return result != null ? TvTable.fromMap(result) : null;
+      final result = await databaseHelper.getTVById(id);
+      return result != null ? TVTable.fromMap(result) : null;
     } catch (e) {
       throw DatabaseException(e.toString());
     }
   }
 
   @override
-  Future<List<TvTable>> getWatchlistTvs() async {
+  Future<List<TVTable>> getWatchlistTVs() async {
     try {
-      final result = await databaseHelper.getWatchlistTvs();
-      return result.map((data) => TvTable.fromMap(data)).toList();
+      final result = await databaseHelper.getWatchlistTVs();
+      return result.map((data) => TVTable.fromMap(data)).toList();
     } catch (e) {
       throw DatabaseException(e.toString());
     }

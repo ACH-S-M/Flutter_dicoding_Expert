@@ -7,22 +7,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'tv_season_detail_event.dart';
 part 'tv_season_detail_state.dart';
 
-class TvSeasonDetailBloc
-    extends Bloc<TvSeasonDetailEvent, TvSeasonDetailState> {
+class TVSeasonDetailBloc
+    extends Bloc<TVSeasonDetailEvent, TVSeasonDetailState> {
   final GetSeasonDetail getSeasonDetail;
 
-  TvSeasonDetailBloc({required this.getSeasonDetail})
-    : super(const TvSeasonDetailEmpty()) {
-    on<FetchTvSeasonDetail>((event, emit) async {
-      emit(const TvSeasonDetailLoading());
+  TVSeasonDetailBloc({required this.getSeasonDetail})
+    : super(const TVSeasonDetailEmpty()) {
+    on<FetchTVSeasonDetail>((event, emit) async {
+      emit(const TVSeasonDetailLoading());
       final result = await getSeasonDetail.execute(
         event.tvId,
         event.seasonNumber,
       );
       emit(
         result.fold(
-          (failure) => TvSeasonDetailError(failure.message),
-          (season) => TvSeasonDetailLoaded(season),
+          (failure) => TVSeasonDetailError(failure.message),
+          (season) => TVSeasonDetailLoaded(season),
         ),
       );
     }, transformer: restartable());

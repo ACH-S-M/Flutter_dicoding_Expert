@@ -24,7 +24,7 @@ final class FetchListRequested extends FetchListEvent {
 abstract class FetchListBloc<T> extends Bloc<FetchListEvent, ListState<T>> {
   FetchListBloc(Future<Either<Failure, List<T>>> Function() fetch)
     : super(ListEmpty<T>()) {
-    on<FetchListRequested>((event, emit) async {
+    on<FetchListRequested>((_, emit) async {
       emit(ListLoading<T>());
       final result = await fetch();
       emit(

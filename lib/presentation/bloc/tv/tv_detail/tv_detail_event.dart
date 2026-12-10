@@ -1,41 +1,41 @@
 part of 'tv_detail_bloc.dart';
 
-sealed class TvDetailEvent extends Equatable {
-  const TvDetailEvent();
+sealed class TVDetailEvent extends Equatable {
+  const TVDetailEvent();
 }
 
 /// Muat detail tv series beserta rekomendasinya.
-final class FetchTvDetail extends TvDetailEvent {
+final class FetchTVDetail extends TVDetailEvent {
   final int id;
 
-  const FetchTvDetail(this.id);
+  const FetchTVDetail(this.id);
 
   @override
   List<Object?> get props => [id];
 }
 
-final class LoadTvWatchlistStatus extends TvDetailEvent {
+final class LoadTVWatchlistStatus extends TVDetailEvent {
   final int id;
 
-  const LoadTvWatchlistStatus(this.id);
+  const LoadTVWatchlistStatus(this.id);
 
   @override
   List<Object?> get props => [id];
 }
 
-final class AddTvToWatchlist extends TvDetailEvent {
-  final TvDetail tv;
+final class AddTVToWatchlist extends TVDetailEvent {
+  final TVDetail tv;
 
-  const AddTvToWatchlist(this.tv);
+  const AddTVToWatchlist(this.tv);
 
   @override
   List<Object?> get props => [tv];
 }
 
-final class RemoveTvFromWatchlist extends TvDetailEvent {
-  final TvDetail tv;
+final class RemoveTVFromWatchlist extends TVDetailEvent {
+  final TVDetail tv;
 
-  const RemoveTvFromWatchlist(this.tv);
+  const RemoveTVFromWatchlist(this.tv);
 
   @override
   List<Object?> get props => [tv];

@@ -1,16 +1,16 @@
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/movie.dart';
+import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
+import 'package:ditonton/presentation/bloc/list/list_state.dart';
+import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/pages/movie_detail_page.dart';
 import 'package:ditonton/presentation/pages/popular_movies_page.dart';
 import 'package:ditonton/presentation/pages/search_page.dart';
 import 'package:ditonton/presentation/pages/top_rated_movies_page.dart';
-import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
-import 'package:ditonton/presentation/bloc/list/list_state.dart';
-import 'package:ditonton/presentation/bloc/movie/movie_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeMoviePage extends StatefulWidget {
   static const routeName = '/home';
@@ -52,9 +52,9 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Now Playing', style: kHeading6),
+              Text('Now Playing', style: heading6),
               BlocBuilder<NowPlayingMoviesBloc, ListState<Movie>>(
-                builder: (context, state) => _buildSection(state),
+                builder: (_, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Popular',
@@ -62,7 +62,7 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
                     Navigator.pushNamed(context, PopularMoviesPage.routeName),
               ),
               BlocBuilder<PopularMoviesBloc, ListState<Movie>>(
-                builder: (context, state) => _buildSection(state),
+                builder: (_, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Top Rated',
@@ -70,7 +70,7 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
                     Navigator.pushNamed(context, TopRatedMoviesPage.routeName),
               ),
               BlocBuilder<TopRatedMoviesBloc, ListState<Movie>>(
-                builder: (context, state) => _buildSection(state),
+                builder: (_, state) => _buildSection(state),
               ),
             ],
           ),
@@ -94,7 +94,7 @@ class _HomeMoviePageState extends State<HomeMoviePage> {
         Expanded(
           child: Text(
             title,
-            style: kHeading6,
+            style: heading6,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

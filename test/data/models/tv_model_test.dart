@@ -9,13 +9,13 @@ import '../../dummy_data/dummy_tv_objects.dart';
 import '../../json_reader.dart';
 
 void main() {
-  group('TvModel', () {
-    test('should be a subclass of Tv entity', () {
-      expect(testTvModel.toEntity(), testTv);
+  group('TVModel', () {
+    test('should be a subclass of TV entity', () {
+      expect(testTVModel.toEntity(), testTV);
     });
 
     test('fromJson should handle null and missing values', () {
-      final result = TvModel.fromJson({'id': 9});
+      final result = TVModel.fromJson({'id': 9});
       expect(result.name, '');
       expect(result.overview, '');
       expect(result.genreIds, <int>[]);
@@ -25,24 +25,24 @@ void main() {
     });
 
     test('toJson should produce a map that can be parsed back', () {
-      expect(TvModel.fromJson(testTvModel.toJson()), testTvModel);
+      expect(TVModel.fromJson(testTVModel.toJson()), testTVModel);
     });
   });
 
-  group('TvResponse', () {
+  group('TVResponse', () {
     test(
       'fromJson should return a valid model and skip items without poster',
       () {
         final Map<String, dynamic> jsonMap = json.decode(
           readJson('dummy_data/tv_popular.json'),
         );
-        final result = TvResponse.fromJson(jsonMap);
-        expect(result, const TvResponse(tvList: testTvModelList));
+        final result = TVResponse.fromJson(jsonMap);
+        expect(result, const TVResponse(tvList: testTVModelList));
       },
     );
 
     test('toJson should return a JSON map containing proper data', () {
-      final result = const TvResponse(tvList: testTvModelList).toJson();
+      final result = const TVResponse(tvList: testTVModelList).toJson();
       expect(result, {
         'results': [
           {
@@ -63,18 +63,18 @@ void main() {
     });
   });
 
-  group('TvTable', () {
-    test('fromEntity should map TvDetail to table', () {
-      expect(TvTable.fromEntity(testTvDetail), testTvTable);
+  group('TVTable', () {
+    test('fromEntity should map TVDetail to table', () {
+      expect(TVTable.fromEntity(testTVDetail), testTVTable);
     });
 
     test('fromMap and toJson should be symmetrical', () {
-      expect(TvTable.fromMap(testTvMap), testTvTable);
-      expect(testTvTable.toJson(), testTvMap);
+      expect(TVTable.fromMap(testTVMap), testTVTable);
+      expect(testTVTable.toJson(), testTVMap);
     });
 
-    test('toEntity should return watchlist Tv', () {
-      expect(testTvTable.toEntity(), testWatchlistTv);
+    test('toEntity should return watchlist TV', () {
+      expect(testTVTable.toEntity(), testWatchlistTV);
     });
   });
 }

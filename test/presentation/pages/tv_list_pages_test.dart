@@ -11,9 +11,9 @@ import 'package:ditonton/presentation/pages/search_tv_page.dart';
 import 'package:ditonton/presentation/pages/top_rated_tvs_page.dart';
 import 'package:ditonton/presentation/pages/watchlist_tvs_page.dart';
 import 'package:ditonton/presentation/widgets/tv_card_list.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../dummy_data/dummy_tv_objects.dart';
@@ -37,18 +37,18 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  group('HomeTvPage', () {
-    late MockOnTheAirTvsBloc onTheAirBloc;
-    late MockPopularTvsBloc popularBloc;
-    late MockTopRatedTvsBloc topRatedBloc;
+  group('HomeTVPage', () {
+    late MockOnTheAirTVsBloc onTheAirBloc;
+    late MockPopularTVsBloc popularBloc;
+    late MockTopRatedTVsBloc topRatedBloc;
 
     setUp(() {
-      onTheAirBloc = MockOnTheAirTvsBloc();
-      popularBloc = MockPopularTvsBloc();
-      topRatedBloc = MockTopRatedTvsBloc();
+      onTheAirBloc = MockOnTheAirTVsBloc();
+      popularBloc = MockPopularTVsBloc();
+      topRatedBloc = MockTopRatedTVsBloc();
     });
 
-    void arrange(ListState<Tv> state) {
+    void arrange(ListState<TV> state) {
       when(() => onTheAirBloc.state).thenReturn(state);
       when(() => popularBloc.state).thenReturn(state);
       when(() => topRatedBloc.state).thenReturn(state);
@@ -57,16 +57,16 @@ void main() {
     Widget makeHomeWidget() {
       return MultiBlocProvider(
         providers: [
-          BlocProvider<OnTheAirTvsBloc>.value(value: onTheAirBloc),
-          BlocProvider<PopularTvsBloc>.value(value: popularBloc),
-          BlocProvider<TopRatedTvsBloc>.value(value: topRatedBloc),
+          BlocProvider<OnTheAirTVsBloc>.value(value: onTheAirBloc),
+          BlocProvider<PopularTVsBloc>.value(value: popularBloc),
+          BlocProvider<TopRatedTVsBloc>.value(value: topRatedBloc),
         ],
-        child: const MaterialApp(home: HomeTvPage()),
+        child: const MaterialApp(home: HomeTVPage()),
       );
     }
 
     testWidgets('should display progress bars when loading', (tester) async {
-      arrange(const ListLoading<Tv>());
+      arrange(const ListLoading<TV>());
       await tester.pumpWidget(makeHomeWidget());
       expect(find.byType(CircularProgressIndicator), findsNWidgets(3));
     });
@@ -75,19 +75,19 @@ void main() {
       tester,
     ) async {
       useSmallScreen(tester);
-      arrange(const ListLoaded<Tv>(testTvList));
+      arrange(const ListLoaded<TV>(testTVList));
       await tester.pumpWidget(makeHomeWidget());
       expect(find.text('On The Air'), findsOneWidget);
       expect(find.text('Popular'), findsOneWidget);
       expect(find.text('Top Rated'), findsOneWidget);
-      expect(find.byType(TvList), findsNWidgets(3));
+      expect(find.byType(TVList), findsNWidgets(3));
       verify(() => onTheAirBloc.add(const FetchListRequested())).called(1);
       verify(() => popularBloc.add(const FetchListRequested())).called(1);
       verify(() => topRatedBloc.add(const FetchListRequested())).called(1);
     });
 
     testWidgets('should display error text when failed', (tester) async {
-      arrange(const ListError<Tv>('Failed'));
+      arrange(const ListError<TV>('Failed'));
       await tester.pumpWidget(makeHomeWidget());
       expect(find.text('Failed'), findsNWidgets(3));
     });
@@ -95,96 +95,96 @@ void main() {
     testWidgets('should show default text on empty error message', (
       tester,
     ) async {
-      arrange(const ListError<Tv>(''));
+      arrange(const ListError<TV>(''));
       await tester.pumpWidget(makeHomeWidget());
       expect(find.text('Failed'), findsNWidgets(3));
     });
   });
 
   group('category pages', () {
-    testWidgets('OnTheAirTvsPage should display progress bar when loading', (
+    testWidgets('OnTheAirTVsPage should display progress bar when loading', (
       tester,
     ) async {
-      final bloc = MockOnTheAirTvsBloc();
-      when(() => bloc.state).thenReturn(const ListLoading<Tv>());
+      final bloc = MockOnTheAirTVsBloc();
+      when(() => bloc.state).thenReturn(const ListLoading<TV>());
       await tester.pumpWidget(
-        makeTestableWidget<OnTheAirTvsBloc>(bloc, const OnTheAirTvsPage()),
+        makeTestableWidget<OnTheAirTVsBloc>(bloc, const OnTheAirTVsPage()),
       );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.text('On The Air TV Series'), findsOneWidget);
       verify(() => bloc.add(const FetchListRequested())).called(1);
     });
 
-    testWidgets('OnTheAirTvsPage should display list when loaded', (
+    testWidgets('OnTheAirTVsPage should display list when loaded', (
       tester,
     ) async {
       useSmallScreen(tester);
-      final bloc = MockOnTheAirTvsBloc();
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(testTvList));
+      final bloc = MockOnTheAirTVsBloc();
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(testTVList));
       await tester.pumpWidget(
-        makeTestableWidget<OnTheAirTvsBloc>(bloc, const OnTheAirTvsPage()),
+        makeTestableWidget<OnTheAirTVsBloc>(bloc, const OnTheAirTVsPage()),
       );
       expect(find.byType(ListView), findsOneWidget);
-      expect(find.byType(TvCard), findsOneWidget);
+      expect(find.byType(TVCard), findsOneWidget);
     });
 
-    testWidgets('PopularTvsPage should display list when loaded', (
+    testWidgets('PopularTVsPage should display list when loaded', (
       tester,
     ) async {
-      final bloc = MockPopularTvsBloc();
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(testTvList));
+      final bloc = MockPopularTVsBloc();
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(testTVList));
       await tester.pumpWidget(
-        makeTestableWidget<PopularTvsBloc>(bloc, const PopularTvsPage()),
+        makeTestableWidget<PopularTVsBloc>(bloc, const PopularTVsPage()),
       );
-      expect(find.byType(TvCard), findsOneWidget);
+      expect(find.byType(TVCard), findsOneWidget);
       expect(find.text('Popular TV Series'), findsOneWidget);
     });
 
-    testWidgets('PopularTvsPage should display error message when Error', (
+    testWidgets('PopularTVsPage should display error message when Error', (
       tester,
     ) async {
-      final bloc = MockPopularTvsBloc();
-      when(() => bloc.state).thenReturn(const ListError<Tv>('Error message'));
+      final bloc = MockPopularTVsBloc();
+      when(() => bloc.state).thenReturn(const ListError<TV>('Error message'));
       await tester.pumpWidget(
-        makeTestableWidget<PopularTvsBloc>(bloc, const PopularTvsPage()),
+        makeTestableWidget<PopularTVsBloc>(bloc, const PopularTVsPage()),
       );
       expect(find.byKey(const Key('error_message')), findsOneWidget);
       expect(find.text('Error message'), findsOneWidget);
     });
 
-    testWidgets('TopRatedTvsPage should display list when loaded', (
+    testWidgets('TopRatedTVsPage should display list when loaded', (
       tester,
     ) async {
-      final bloc = MockTopRatedTvsBloc();
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(testTvList));
+      final bloc = MockTopRatedTVsBloc();
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(testTVList));
       await tester.pumpWidget(
-        makeTestableWidget<TopRatedTvsBloc>(bloc, const TopRatedTvsPage()),
+        makeTestableWidget<TopRatedTVsBloc>(bloc, const TopRatedTVsPage()),
       );
-      expect(find.byType(TvCard), findsOneWidget);
+      expect(find.byType(TVCard), findsOneWidget);
       expect(find.text('Top Rated TV Series'), findsOneWidget);
     });
 
-    testWidgets('TopRatedTvsPage should show default text on empty error', (
+    testWidgets('TopRatedTVsPage should show default text on empty error', (
       tester,
     ) async {
-      final bloc = MockTopRatedTvsBloc();
-      when(() => bloc.state).thenReturn(const ListError<Tv>(''));
+      final bloc = MockTopRatedTVsBloc();
+      when(() => bloc.state).thenReturn(const ListError<TV>(''));
       await tester.pumpWidget(
-        makeTestableWidget<TopRatedTvsBloc>(bloc, const TopRatedTvsPage()),
+        makeTestableWidget<TopRatedTVsBloc>(bloc, const TopRatedTVsPage()),
       );
       expect(find.text('Failed to load data'), findsOneWidget);
     });
   });
 
-  group('WatchlistTvsPage', () {
+  group('WatchlistTVsPage', () {
     testWidgets('should display watchlist items', (tester) async {
-      final bloc = MockWatchlistTvsBloc();
+      final bloc = MockWatchlistTVsBloc();
       when(() => bloc.state)
-          .thenReturn(const ListLoaded<Tv>([testWatchlistTv]));
+          .thenReturn(const ListLoaded<TV>([testWatchlistTV]));
       await tester.pumpWidget(
-        makeTestableWidget<WatchlistTvsBloc>(bloc, const WatchlistTvsPage()),
+        makeTestableWidget<WatchlistTVsBloc>(bloc, const WatchlistTVsPage()),
       );
-      expect(find.byType(TvCard), findsOneWidget);
+      expect(find.byType(TVCard), findsOneWidget);
       expect(find.text('Name'), findsOneWidget);
       verify(() => bloc.add(const FetchListRequested())).called(1);
     });
@@ -192,25 +192,25 @@ void main() {
     testWidgets('should display empty message when watchlist is empty', (
       tester,
     ) async {
-      final bloc = MockWatchlistTvsBloc();
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(<Tv>[]));
+      final bloc = MockWatchlistTVsBloc();
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(<TV>[]));
       await tester.pumpWidget(
-        makeTestableWidget<WatchlistTvsBloc>(bloc, const WatchlistTvsPage()),
+        makeTestableWidget<WatchlistTVsBloc>(bloc, const WatchlistTVsPage()),
       );
       expect(find.byKey(const Key('empty_message')), findsOneWidget);
     });
   });
 
-  group('SearchTvPage', () {
-    late MockSearchTvsBloc bloc;
+  group('SearchTVPage', () {
+    late MockSearchTVsBloc bloc;
 
     setUpAll(() => registerFallbackValue(const SearchQuerySubmitted('')));
-    setUp(() => bloc = MockSearchTvsBloc());
+    setUp(() => bloc = MockSearchTVsBloc());
 
     testWidgets('should submit trimmed query to the bloc', (tester) async {
-      when(() => bloc.state).thenReturn(const ListEmpty<Tv>());
+      when(() => bloc.state).thenReturn(const ListEmpty<TV>());
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
       await tester.enterText(
         find.byKey(const Key('search_tv_field')),
@@ -222,9 +222,9 @@ void main() {
     });
 
     testWidgets('should not search for an empty query', (tester) async {
-      when(() => bloc.state).thenReturn(const ListEmpty<Tv>());
+      when(() => bloc.state).thenReturn(const ListEmpty<TV>());
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
       await tester.enterText(find.byKey(const Key('search_tv_field')), '   ');
       await tester.testTextInput.receiveAction(TextInputAction.search);
@@ -232,37 +232,37 @@ void main() {
     });
 
     testWidgets('should display progress bar when loading', (tester) async {
-      when(() => bloc.state).thenReturn(const ListLoading<Tv>());
+      when(() => bloc.state).thenReturn(const ListLoading<TV>());
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('should display results when loaded', (tester) async {
       useSmallScreen(tester);
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(testTvList));
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(testTVList));
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
-      expect(find.byType(TvCard), findsOneWidget);
+      expect(find.byType(TVCard), findsOneWidget);
     });
 
     testWidgets('should display empty message when there is no result', (
       tester,
     ) async {
-      when(() => bloc.state).thenReturn(const ListLoaded<Tv>(<Tv>[]));
+      when(() => bloc.state).thenReturn(const ListLoaded<TV>(<TV>[]));
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
       expect(find.byKey(const Key('empty_message')), findsOneWidget);
     });
 
     testWidgets('should display error message when Error', (tester) async {
       when(() => bloc.state)
-          .thenReturn(const ListError<Tv>('Failed to connect to the network'));
+          .thenReturn(const ListError<TV>('Failed to connect to the network'));
       await tester.pumpWidget(
-        makeTestableWidget<SearchTvsBloc>(bloc, const SearchTvPage()),
+        makeTestableWidget<SearchTVsBloc>(bloc, const SearchTVPage()),
       );
       expect(find.text('Failed to connect to the network'), findsOneWidget);
     });

@@ -59,14 +59,14 @@ void main() {
   });
 
   test('should insert, read, list, and remove a tv series', () async {
-    expect(await databaseHelper.getTvById(1), isNull);
+    expect(await databaseHelper.getTVById(1), isNull);
 
-    await databaseHelper.insertTvWatchlist(testTvTable);
-    expect(await databaseHelper.getTvById(1), testTvTable.toJson());
-    expect(await databaseHelper.getWatchlistTvs(), [testTvTable.toJson()]);
+    await databaseHelper.insertTVWatchlist(testTVTable);
+    expect(await databaseHelper.getTVById(1), testTVTable.toJson());
+    expect(await databaseHelper.getWatchlistTVs(), [testTVTable.toJson()]);
 
-    expect(await databaseHelper.removeTvWatchlist(testTvTable), 1);
-    expect(await databaseHelper.getTvById(1), isNull);
+    expect(await databaseHelper.removeTVWatchlist(testTVTable), 1);
+    expect(await databaseHelper.getTVById(1), isNull);
   });
 
   test('should add the tv table when upgrading from version 1', () async {
@@ -75,7 +75,7 @@ void main() {
       '${tempDir.path}/ditonton.db',
       options: OpenDatabaseOptions(
         version: 1,
-        onCreate: (db, version) => db.execute(
+        onCreate: (db, _) => db.execute(
           'CREATE TABLE watchlist (id INTEGER PRIMARY KEY, title TEXT, '
           'overview TEXT, posterPath TEXT)',
         ),
@@ -84,9 +84,9 @@ void main() {
     await oldDb.insert('watchlist', testMovieTable.toJson());
     await oldDb.close();
 
-    await databaseHelper.insertTvWatchlist(testTvTable);
+    await databaseHelper.insertTVWatchlist(testTVTable);
 
-    expect(await databaseHelper.getWatchlistTvs(), [testTvTable.toJson()]);
+    expect(await databaseHelper.getWatchlistTVs(), [testTVTable.toJson()]);
     // Data movie lama tetap ada setelah upgrade.
     expect(await databaseHelper.getWatchlistMovies(), [
       testMovieTable.toJson(),

@@ -3,8 +3,8 @@ import 'package:ditonton/data/models/season_model.dart';
 import 'package:ditonton/domain/entities/tv_detail.dart';
 import 'package:equatable/equatable.dart';
 
-class TvDetailResponse extends Equatable {
-  const TvDetailResponse({
+class TVDetailResponse extends Equatable {
+  const TVDetailResponse({
     required this.id,
     required this.name,
     required this.originalName,
@@ -40,8 +40,8 @@ class TvDetailResponse extends Equatable {
   final int voteCount;
   final List<SeasonModel> seasons;
 
-  factory TvDetailResponse.fromJson(Map<String, dynamic> json) =>
-      TvDetailResponse(
+  factory TVDetailResponse.fromJson(Map<String, dynamic> json) =>
+      TVDetailResponse(
         id: json['id'],
         name: json['name'] ?? '',
         originalName: json['original_name'] ?? '',
@@ -85,7 +85,7 @@ class TvDetailResponse extends Equatable {
     'seasons': List<dynamic>.from(seasons.map((x) => x.toJson())),
   };
 
-  TvDetail toEntity() => TvDetail(
+  TVDetail toEntity() => TVDetail(
     id: id,
     name: name,
     originalName: originalName,

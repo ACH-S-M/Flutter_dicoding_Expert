@@ -1,13 +1,12 @@
 import 'package:ditonton/common/constants.dart';
+import 'package:ditonton/common/state_enum.dart';
 import 'package:ditonton/domain/entities/genre.dart';
 import 'package:ditonton/domain/entities/movie.dart';
 import 'package:ditonton/domain/entities/movie_detail.dart';
 import 'package:ditonton/presentation/bloc/movie/movie_detail/movie_detail_bloc.dart';
-import 'package:ditonton/common/state_enum.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:ditonton/presentation/widgets/detail_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieDetailPage extends StatefulWidget {
   static const routeName = '/detail';
@@ -37,13 +36,13 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
             current.watchlistMessage.isNotEmpty,
         listener: (context, state) =>
             _showWatchlistMessage(context, state.watchlistMessage),
-        builder: (context, state) {
+        builder: (_, state) {
           if (state.movieState == RequestState.loading) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else if (state.movieState == RequestState.loaded &&
               state.movie != null) {
             return SafeArea(
-              child: DetailContent(
+              child: MovieDetailContent(
                 state.movie!,
                 state.recommendations,
                 state.isAddedToWatchlist,
@@ -65,20 +64,18 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
     } else {
       showDialog(
         context: context,
-        builder: (context) {
-          return AlertDialog(content: Text(message));
-        },
+        builder: (_) => AlertDialog(content: Text(message)),
       );
     }
   }
 }
 
-class DetailContent extends StatelessWidget {
+class MovieDetailContent extends StatelessWidget {
   final MovieDetail movie;
   final List<Movie> recommendations;
   final bool isAddedWatchlist;
 
-  const DetailContent(
+  const MovieDetailContent(
     this.movie,
     this.recommendations,
     this.isAddedWatchlist, {
@@ -87,151 +84,31 @@ class DetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    return Stack(
+    return DetailSheet(
+      posterPath: movie.posterPath,
       children: [
-        NetworkPoster(movie.posterPath, width: screenWidth),
-        Container(
-          margin: const EdgeInsets.only(top: 48 + 8),
-          child: DraggableScrollableSheet(
-            builder: (context, scrollController) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: kRichBlack,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                ),
-                padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
-                child: Stack(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 16),
-                      child: SingleChildScrollView(
-                        controller: scrollController,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(movie.title, style: kHeading5),
-                            FilledButton(
-                              key: const Key('watchlist_button'),
-                              onPressed: () {
-                                // Pesan hasilnya ditampilkan oleh
-                                // BlocConsumer di MovieDetailPage.
-                                context.read<MovieDetailBloc>().add(
-                                  isAddedWatchlist
-                                      ? RemoveMovieFromWatchlist(movie)
-                                      : AddMovieToWatchlist(movie),
-                                );
-                              },
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  isAddedWatchlist
-                                      ? Icon(Icons.check)
-                                      : Icon(Icons.add),
-                                  Text('Watchlist'),
-                                ],
-                              ),
-                            ),
-                            Text(_showGenres(movie.genres)),
-                            Text(_showDuration(movie.runtime)),
-                            Row(
-                              children: [
-                                RatingBarIndicator(
-                                  rating: movie.voteAverage / 2,
-                                  itemCount: 5,
-                                  itemBuilder: (context, index) =>
-                                      Icon(Icons.star, color: kMikadoYellow),
-                                  itemSize: 24,
-                                ),
-                                Text('${movie.voteAverage}'),
-                              ],
-                            ),
-                            SizedBox(height: 16),
-                            Text('Overview', style: kHeading6),
-                            Text(movie.overview),
-                            SizedBox(height: 16),
-                            Text('Recommendations', style: kHeading6),
-                            BlocBuilder<MovieDetailBloc, MovieDetailState>(
-                              builder: (context, data) {
-                                if (data.recommendationState ==
-                                    RequestState.loading) {
-                                  return Center(
-                                    child: CircularProgressIndicator(),
-                                  );
-                                } else if (data.recommendationState ==
-                                    RequestState.error) {
-                                  return Text(data.message);
-                                } else if (data.recommendationState ==
-                                    RequestState.loaded) {
-                                  return SizedBox(
-                                    height: 150,
-                                    child: ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemBuilder: (context, index) {
-                                        final movie = recommendations[index];
-                                        return Padding(
-                                          padding: const EdgeInsets.all(4.0),
-                                          child: InkWell(
-                                            onTap: () {
-                                              Navigator.pushReplacementNamed(
-                                                context,
-                                                MovieDetailPage.routeName,
-                                                arguments: movie.id,
-                                              );
-                                            },
-                                            child: ClipRRect(
-                                              borderRadius: BorderRadius.all(
-                                                Radius.circular(8),
-                                              ),
-                                              child: NetworkPoster(
-                                                movie.posterPath,
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                      itemCount: recommendations.length,
-                                    ),
-                                  );
-                                } else {
-                                  return Container();
-                                }
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.topCenter,
-                      child: Container(
-                        color: Colors.white,
-                        height: 4,
-                        width: 48,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-            // initialChildSize: 0.5,
-            minChildSize: 0.25,
-            // maxChildSize: 1.0,
+        Text(movie.title, style: heading5),
+        WatchlistButton(
+          isAddedWatchlist: isAddedWatchlist,
+          // Pesan hasilnya ditampilkan oleh BlocConsumer di MovieDetailPage.
+          onPressed: () => context.read<MovieDetailBloc>().add(
+            isAddedWatchlist
+                ? RemoveMovieFromWatchlist(movie)
+                : AddMovieToWatchlist(movie),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: CircleAvatar(
-            backgroundColor: kRichBlack,
-            foregroundColor: Colors.white,
-            child: IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-          ),
+        Text(_showGenres(movie.genres)),
+        Text(_showDuration(movie.runtime)),
+        RatingRow(
+          voteAverage: movie.voteAverage,
+          label: '${movie.voteAverage}',
         ),
+        const SizedBox(height: 16),
+        Text('Overview', style: heading6),
+        Text(movie.overview),
+        const SizedBox(height: 16),
+        Text('Recommendations', style: heading6),
+        _MovieRecommendations(recommendations),
       ],
     );
   }
@@ -249,5 +126,31 @@ class DetailContent extends StatelessWidget {
     } else {
       return '${minutes}m';
     }
+  }
+}
+
+class _MovieRecommendations extends StatelessWidget {
+  final List<Movie> recommendations;
+
+  const _MovieRecommendations(this.recommendations);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<MovieDetailBloc, MovieDetailState>(
+      builder: (_, state) => switch (state.recommendationState) {
+        RequestState.loading => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        RequestState.error => Text(state.message),
+        RequestState.loaded => RecommendationList(
+          routeName: MovieDetailPage.routeName,
+          items: [
+            for (final movie in recommendations)
+              (id: movie.id, posterPath: movie.posterPath),
+          ],
+        ),
+        RequestState.empty => Container(),
+      },
+    );
   }
 }

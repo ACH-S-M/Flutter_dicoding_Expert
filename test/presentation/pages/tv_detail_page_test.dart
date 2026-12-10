@@ -6,36 +6,36 @@ import 'package:ditonton/presentation/bloc/tv/tv_detail/tv_detail_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv/tv_season_detail/tv_season_detail_bloc.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:ditonton/presentation/pages/tv_season_detail_page.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../dummy_data/dummy_tv_objects.dart';
 import '../../helpers/mock_blocs.dart';
 
 void main() {
-  late MockTvDetailBloc mockBloc;
-  late MockTvSeasonDetailBloc mockSeasonBloc;
+  late MockTVDetailBloc mockBloc;
+  late MockTVSeasonDetailBloc mockSeasonBloc;
 
   setUp(() {
-    mockBloc = MockTvDetailBloc();
-    mockSeasonBloc = MockTvSeasonDetailBloc();
+    mockBloc = MockTVDetailBloc();
+    mockSeasonBloc = MockTVSeasonDetailBloc();
   });
 
   Widget makeTestableWidget(Widget body) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<TvDetailBloc>.value(value: mockBloc),
-        BlocProvider<TvSeasonDetailBloc>.value(value: mockSeasonBloc),
+        BlocProvider<TVDetailBloc>.value(value: mockBloc),
+        BlocProvider<TVSeasonDetailBloc>.value(value: mockSeasonBloc),
       ],
       child: MaterialApp(
         home: body,
         onGenerateRoute: (settings) {
-          if (settings.name == TvSeasonDetailPage.routeName) {
+          if (settings.name == TVSeasonDetailPage.routeName) {
             return MaterialPageRoute(
-              builder: (_) => TvSeasonDetailPage(
-                args: settings.arguments as TvSeasonDetailArgs,
+              builder: (_) => TVSeasonDetailPage(
+                args: settings.arguments as TVSeasonDetailArgs,
               ),
             );
           }
@@ -51,14 +51,14 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  TvDetailState loadedState({
+  TVDetailState loadedState({
     bool isAdded = false,
-    List<Tv> recommendations = testTvList,
+    List<TV> recommendations = testTVList,
     String watchlistMessage = '',
   }) {
-    return TvDetailState(
+    return TVDetailState(
       tvState: RequestState.loaded,
-      tv: testTvDetail,
+      tv: testTVDetail,
       recommendationState: RequestState.loaded,
       recommendations: recommendations,
       isAddedToWatchlist: isAdded,
@@ -68,29 +68,29 @@ void main() {
 
   void arrangeLoaded({
     bool isAdded = false,
-    List<Tv> recommendations = testTvList,
+    List<TV> recommendations = testTVList,
   }) {
     when(() => mockBloc.state).thenReturn(
       loadedState(isAdded: isAdded, recommendations: recommendations),
     );
   }
 
-  group('TvDetailPage', () {
+  group('TVDetailPage', () {
     testWidgets('should display progress bar when loading', (tester) async {
       when(() => mockBloc.state)
-          .thenReturn(const TvDetailState(tvState: RequestState.loading));
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+          .thenReturn(const TVDetailState(tvState: RequestState.loading));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('should display error message when Error', (tester) async {
       when(() => mockBloc.state).thenReturn(
-        const TvDetailState(
+        const TVDetailState(
           tvState: RequestState.error,
           message: 'Server Failure',
         ),
       );
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       expect(find.text('Server Failure'), findsOneWidget);
     });
 
@@ -99,7 +99,7 @@ void main() {
       (tester) async {
         useSmallScreen(tester);
         arrangeLoaded();
-        await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+        await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
 
         expect(find.text('Name'), findsOneWidget);
         expect(find.text('Drama'), findsOneWidget);
@@ -110,8 +110,8 @@ void main() {
         expect(find.byType(SeasonCard), findsOneWidget);
         expect(find.text('Season 1'), findsOneWidget);
         expect(find.text('8 Episodes'), findsOneWidget);
-        verify(() => mockBloc.add(const FetchTvDetail(1))).called(1);
-        verify(() => mockBloc.add(const LoadTvWatchlistStatus(1))).called(1);
+        verify(() => mockBloc.add(const FetchTVDetail(1))).called(1);
+        verify(() => mockBloc.add(const LoadTVWatchlistStatus(1))).called(1);
       },
     );
 
@@ -119,7 +119,7 @@ void main() {
       tester,
     ) async {
       arrangeLoaded(isAdded: false);
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
@@ -127,7 +127,7 @@ void main() {
       tester,
     ) async {
       arrangeLoaded(isAdded: true);
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       expect(find.byIcon(Icons.check), findsOneWidget);
     });
 
@@ -135,22 +135,22 @@ void main() {
       tester,
     ) async {
       arrangeLoaded(isAdded: false);
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
 
       await tester.tap(find.byKey(const Key('watchlist_button')));
 
-      verify(() => mockBloc.add(AddTvToWatchlist(testTvDetail))).called(1);
+      verify(() => mockBloc.add(AddTVToWatchlist(testTVDetail))).called(1);
     });
 
     testWidgets('should remove from watchlist when already added', (
       tester,
     ) async {
       arrangeLoaded(isAdded: true);
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
 
       await tester.tap(find.byKey(const Key('watchlist_button')));
 
-      verify(() => mockBloc.add(RemoveTvFromWatchlist(testTvDetail))).called(1);
+      verify(() => mockBloc.add(RemoveTVFromWatchlist(testTVDetail))).called(1);
     });
 
     testWidgets('should display Snackbar when added to watchlist', (
@@ -161,12 +161,12 @@ void main() {
         Stream.value(
           loadedState(
             isAdded: true,
-            watchlistMessage: TvDetailBloc.watchlistAddSuccessMessage,
+            watchlistMessage: TVDetailBloc.watchlistAddSuccessMessage,
           ),
         ),
         initialState: loadedState(),
       );
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       await tester.pump();
 
       expect(find.byType(SnackBar), findsOneWidget);
@@ -180,12 +180,12 @@ void main() {
         mockBloc,
         Stream.value(
           loadedState(
-            watchlistMessage: TvDetailBloc.watchlistRemoveSuccessMessage,
+            watchlistMessage: TVDetailBloc.watchlistRemoveSuccessMessage,
           ),
         ),
         initialState: loadedState(isAdded: true),
       );
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       await tester.pump();
 
       expect(find.text('Removed from Watchlist'), findsOneWidget);
@@ -199,7 +199,7 @@ void main() {
         Stream.value(loadedState(watchlistMessage: 'Failed')),
         initialState: loadedState(),
       );
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       await tester.pump();
 
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -210,7 +210,7 @@ void main() {
       tester,
     ) async {
       arrangeLoaded(recommendations: const []);
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
       expect(find.text('No recommendations yet.'), findsOneWidget);
     });
 
@@ -219,31 +219,31 @@ void main() {
     ) async {
       arrangeLoaded();
       when(() => mockSeasonBloc.state)
-          .thenReturn(const TvSeasonDetailLoading());
-      await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+          .thenReturn(const TVSeasonDetailLoading());
+      await tester.pumpWidget(makeTestableWidget(const TVDetailPage(id: 1)));
 
       await tester.ensureVisible(find.byType(SeasonCard));
       await tester.tap(find.byType(SeasonCard));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.byType(TvSeasonDetailPage), findsOneWidget);
+      expect(find.byType(TVSeasonDetailPage), findsOneWidget);
       verify(
         () => mockSeasonBloc.add(
-          const FetchTvSeasonDetail(tvId: 1, seasonNumber: 1),
+          const FetchTVSeasonDetail(tvId: 1, seasonNumber: 1),
         ),
       ).called(1);
     });
   });
 
-  group('TvSeasonDetailPage', () {
-    const args = TvSeasonDetailArgs(tvId: 1, seasonNumber: 1, tvName: 'Name');
+  group('TVSeasonDetailPage', () {
+    const args = TVSeasonDetailArgs(tvId: 1, seasonNumber: 1, tvName: 'Name');
 
     testWidgets('should display progress bar when loading', (tester) async {
       when(() => mockSeasonBloc.state)
-          .thenReturn(const TvSeasonDetailLoading());
+          .thenReturn(const TVSeasonDetailLoading());
       await tester.pumpWidget(
-        makeTestableWidget(const TvSeasonDetailPage(args: args)),
+        makeTestableWidget(const TVSeasonDetailPage(args: args)),
       );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
@@ -253,9 +253,9 @@ void main() {
     ) async {
       useSmallScreen(tester);
       when(() => mockSeasonBloc.state)
-          .thenReturn(const TvSeasonDetailLoaded(testSeasonDetail));
+          .thenReturn(const TVSeasonDetailLoaded(testSeasonDetail));
       await tester.pumpWidget(
-        makeTestableWidget(const TvSeasonDetailPage(args: args)),
+        makeTestableWidget(const TVSeasonDetailPage(args: args)),
       );
 
       expect(find.text('Season 1'), findsOneWidget);
@@ -271,7 +271,7 @@ void main() {
       tester,
     ) async {
       when(() => mockSeasonBloc.state).thenReturn(
-        const TvSeasonDetailLoaded(
+        const TVSeasonDetailLoaded(
           SeasonDetail(
             id: 1,
             name: 'Specials',
@@ -284,16 +284,16 @@ void main() {
         ),
       );
       await tester.pumpWidget(
-        makeTestableWidget(const TvSeasonDetailPage(args: args)),
+        makeTestableWidget(const TVSeasonDetailPage(args: args)),
       );
       expect(find.byKey(const Key('empty_message')), findsOneWidget);
     });
 
     testWidgets('should display error message when Error', (tester) async {
       when(() => mockSeasonBloc.state)
-          .thenReturn(const TvSeasonDetailError('Server Failure'));
+          .thenReturn(const TVSeasonDetailError('Server Failure'));
       await tester.pumpWidget(
-        makeTestableWidget(const TvSeasonDetailPage(args: args)),
+        makeTestableWidget(const TVSeasonDetailPage(args: args)),
       );
       expect(find.text('Server Failure'), findsOneWidget);
     });

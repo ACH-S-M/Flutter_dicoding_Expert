@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 /// Daftar TV series vertikal dengan state loading / error / kosong,
 /// dipakai oleh halaman popular, top rated, on the air, dan watchlist.
-class TvListView extends StatelessWidget {
-  final ListState<Tv> state;
+class TVListView extends StatelessWidget {
+  final ListState<TV> state;
   final String emptyMessage;
 
-  const TvListView({
+  const TVListView({
     super.key,
     required this.state,
     this.emptyMessage = 'No TV series found',
@@ -24,7 +24,7 @@ class TvListView extends StatelessWidget {
         child: Text(emptyMessage, textAlign: TextAlign.center),
       ),
       ListLoaded(items: final tvs) => ListView.builder(
-        itemBuilder: (context, index) => TvCard(tvs[index]),
+        itemBuilder: (_, index) => TVCard(tvs[index]),
         itemCount: tvs.length,
       ),
       ListError(:final message) => Center(

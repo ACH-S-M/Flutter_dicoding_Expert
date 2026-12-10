@@ -31,7 +31,7 @@ class NetworkPoster extends StatelessWidget {
       return Container(
         width: width,
         height: height,
-        color: kGrey,
+        color: grey,
         child: Icon(fallbackIcon, size: fallbackIconSize),
       );
     }
@@ -40,9 +40,8 @@ class NetworkPoster extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      placeholder: (context, url) =>
-          const Center(child: CircularProgressIndicator()),
-      errorWidget: (context, url, error) => const Icon(Icons.error),
+      placeholder: (_, _) => const Center(child: CircularProgressIndicator()),
+      errorWidget: (_, _, _) => const Icon(Icons.error),
     );
   }
 }

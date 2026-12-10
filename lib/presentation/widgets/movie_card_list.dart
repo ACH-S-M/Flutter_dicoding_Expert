@@ -1,8 +1,8 @@
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/movie.dart';
 import 'package:ditonton/presentation/pages/movie_detail_page.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -38,7 +38,7 @@ class MovieCard extends StatelessWidget {
                       movie.title ?? '-',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: kHeading6,
+                      style: heading6,
                     ),
                     SizedBox(height: 16),
                     Text(

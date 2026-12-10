@@ -35,18 +35,18 @@ void main() {
 
   group('tv watchlist (key-value storage)', () {
     test('should insert, read, list, and remove a tv series', () async {
-      expect(await databaseHelper.getTvById(1), isNull);
+      expect(await databaseHelper.getTVById(1), isNull);
 
-      await databaseHelper.insertTvWatchlist(testTvTable);
-      expect(await databaseHelper.getTvById(1), testTvTable.toJson());
-      expect(await databaseHelper.getWatchlistTvs(), [testTvTable.toJson()]);
+      await databaseHelper.insertTVWatchlist(testTVTable);
+      expect(await databaseHelper.getTVById(1), testTVTable.toJson());
+      expect(await databaseHelper.getWatchlistTVs(), [testTVTable.toJson()]);
 
-      expect(await databaseHelper.removeTvWatchlist(testTvTable), 1);
-      expect(await databaseHelper.getWatchlistTvs(), isEmpty);
+      expect(await databaseHelper.removeTVWatchlist(testTVTable), 1);
+      expect(await databaseHelper.getWatchlistTVs(), isEmpty);
     });
 
     test('should persist data between helper calls (same storage)', () async {
-      await databaseHelper.insertTvWatchlist(testTvTable);
+      await databaseHelper.insertTVWatchlist(testTVTable);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('ditonton_watchlist_tv'), isNotNull);
       // movie dan tv disimpan terpisah

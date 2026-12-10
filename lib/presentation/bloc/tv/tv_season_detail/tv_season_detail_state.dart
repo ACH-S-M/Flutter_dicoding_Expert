@@ -1,33 +1,33 @@
 part of 'tv_season_detail_bloc.dart';
 
-sealed class TvSeasonDetailState extends Equatable {
-  const TvSeasonDetailState();
+sealed class TVSeasonDetailState extends Equatable {
+  const TVSeasonDetailState();
 
   @override
   List<Object?> get props => [];
 }
 
-final class TvSeasonDetailEmpty extends TvSeasonDetailState {
-  const TvSeasonDetailEmpty();
+final class TVSeasonDetailEmpty extends TVSeasonDetailState {
+  const TVSeasonDetailEmpty();
 }
 
-final class TvSeasonDetailLoading extends TvSeasonDetailState {
-  const TvSeasonDetailLoading();
+final class TVSeasonDetailLoading extends TVSeasonDetailState {
+  const TVSeasonDetailLoading();
 }
 
-final class TvSeasonDetailLoaded extends TvSeasonDetailState {
+final class TVSeasonDetailLoaded extends TVSeasonDetailState {
   final SeasonDetail season;
 
-  const TvSeasonDetailLoaded(this.season);
+  const TVSeasonDetailLoaded(this.season);
 
   @override
   List<Object?> get props => [season];
 }
 
-final class TvSeasonDetailError extends TvSeasonDetailState {
+final class TVSeasonDetailError extends TVSeasonDetailState {
   final String message;
 
-  const TvSeasonDetailError(this.message);
+  const TVSeasonDetailError(this.message);
 
   @override
   List<Object?> get props => [message];

@@ -1,15 +1,15 @@
 import 'package:ditonton/data/models/tv_model.dart';
 import 'package:equatable/equatable.dart';
 
-class TvResponse extends Equatable {
-  final List<TvModel> tvList;
+class TVResponse extends Equatable {
+  final List<TVModel> tvList;
 
-  const TvResponse({required this.tvList});
+  const TVResponse({required this.tvList});
 
-  factory TvResponse.fromJson(Map<String, dynamic> json) => TvResponse(
-    tvList: List<TvModel>.from(
+  factory TVResponse.fromJson(Map<String, dynamic> json) => TVResponse(
+    tvList: List<TVModel>.from(
       (json['results'] as List)
-          .map((x) => TvModel.fromJson(x))
+          .map((x) => TVModel.fromJson(x))
           .where((element) => element.posterPath != null),
     ),
   );

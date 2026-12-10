@@ -1,47 +1,47 @@
 import 'package:ditonton/common/constants.dart';
 import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
+import 'package:ditonton/presentation/bloc/list/list_state.dart';
+import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/pages/on_the_air_tvs_page.dart';
 import 'package:ditonton/presentation/pages/popular_tvs_page.dart';
 import 'package:ditonton/presentation/pages/search_tv_page.dart';
 import 'package:ditonton/presentation/pages/top_rated_tvs_page.dart';
 import 'package:ditonton/presentation/pages/tv_detail_page.dart';
-import 'package:ditonton/presentation/bloc/list/fetch_list_bloc.dart';
-import 'package:ditonton/presentation/bloc/list/list_state.dart';
-import 'package:ditonton/presentation/bloc/tv/tv_list_blocs.dart';
 import 'package:ditonton/presentation/widgets/app_drawer.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ditonton/presentation/widgets/network_poster.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
-class HomeTvPage extends StatefulWidget {
+class HomeTVPage extends StatefulWidget {
   static const routeName = '/home-tv';
 
-  const HomeTvPage({super.key});
+  const HomeTVPage({super.key});
 
   @override
-  State<HomeTvPage> createState() => _HomeTvPageState();
+  State<HomeTVPage> createState() => _HomeTVPageState();
 }
 
-class _HomeTvPageState extends State<HomeTvPage> {
+class _HomeTVPageState extends State<HomeTVPage> {
   @override
   void initState() {
     super.initState();
-    context.read<OnTheAirTvsBloc>().add(const FetchListRequested());
-    context.read<PopularTvsBloc>().add(const FetchListRequested());
-    context.read<TopRatedTvsBloc>().add(const FetchListRequested());
+    context.read<OnTheAirTVsBloc>().add(const FetchListRequested());
+    context.read<PopularTVsBloc>().add(const FetchListRequested());
+    context.read<TopRatedTVsBloc>().add(const FetchListRequested());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: AppDrawer(currentRoute: HomeTvPage.routeName),
+      drawer: AppDrawer(currentRoute: HomeTVPage.routeName),
       appBar: AppBar(
         title: Text('Ditonton TV Series'),
         actions: [
           IconButton(
             key: Key('search_tv_button'),
             onPressed: () {
-              Navigator.pushNamed(context, SearchTvPage.routeName);
+              Navigator.pushNamed(context, SearchTVPage.routeName);
             },
             icon: Icon(Icons.search),
           ),
@@ -56,26 +56,26 @@ class _HomeTvPageState extends State<HomeTvPage> {
               _buildSubHeading(
                 title: 'On The Air',
                 onTap: () =>
-                    Navigator.pushNamed(context, OnTheAirTvsPage.routeName),
+                    Navigator.pushNamed(context, OnTheAirTVsPage.routeName),
               ),
-              BlocBuilder<OnTheAirTvsBloc, ListState<Tv>>(
-                builder: (context, state) => _buildSection(state),
+              BlocBuilder<OnTheAirTVsBloc, ListState<TV>>(
+                builder: (_, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Popular',
                 onTap: () =>
-                    Navigator.pushNamed(context, PopularTvsPage.routeName),
+                    Navigator.pushNamed(context, PopularTVsPage.routeName),
               ),
-              BlocBuilder<PopularTvsBloc, ListState<Tv>>(
-                builder: (context, state) => _buildSection(state),
+              BlocBuilder<PopularTVsBloc, ListState<TV>>(
+                builder: (_, state) => _buildSection(state),
               ),
               _buildSubHeading(
                 title: 'Top Rated',
                 onTap: () =>
-                    Navigator.pushNamed(context, TopRatedTvsPage.routeName),
+                    Navigator.pushNamed(context, TopRatedTVsPage.routeName),
               ),
-              BlocBuilder<TopRatedTvsBloc, ListState<Tv>>(
-                builder: (context, state) => _buildSection(state),
+              BlocBuilder<TopRatedTVsBloc, ListState<TV>>(
+                builder: (_, state) => _buildSection(state),
               ),
             ],
           ),
@@ -84,13 +84,13 @@ class _HomeTvPageState extends State<HomeTvPage> {
     );
   }
 
-  Widget _buildSection(ListState<Tv> state) {
+  Widget _buildSection(ListState<TV> state) {
     return switch (state) {
       ListLoading() => SizedBox(
         height: 200,
         child: Center(child: CircularProgressIndicator()),
       ),
-      ListLoaded(items: final tvs) => TvList(tvs),
+      ListLoaded(items: final tvs) => TVList(tvs),
       ListError(:final message) => SizedBox(
         height: 200,
         child: Center(
@@ -110,7 +110,7 @@ class _HomeTvPageState extends State<HomeTvPage> {
         Expanded(
           child: Text(
             title,
-            style: kHeading6,
+            style: heading6,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -130,10 +130,10 @@ class _HomeTvPageState extends State<HomeTvPage> {
   }
 }
 
-class TvList extends StatelessWidget {
-  final List<Tv> tvs;
+class TVList extends StatelessWidget {
+  final List<TV> tvs;
 
-  const TvList(this.tvs, {super.key});
+  const TVList(this.tvs, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +149,7 @@ class TvList extends StatelessWidget {
               onTap: () {
                 Navigator.pushNamed(
                   context,
-                  TvDetailPage.routeName,
+                  TVDetailPage.routeName,
                   arguments: tv.id,
                 );
               },

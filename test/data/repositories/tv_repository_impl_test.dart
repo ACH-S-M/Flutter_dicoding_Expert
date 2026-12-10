@@ -13,31 +13,31 @@ import '../../dummy_data/dummy_tv_objects.dart';
 import '../../helpers/test_helper.mocks.dart';
 
 void main() {
-  late TvRepositoryImpl repository;
-  late MockTvRemoteDataSource mockRemoteDataSource;
-  late MockTvLocalDataSource mockLocalDataSource;
+  late TVRepositoryImpl repository;
+  late MockTVRemoteDataSource mockRemoteDataSource;
+  late MockTVLocalDataSource mockLocalDataSource;
 
   setUp(() {
-    mockRemoteDataSource = MockTvRemoteDataSource();
-    mockLocalDataSource = MockTvLocalDataSource();
-    repository = TvRepositoryImpl(
+    mockRemoteDataSource = MockTVRemoteDataSource();
+    mockLocalDataSource = MockTVLocalDataSource();
+    repository = TVRepositoryImpl(
       remoteDataSource: mockRemoteDataSource,
       localDataSource: mockLocalDataSource,
     );
   });
 
   /// Test standar untuk endpoint yang mengembalikan list TV.
-  void testTvListEndpoint(
+  void testTVListEndpoint(
     String description, {
     required Future<dynamic> Function() remoteCall,
-    required Future<Either<Failure, List<Tv>>> Function() repoCall,
+    required Future<Either<Failure, List<TV>>> Function() repoCall,
   }) {
     group(description, () {
       test('should return remote data when the call is successful', () async {
-        when(remoteCall()).thenAnswer((_) async => testTvModelList);
+        when(remoteCall()).thenAnswer((_) async => testTVModelList);
         final result = await repoCall();
         verify(remoteCall());
-        expect(result.getOrElse(() => []), testTvList);
+        expect(result.getOrElse(() => []), testTVList);
       });
 
       test(
@@ -86,50 +86,50 @@ void main() {
     });
   }
 
-  testTvListEndpoint(
+  testTVListEndpoint(
     'On The Air TV Series',
-    remoteCall: () => mockRemoteDataSource.getOnTheAirTvs(),
-    repoCall: () => repository.getOnTheAirTvs(),
+    remoteCall: () => mockRemoteDataSource.getOnTheAirTVs(),
+    repoCall: () => repository.getOnTheAirTVs(),
   );
-  testTvListEndpoint(
+  testTVListEndpoint(
     'Popular TV Series',
-    remoteCall: () => mockRemoteDataSource.getPopularTvs(),
-    repoCall: () => repository.getPopularTvs(),
+    remoteCall: () => mockRemoteDataSource.getPopularTVs(),
+    repoCall: () => repository.getPopularTVs(),
   );
-  testTvListEndpoint(
+  testTVListEndpoint(
     'Top Rated TV Series',
-    remoteCall: () => mockRemoteDataSource.getTopRatedTvs(),
-    repoCall: () => repository.getTopRatedTvs(),
+    remoteCall: () => mockRemoteDataSource.getTopRatedTVs(),
+    repoCall: () => repository.getTopRatedTVs(),
   );
-  testTvListEndpoint(
+  testTVListEndpoint(
     'TV Series Recommendations',
-    remoteCall: () => mockRemoteDataSource.getTvRecommendations(1),
-    repoCall: () => repository.getTvRecommendations(1),
+    remoteCall: () => mockRemoteDataSource.getTVRecommendations(1),
+    repoCall: () => repository.getTVRecommendations(1),
   );
-  testTvListEndpoint(
+  testTVListEndpoint(
     'Search TV Series',
-    remoteCall: () => mockRemoteDataSource.searchTvs('name'),
-    repoCall: () => repository.searchTvs('name'),
+    remoteCall: () => mockRemoteDataSource.searchTVs('name'),
+    repoCall: () => repository.searchTVs('name'),
   );
 
   group('Get TV Series Detail', () {
-    test('should return TvDetail when the call is successful', () async {
-      when(mockRemoteDataSource.getTvDetail(1))
-          .thenAnswer((_) async => testTvDetailResponse);
-      final result = await repository.getTvDetail(1);
-      expect(result, equals(Right(testTvDetail)));
+    test('should return TVDetail when the call is successful', () async {
+      when(mockRemoteDataSource.getTVDetail(1))
+          .thenAnswer((_) async => testTVDetailResponse);
+      final result = await repository.getTVDetail(1);
+      expect(result, equals(Right(testTVDetail)));
     });
 
     test('should return ServerFailure when the call is unsuccessful', () async {
-      when(mockRemoteDataSource.getTvDetail(1)).thenThrow(ServerException());
-      final result = await repository.getTvDetail(1);
+      when(mockRemoteDataSource.getTVDetail(1)).thenThrow(ServerException());
+      final result = await repository.getTVDetail(1);
       expect(result, equals(Left(ServerFailure(''))));
     });
 
     test('should return ConnectionFailure when there is no internet', () async {
-      when(mockRemoteDataSource.getTvDetail(1))
+      when(mockRemoteDataSource.getTVDetail(1))
           .thenThrow(SocketException('Failed to connect to the network'));
-      final result = await repository.getTvDetail(1);
+      final result = await repository.getTVDetail(1);
       expect(
         result,
         equals(Left(ConnectionFailure('Failed to connect to the network'))),
@@ -155,71 +155,71 @@ void main() {
 
   group('save watchlist', () {
     test('should return success message when saving successful', () async {
-      when(mockLocalDataSource.insertWatchlist(testTvTable))
+      when(mockLocalDataSource.insertWatchlist(testTVTable))
           .thenAnswer((_) async => 'Added to Watchlist');
-      final result = await repository.saveWatchlist(testTvDetail);
+      final result = await repository.saveWatchlist(testTVDetail);
       expect(result, Right('Added to Watchlist'));
     });
 
     test('should return DatabaseFailure when saving unsuccessful', () async {
-      when(mockLocalDataSource.insertWatchlist(testTvTable))
+      when(mockLocalDataSource.insertWatchlist(testTVTable))
           .thenThrow(DatabaseException('Failed to add watchlist'));
-      final result = await repository.saveWatchlist(testTvDetail);
+      final result = await repository.saveWatchlist(testTVDetail);
       expect(result, Left(DatabaseFailure('Failed to add watchlist')));
     });
   });
 
   group('remove watchlist', () {
     test('should return success message when remove successful', () async {
-      when(mockLocalDataSource.removeWatchlist(testTvTable))
+      when(mockLocalDataSource.removeWatchlist(testTVTable))
           .thenAnswer((_) async => 'Removed from Watchlist');
-      final result = await repository.removeWatchlist(testTvDetail);
+      final result = await repository.removeWatchlist(testTVDetail);
       expect(result, Right('Removed from Watchlist'));
     });
 
     test('should return DatabaseFailure when remove unsuccessful', () async {
-      when(mockLocalDataSource.removeWatchlist(testTvTable))
+      when(mockLocalDataSource.removeWatchlist(testTVTable))
           .thenThrow(DatabaseException('Failed to remove watchlist'));
-      final result = await repository.removeWatchlist(testTvDetail);
+      final result = await repository.removeWatchlist(testTVDetail);
       expect(result, Left(DatabaseFailure('Failed to remove watchlist')));
     });
   });
 
   group('get watchlist status', () {
     test('should return true when data is found', () async {
-      when(mockLocalDataSource.getTvById(1))
-          .thenAnswer((_) async => testTvTable);
+      when(mockLocalDataSource.getTVById(1))
+          .thenAnswer((_) async => testTVTable);
       expect(await repository.isAddedToWatchlist(1), true);
     });
 
     test('should return false when data is not found', () async {
-      when(mockLocalDataSource.getTvById(1)).thenAnswer((_) async => null);
+      when(mockLocalDataSource.getTVById(1)).thenAnswer((_) async => null);
       expect(await repository.isAddedToWatchlist(1), false);
     });
   });
 
   group('get watchlist TV Series', () {
     test('should return list of TV Series', () async {
-      when(mockLocalDataSource.getWatchlistTvs())
-          .thenAnswer((_) async => [testTvTable]);
-      final result = await repository.getWatchlistTvs();
-      expect(result.getOrElse(() => []), [testWatchlistTv]);
+      when(mockLocalDataSource.getWatchlistTVs())
+          .thenAnswer((_) async => [testTVTable]);
+      final result = await repository.getWatchlistTVs();
+      expect(result.getOrElse(() => []), [testWatchlistTV]);
     });
   });
 
   group('storage errors', () {
     test('isAddedToWatchlist should return false when storage fails', () async {
-      when(mockLocalDataSource.getTvById(1))
+      when(mockLocalDataSource.getTVById(1))
           .thenThrow(DatabaseException('no plugin'));
       expect(await repository.isAddedToWatchlist(1), false);
     });
 
     test(
-      'getWatchlistTvs should return DatabaseFailure when storage fails',
+      'getWatchlistTVs should return DatabaseFailure when storage fails',
       () async {
-        when(mockLocalDataSource.getWatchlistTvs())
+        when(mockLocalDataSource.getWatchlistTVs())
             .thenThrow(DatabaseException('no plugin'));
-        final result = await repository.getWatchlistTvs();
+        final result = await repository.getWatchlistTVs();
         expect(result, Left(DatabaseFailure('no plugin')));
       },
     );

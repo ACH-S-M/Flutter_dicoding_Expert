@@ -15,14 +15,14 @@ void main() {
     getSeasonDetail = MockGetSeasonDetail();
   });
 
-  TvSeasonDetailBloc buildBloc() =>
-      TvSeasonDetailBloc(getSeasonDetail: getSeasonDetail);
+  TVSeasonDetailBloc buildBloc() =>
+      TVSeasonDetailBloc(getSeasonDetail: getSeasonDetail);
 
-  test('initial state should be TvSeasonDetailEmpty', () {
-    expect(buildBloc().state, const TvSeasonDetailEmpty());
+  test('initial state should be TVSeasonDetailEmpty', () {
+    expect(buildBloc().state, const TVSeasonDetailEmpty());
   });
 
-  blocTest<TvSeasonDetailBloc, TvSeasonDetailState>(
+  blocTest<TVSeasonDetailBloc, TVSeasonDetailState>(
     'should emit [Loading, Loaded] when season detail is gotten successfully',
     build: () {
       when(() => getSeasonDetail.execute(1, 1))
@@ -30,15 +30,15 @@ void main() {
       return buildBloc();
     },
     act: (bloc) =>
-        bloc.add(const FetchTvSeasonDetail(tvId: 1, seasonNumber: 1)),
+        bloc.add(const FetchTVSeasonDetail(tvId: 1, seasonNumber: 1)),
     expect: () => [
-      const TvSeasonDetailLoading(),
-      const TvSeasonDetailLoaded(testSeasonDetail),
+      const TVSeasonDetailLoading(),
+      const TVSeasonDetailLoaded(testSeasonDetail),
     ],
     verify: (_) => verify(() => getSeasonDetail.execute(1, 1)).called(1),
   );
 
-  blocTest<TvSeasonDetailBloc, TvSeasonDetailState>(
+  blocTest<TVSeasonDetailBloc, TVSeasonDetailState>(
     'should emit [Loading, Error] when getting season detail fails',
     build: () {
       when(() => getSeasonDetail.execute(1, 1))
@@ -46,17 +46,17 @@ void main() {
       return buildBloc();
     },
     act: (bloc) =>
-        bloc.add(const FetchTvSeasonDetail(tvId: 1, seasonNumber: 1)),
+        bloc.add(const FetchTVSeasonDetail(tvId: 1, seasonNumber: 1)),
     expect: () => [
-      const TvSeasonDetailLoading(),
-      const TvSeasonDetailError('Server Failure'),
+      const TVSeasonDetailLoading(),
+      const TVSeasonDetailError('Server Failure'),
     ],
   );
 
   test('events with the same values should be equal', () {
     expect(
-      const FetchTvSeasonDetail(tvId: 1, seasonNumber: 2),
-      const FetchTvSeasonDetail(tvId: 1, seasonNumber: 2),
+      const FetchTVSeasonDetail(tvId: 1, seasonNumber: 2),
+      const FetchTVSeasonDetail(tvId: 1, seasonNumber: 2),
     );
   });
 }
